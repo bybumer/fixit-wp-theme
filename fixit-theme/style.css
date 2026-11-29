@@ -4,7 +4,7 @@ Theme URI: https://fixit.az
 Author: FIXIT
 Author URI: https://fixit.az
 Description: FIXIT şirkəti üçün hazırlanmış peşəkar İKT xidmətləri teması. Tam responsiv, işıqlı/qaranlıq rejim, daxili əlaqə formu, SEO və sürət üçün optimallaşdırılmışdır.
-Version: 1.17.1
+Version: 1.17.2
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -1006,22 +1006,32 @@ html[data-theme="dark"] .svc__tagline{color:var(--accent-400)}
    Loqolar müxtəlif rəngdə və ölçüdə olur; boz rəng onları bir-birinə
    yaxınlaşdırır, siçan üstünə gələndə isə öz rənginə qayıdır. */
 .section--tight{padding-block:46px}
-.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.clients__item{display:flex;align-items:center;justify-content:center;min-height:84px;padding:14px 18px;
+/* Sürüşən zolaq: iki eyni siyahı yan-yana, track öz eninin yarısı qədər sola gedir. */
+.clients-marquee{overflow:hidden;padding:6px 0 14px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.clients-marquee__track{display:flex;width:max-content;animation:clients-scroll var(--clients-time,40s) linear infinite}
+.clients-marquee:hover .clients-marquee__track{animation-play-state:paused}
+.clients-marquee__list{display:flex;gap:20px;margin:0;padding:0 10px;list-style:none}
+@keyframes clients-scroll{to{transform:translateX(-50%)}}
+.clients__item{display:flex;align-items:center;justify-content:center;width:220px;height:120px;padding:16px 22px;flex:none;
   background:var(--bg-elev);border:1px solid var(--surface-line);border-radius:var(--radius-sm);
   box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
 .clients__item:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
-.clients__item img{max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain;
-  opacity:.92;transition:opacity .25s,transform .25s}
-.clients__item:hover img{opacity:1;transform:scale(1.04)}
+.clients__item img{max-width:100%;max-height:84px;width:auto;height:auto;object-fit:contain;transition:transform .25s}
+.clients__item:hover img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){
+  .clients-marquee__track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}
+  .clients-marquee__list[aria-hidden="true"]{display:none}
+}
 .clients__item span{font-weight:700;color:var(--text-soft);text-align:center;font-size:.95rem}
 /* Loqoların çoxu tünd rənglidir: qaranlıq rejimdə də kart açıq qalır. */
 html[data-theme="dark"] .clients__item{background:#f4f6fa;border-color:transparent}
 html[data-theme="dark"] .clients__item span{color:#3c4657}
 @media (max-width:560px){
-  .clients{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
-  .clients__item{min-height:70px;padding:10px 12px}
-  .clients__item img{max-height:40px}
+  .clients-marquee__list{gap:12px;padding:0 6px}
+  .clients__item{width:150px;height:88px;padding:12px 14px}
+  .clients__item img{max-height:60px}
 }
 
 /* ============================================================
