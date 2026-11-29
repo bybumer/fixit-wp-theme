@@ -343,6 +343,15 @@ function fixit_client_logo( $client ) {
 
 	// Fayl adı metadan gəlir - yol ayırıcısı və ".." ola bilməz.
 	$file = basename( (string) $file );
+
+	// Köhnə fayl adları (loqolar 1.17.1-də yeniləndi).
+	$renamed = array(
+		'bsc.svg'      => 'bsc.png',
+		'maxofest.svg' => 'maxofset.png',
+	);
+	if ( isset( $renamed[ $file ] ) ) {
+		$file = $renamed[ $file ];
+	}
 	$path = get_template_directory() . '/assets/img/clients/' . $file;
 
 	if ( ! file_exists( $path ) ) {
@@ -355,10 +364,14 @@ function fixit_client_logo( $client ) {
 		$file = $webp;
 	}
 
+	// Əsl ölçülər: brauzer yeri əvvəlcədən ayırsın (səhifə tullanmasın).
+	$size = @getimagesize( get_template_directory() . '/assets/img/clients/' . $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- oxunmayan fayl ölçüsüz göstərilir
+
 	return sprintf(
-		'<img src="%1$s" alt="%2$s" loading="lazy" width="260" height="130">',
+		'<img src="%1$s" alt="%2$s" loading="lazy" decoding="async"%3$s>',
 		esc_url( get_template_directory_uri() . '/assets/img/clients/' . $file ),
-		esc_attr( $client->post_title )
+		esc_attr( $client->post_title ),
+		$size ? sprintf( ' width="%d" height="%d"', (int) $size[0], (int) $size[1] ) : ''
 	);
 }
 

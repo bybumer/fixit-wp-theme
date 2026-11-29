@@ -20,6 +20,87 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'FIXIT_SEED_REV', 12 );
 
 /**
+ * İşlədiyimiz şirkətlər: hər saytda bir dəfə yoxlanılır (fixit_clients_rev).
+ *
+ * İlk quraşdırma müştəri sətirlərini loqolar temaya əlavə olunmazdan əvvəl
+ * yaratmış ola bilər. Burada hər şirkət adına və ya loqo faylına görə
+ * axtarılır: varsa loqo faylı yenilənir və dərc olunur, yoxdursa yaradılır.
+ * Admin özü «Seçilmiş şəkil» qoyubsa, o yenə üstündür.
+ */
+function fixit_sync_clients() {
+	if ( (int) get_option( 'fixit_clients_rev' ) >= 2 ) {
+		return;
+	}
+	update_option( 'fixit_clients_rev', 2, false );
+
+	$clients = array(
+		array( 'booo.az', 'booo.png', array( 'booo.png' ) ),
+		array( 'BSC', 'bsc.png', array( 'bsc.svg', 'bsc.png' ) ),
+		array( 'SOBSAN', 'sobsan.png', array( 'sobsan.png' ) ),
+		array( 'DOST Lombard', 'dost-lombard.png', array( 'dost-lombard.png' ) ),
+		array( 'FRM Software', 'frm-software.png', array( 'frm-software.png' ) ),
+		array( 'LADY SHARM', 'lady-sharm.png', array( 'lady-sharm.png' ) ),
+		array( 'Maxofset', 'maxofset.png', array( 'maxofest.svg', 'maxofset.png' ), array( 'maxofest' ) ),
+	);
+
+	$existing = get_posts(
+		array(
+			'post_type'      => 'fixit_client',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page' => -1,
+		)
+	);
+	$norm     = function ( $s ) {
+		return preg_replace( '/[^a-z0-9]/', '', strtolower( remove_accents( (string) $s ) ) );
+	};
+
+	$order = 0;
+	foreach ( $clients as $c ) {
+		++$order;
+		$names = array_merge( array( $norm( $c[0] ) ), isset( $c[3] ) ? $c[3] : array() );
+		$found = null;
+		foreach ( $existing as $post ) {
+			$file = (string) get_post_meta( $post->ID, '_fixit_logo_file', true );
+			if ( ! in_array( $file, $c[2], true ) && ! in_array( $norm( $post->post_title ), $names, true ) ) {
+				continue;
+			}
+			if ( $found ) {
+				// Eyni şirkət ikinci dəfə: saytda iki loqo görünməsin (zibil qutusundan bərpa olunur).
+				wp_trash_post( $post->ID );
+				continue;
+			}
+			$found = $post;
+		}
+
+		if ( $found ) {
+			wp_update_post(
+				array(
+					'ID'          => $found->ID,
+					'post_title'  => $c[0],
+					'post_status' => 'publish',
+				)
+			);
+			update_post_meta( $found->ID, '_fixit_logo_file', $c[1] );
+			continue;
+		}
+
+		$id = wp_insert_post(
+			array(
+				'post_type'   => 'fixit_client',
+				'post_status' => 'publish',
+				'post_title'  => $c[0],
+				'menu_order'  => $order,
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_fixit_logo_file', $c[1] );
+		}
+	}
+
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache-in öz hook-u
+}
+
+/**
  * Quraşdırmanı icra edir.
  *
  * Bütün yaradıcı funksiyalar təkrar-təhlükəsizdir: mövcud olanı ikinci dəfə
@@ -34,6 +115,7 @@ function fixit_run_setup() {
 	fixit_apply_seed_translations();
 	fixit_create_reviews();
 	fixit_create_clients();
+	fixit_sync_clients();
 	fixit_create_menu();
 	fixit_trash_sample_post();
 	fixit_migrate_support_stat();
@@ -136,12 +218,12 @@ function fixit_create_clients() {
 	// "Seçilmiş şəkil" kimi qoyur - o, fayldan üstün tutulur.
 	$clients = array(
 		array( 'booo.az', 'booo.png' ),
-		array( 'BSC', 'bsc.svg' ),
+		array( 'BSC', 'bsc.png' ),
 		array( 'SOBSAN', 'sobsan.png' ),
 		array( 'DOST Lombard', 'dost-lombard.png' ),
 		array( 'FRM Software', 'frm-software.png' ),
 		array( 'LADY SHARM', 'lady-sharm.png' ),
-		array( 'Maxofest', 'maxofest.svg' ),
+		array( 'Maxofset', 'maxofset.png' ),
 	);
 
 	$order = 0;
