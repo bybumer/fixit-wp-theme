@@ -585,9 +585,12 @@ function fixit_product_screens( $post ) {
 
 		$small = preg_replace( '/(\.\w+)$/', '-800$1', $file );
 
+		// Şəkil yenilənəndə ad eyni qalır: ?v= olmasa Cloudflare və brauzer köhnəsini göstərir.
+		$ver = '?v=' . filemtime( get_template_directory() . $dir . $file );
+
 		$screens[] = array(
-			'src'     => get_template_directory_uri() . $dir . $file,
-			'small'   => file_exists( get_template_directory() . $dir . $small ) ? get_template_directory_uri() . $dir . $small : '',
+			'src'     => get_template_directory_uri() . $dir . $file . $ver,
+			'small'   => file_exists( get_template_directory() . $dir . $small ) ? get_template_directory_uri() . $dir . $small . $ver : '',
 			'caption' => $screen[1],
 			'width'   => 1600,
 			'height'  => 1000,
