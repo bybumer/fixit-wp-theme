@@ -24,9 +24,9 @@ const CHAT = 'CHAT';
 const PROFILE = 'PROFILE';
 const SMALL = { width: 1280, height: 800 };
 const SHOTS = [
-  ['ekran', VIEWER, 3500],
-  ['cihazlar', '/#devices', 2500],
   ['idare-lovhesi', '/#dashboard', 3000],
+  ['cihazlar', '/#devices', 2500],
+  ['ekran', VIEWER, 3500],
   ['bildirisler', '/#notices', 2500, SMALL],
   ['istifadeciler', '/#users', 2500, SMALL],
   ['yazisma', CHAT, 2500],

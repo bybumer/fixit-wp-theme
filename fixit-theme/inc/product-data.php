@@ -285,9 +285,9 @@ function fixit_product_details() {
 			 * çəkilib (tools/remote-ekranlar.py). Birincisi həm də başlıqdakı şəkildir.
 			 */
 			'screens'  => array(
-				array( '01-ekran.webp', __( 'Ekran pəncərəsi: idarə, qısayollar, yazışma, ekran şəkli və video yazısı', 'fixit' ) ),
+				array( '01-idare-lovhesi.webp', __( 'İdarə lövhəsi: onlayn cihazlar, sessiyalar, xəbərdarlıqlar və serverin vəziyyəti', 'fixit' ) ),
 				array( '02-cihazlar.webp', __( 'Bütün kompüterlər bir siyahıda: sahib, vəziyyət, agent versiyası və bir kliklə qoşulma', 'fixit' ) ),
-				array( '03-idare-lovhesi.webp', __( 'İdarə lövhəsi: onlayn cihazlar, sessiyalar, xəbərdarlıqlar və serverin vəziyyəti', 'fixit' ) ),
+				array( '03-ekran.webp', __( 'Ekran pəncərəsi: idarə, qısayollar, yazışma, ekran şəkli və video yazısı', 'fixit' ) ),
 				array( '04-bildirisler.webp', __( 'Ekran bildirişləri: kompüterlərə elan və ya sahib məlumatı forması, cavabların hesabatı', 'fixit' ) ),
 				array( '05-istifadeciler.webp', __( 'İstifadəçilər: rol, cihaz əhatəsi, iki mərhələli giriş və əməliyyat icazələri', 'fixit' ) ),
 				array( '06-yazisma.webp', __( 'Yazışma: ekrana qoşulmadan işçi ilə çat', 'fixit' ) ),
