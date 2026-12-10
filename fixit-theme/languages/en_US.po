@@ -2829,16 +2829,16 @@ msgid "Tam jurnal"
 msgstr "Full logging"
 
 #: inc/product-data.php
-msgid "Ekran pəncərəsi: idarə, qısayollar, yazışma, ekran şəkli və video yazısı"
-msgstr "Session window: control, shortcuts, chat, screenshots and video recording"
+msgid "İdarə lövhəsi: onlayn cihazlar, sessiyalar, xəbərdarlıqlar və serverin vəziyyəti"
+msgstr "Dashboard: online devices, sessions, alerts and server health"
 
 #: inc/product-data.php
 msgid "Bütün kompüterlər bir siyahıda: sahib, vəziyyət, agent versiyası və bir kliklə qoşulma"
 msgstr "All computers in one list: owner, status, agent version and one-click connect"
 
 #: inc/product-data.php
-msgid "İdarə lövhəsi: onlayn cihazlar, sessiyalar, xəbərdarlıqlar və serverin vəziyyəti"
-msgstr "Dashboard: online devices, sessions, alerts and server health"
+msgid "Ekran pəncərəsi: idarə, qısayollar, yazışma, ekran şəkli və video yazısı"
+msgstr "Session window: control, shortcuts, chat, screenshots and video recording"
 
 #: inc/product-data.php
 msgid "Ekran bildirişləri: kompüterlərə elan və ya sahib məlumatı forması, cavabların hesabatı"
@@ -3511,6 +3511,90 @@ msgstr "Too many requests were sent in a short time. Please try again a little l
 #: inc/i18n.php
 msgid "Saytın dili"
 msgstr "Site language"
+
+#: inc/remote-dash-mock.php
+msgid "Kamran Əhmədov qoşuldu"
+msgstr "Kamran Ahmadov connected"
+
+#: inc/remote-dash-mock.php
+msgid "indi"
+msgstr "now"
+
+#: inc/remote-dash-mock.php
+msgid "Skript işlədi"
+msgstr "Script ran"
+
+#: inc/remote-dash-mock.php
+msgid "12 cihaz"
+msgstr "12 devices"
+
+#: inc/remote-dash-mock.php
+msgid "2 dəq"
+msgstr "2 min"
+
+#: inc/remote-dash-mock.php
+msgid "Proqram yayıldı"
+msgstr "Software deployed"
+
+#: inc/remote-dash-mock.php
+msgid "9 dəq"
+msgstr "9 min"
+
+#: inc/remote-dash-mock.php
+msgid "Ehtiyat nüsxə hazırdır"
+msgstr "Backup ready"
+
+#: inc/remote-dash-mock.php
+msgid "1 saat"
+msgstr "1 h"
+
+#: inc/remote-dash-mock.php
+msgid "Fixit Remote idarə lövhəsi: onlayn cihazlar, sessiyalar və canlı hadisələr"
+msgstr "Fixit Remote dashboard: online devices, sessions and live events"
+
+#: inc/remote-dash-mock.php
+msgid "İdarə lövhəsi"
+msgstr "Dashboard"
+
+#: inc/remote-dash-mock.php
+msgid "Server işləyir"
+msgstr "Server running"
+
+#: inc/remote-dash-mock.php
+msgid "Günortanız xeyir,"
+msgstr "Good afternoon,"
+
+#: inc/remote-dash-mock.php
+msgid "Onlayn"
+msgstr "Online"
+
+#: inc/remote-dash-mock.php
+msgid "Sessiyalar"
+msgstr "Sessions"
+
+#: inc/remote-dash-mock.php
+msgid "son 14 gün"
+msgstr "last 14 days"
+
+#: inc/remote-dash-mock.php
+msgid "Xəbərdarlıq"
+msgstr "Alerts"
+
+#: inc/remote-dash-mock.php
+msgid "açıq"
+msgstr "open"
+
+#: inc/remote-dash-mock.php
+msgid "Sessiyalar, son 14 gün"
+msgstr "Sessions, last 14 days"
+
+#: inc/remote-dash-mock.php
+msgid "Canlı"
+msgstr "Live"
+
+#: inc/remote-dash-mock.php
+msgid "Agentlər yenilənir"
+msgstr "Updating agents"
 
 #: inc/consent.php
 msgid "Kuki razılığı"
@@ -6749,10 +6833,6 @@ msgid "Saytın yuxarı zolağı və mobil menyu"
 msgstr "Site top bar and mobile menu"
 
 #: tools/translations
-msgid "Sessiyalar"
-msgstr "Sessions"
-
-#: tools/translations
 msgid "Seçilən rol"
 msgstr "Chosen role"
 
@@ -6975,10 +7055,6 @@ msgstr "Permission denied."
 #: tools/translations
 msgid "İcraçı təyin edib"
 msgstr "Assigned someone"
-
-#: tools/translations
-msgid "İdarə lövhəsi"
-msgstr "Dashboard"
 
 #: tools/translations
 msgid "İdarəetmə (bağlı bölmələr)"
@@ -7599,10 +7675,6 @@ msgstr "WebP files are usually 25-35% smaller, so the page opens faster."
 #: tools/translations
 msgid "WebSite sxeminin dili səhifənin dilinə uyğun deyil"
 msgstr "The WebSite schema language does not match the page language"
-
-#: tools/translations
-msgid "Xəbərdarlıq"
-msgstr "Warning"
 
 #: tools/translations
 msgid "Yerli SEO: şirkət sxemində çatışmayan sahələr"

@@ -99,7 +99,11 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 								<strong>Fixit Remote</strong>
 								<small><?php esc_html_e( 'Uzaqdan qoşulma', 'fixit' ); ?></small>
 							</div>
-							<?php if ( $fixit_remote_shot ) : ?>
+							<?php if ( $fixit_remote_post ) : ?>
+								<a class="hero-slide__shot hero-slide__shot--mock" href="<?php echo esc_url( get_permalink( $fixit_remote_post ) ); ?>" tabindex="-1" aria-hidden="true">
+									<?php fixit_remote_dash_mock( 'slide' ); ?>
+								</a>
+							<?php elseif ( $fixit_remote_shot ) : ?>
 								<a class="hero-slide__shot" href="<?php echo esc_url( get_permalink( $fixit_remote_post ) ); ?>" tabindex="-1" aria-hidden="true">
 									<?php echo fixit_product_screen_img( $fixit_remote_shot[0], '(max-width: 1024px) 100vw, 520px' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</a>

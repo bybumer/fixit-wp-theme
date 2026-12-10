@@ -1,0 +1,23 @@
+{
+"Kamran Əhmədov qoşuldu": {"en": "Kamran Ahmadov connected", "ru": "Камран Ахмедов подключился"},
+"indi": {"en": "now", "ru": "сейчас"},
+"Skript işlədi": {"en": "Script ran", "ru": "Скрипт выполнен"},
+"12 cihaz": {"en": "12 devices", "ru": "12 устройств"},
+"2 dəq": {"en": "2 min", "ru": "2 мин"},
+"Proqram yayıldı": {"en": "Software deployed", "ru": "Программа установлена"},
+"9 dəq": {"en": "9 min", "ru": "9 мин"},
+"Ehtiyat nüsxə hazırdır": {"en": "Backup ready", "ru": "Резервная копия готова"},
+"1 saat": {"en": "1 h", "ru": "1 ч"},
+"Fixit Remote idarə lövhəsi: onlayn cihazlar, sessiyalar və canlı hadisələr": {"en": "Fixit Remote dashboard: online devices, sessions and live events", "ru": "Панель Fixit Remote: устройства онлайн, сеансы и события в реальном времени"},
+"İdarə lövhəsi": {"en": "Dashboard", "ru": "Панель"},
+"Server işləyir": {"en": "Server running", "ru": "Сервер работает"},
+"Günortanız xeyir,": {"en": "Good afternoon,", "ru": "Добрый день,"},
+"Onlayn": {"en": "Online", "ru": "Онлайн"},
+"Sessiyalar": {"en": "Sessions", "ru": "Сеансы"},
+"son 14 gün": {"en": "last 14 days", "ru": "за 14 дней"},
+"Xəbərdarlıq": {"en": "Alerts", "ru": "Оповещения"},
+"açıq": {"en": "open", "ru": "открыто"},
+"Sessiyalar, son 14 gün": {"en": "Sessions, last 14 days", "ru": "Сеансы за 14 дней"},
+"Canlı": {"en": "Live", "ru": "В реальном времени"},
+"Agentlər yenilənir": {"en": "Updating agents", "ru": "Обновление агентов"}
+}

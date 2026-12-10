@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.17.5' );
+define( 'FIXIT_VERSION', '1.17.6' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
@@ -175,6 +175,7 @@ require_once get_template_directory() . '/inc/customizer.php';    // Fərdiləş
 require_once get_template_directory() . '/inc/cpt.php';           // Xidmət və rəy post növləri
 require_once get_template_directory() . '/inc/product-demo.php';  // Məhsul: demo ayarları və ekran görüntüləri
 require_once get_template_directory() . '/inc/product-data.php';  // Məhsul səhifələrinin detallı məzmunu
+require_once get_template_directory() . '/inc/remote-dash-mock.php'; // Fixit Remote: başlıqdakı idarə lövhəsi (HTML/CSS)
 require_once get_template_directory() . '/inc/remote-download.php'; // fixit.az/yukle: Fixit Remote-un yüklənməsi və sayı
 require_once get_template_directory() . '/inc/remote-admin.php';    // Admin: Fixit Remote — son versiya və yükləmə sayı
 require_once get_template_directory() . '/inc/remote-sessions.php'; // Admin: Fixit Remote sessiyaları (id.fixit.az statistikası)

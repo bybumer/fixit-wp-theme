@@ -2829,16 +2829,16 @@ msgid "Tam jurnal"
 msgstr "Полный журнал"
 
 #: inc/product-data.php
-msgid "Ekran pəncərəsi: idarə, qısayollar, yazışma, ekran şəkli və video yazısı"
-msgstr "Окно сеанса: управление, сочетания клавиш, чат, снимок экрана и видеозапись"
+msgid "İdarə lövhəsi: onlayn cihazlar, sessiyalar, xəbərdarlıqlar və serverin vəziyyəti"
+msgstr "Панель управления: устройства онлайн, сеансы, оповещения и состояние сервера"
 
 #: inc/product-data.php
 msgid "Bütün kompüterlər bir siyahıda: sahib, vəziyyət, agent versiyası və bir kliklə qoşulma"
 msgstr "Все компьютеры в одном списке: владелец, состояние, версия агента и подключение в один клик"
 
 #: inc/product-data.php
-msgid "İdarə lövhəsi: onlayn cihazlar, sessiyalar, xəbərdarlıqlar və serverin vəziyyəti"
-msgstr "Панель управления: устройства онлайн, сеансы, оповещения и состояние сервера"
+msgid "Ekran pəncərəsi: idarə, qısayollar, yazışma, ekran şəkli və video yazısı"
+msgstr "Окно сеанса: управление, сочетания клавиш, чат, снимок экрана и видеозапись"
 
 #: inc/product-data.php
 msgid "Ekran bildirişləri: kompüterlərə elan və ya sahib məlumatı forması, cavabların hesabatı"
@@ -3511,6 +3511,90 @@ msgstr "За короткое время отправлено слишком м�
 #: inc/i18n.php
 msgid "Saytın dili"
 msgstr "Язык сайта"
+
+#: inc/remote-dash-mock.php
+msgid "Kamran Əhmədov qoşuldu"
+msgstr "Камран Ахмедов подключился"
+
+#: inc/remote-dash-mock.php
+msgid "indi"
+msgstr "сейчас"
+
+#: inc/remote-dash-mock.php
+msgid "Skript işlədi"
+msgstr "Скрипт выполнен"
+
+#: inc/remote-dash-mock.php
+msgid "12 cihaz"
+msgstr "12 устройств"
+
+#: inc/remote-dash-mock.php
+msgid "2 dəq"
+msgstr "2 мин"
+
+#: inc/remote-dash-mock.php
+msgid "Proqram yayıldı"
+msgstr "Программа установлена"
+
+#: inc/remote-dash-mock.php
+msgid "9 dəq"
+msgstr "9 мин"
+
+#: inc/remote-dash-mock.php
+msgid "Ehtiyat nüsxə hazırdır"
+msgstr "Резервная копия готова"
+
+#: inc/remote-dash-mock.php
+msgid "1 saat"
+msgstr "1 ч"
+
+#: inc/remote-dash-mock.php
+msgid "Fixit Remote idarə lövhəsi: onlayn cihazlar, sessiyalar və canlı hadisələr"
+msgstr "Панель Fixit Remote: устройства онлайн, сеансы и события в реальном времени"
+
+#: inc/remote-dash-mock.php
+msgid "İdarə lövhəsi"
+msgstr "Панель"
+
+#: inc/remote-dash-mock.php
+msgid "Server işləyir"
+msgstr "Сервер работает"
+
+#: inc/remote-dash-mock.php
+msgid "Günortanız xeyir,"
+msgstr "Добрый день,"
+
+#: inc/remote-dash-mock.php
+msgid "Onlayn"
+msgstr "Онлайн"
+
+#: inc/remote-dash-mock.php
+msgid "Sessiyalar"
+msgstr "Сеансы"
+
+#: inc/remote-dash-mock.php
+msgid "son 14 gün"
+msgstr "за 14 дней"
+
+#: inc/remote-dash-mock.php
+msgid "Xəbərdarlıq"
+msgstr "Оповещения"
+
+#: inc/remote-dash-mock.php
+msgid "açıq"
+msgstr "открыто"
+
+#: inc/remote-dash-mock.php
+msgid "Sessiyalar, son 14 gün"
+msgstr "Сеансы за 14 дней"
+
+#: inc/remote-dash-mock.php
+msgid "Canlı"
+msgstr "В реальном времени"
+
+#: inc/remote-dash-mock.php
+msgid "Agentlər yenilənir"
+msgstr "Обновление агентов"
 
 #: inc/consent.php
 msgid "Kuki razılığı"

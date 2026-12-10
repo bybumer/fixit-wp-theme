@@ -146,6 +146,11 @@ while ( have_posts() ) :
 						);
 						?>
 					</figure>
+				<?php elseif ( 'remote' === fixit_product_key( $fixit_post ) ) : ?>
+					<figure class="shot shot--hero shot--mock">
+						<span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+						<?php fixit_remote_dash_mock( 'hero' ); ?>
+					</figure>
 				<?php elseif ( $fixit_screens ) : ?>
 					<figure class="shot shot--hero">
 						<span class="shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>

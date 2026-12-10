@@ -43,7 +43,7 @@ FRONT = [
     'template-remote.php', 'template-remote-privacy.php', 'template-ticket-privacy.php',
     'template-services.php',
     'inc/faq.php', 'inc/product-data.php', 'inc/seo.php', 'inc/contact-form.php',
-    'inc/i18n.php',
+    'inc/i18n.php', 'inc/remote-dash-mock.php',
     'inc/consent.php', 'inc/remote-pricing.php', 'inc/remote-trial.php',
     'template-remote-guide.php', 'template-privacy.php',
 ]
