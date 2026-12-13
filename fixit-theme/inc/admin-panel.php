@@ -110,7 +110,6 @@ function fixit_panel_page() {
 		)
 	) : 0;
 	$trial_all = post_type_exists( 'fixit_trial' ) ? fixit_panel_count( 'fixit_trial' ) : 0;
-	$dl        = function_exists( 'fixit_remote_download_totals' ) ? fixit_remote_download_totals() : null;
 	$audit     = get_option( 'fixit_seo_audit_last' );
 	$fx        = get_option( 'fixit_fx_rates' );
 	$release   = get_site_transient( 'fixit_update_release' );
@@ -153,38 +152,6 @@ function fixit_panel_page() {
 				admin_url( 'edit.php?post_type=fixit_trial' ),
 				$trial_new ? 'warn' : 'ok'
 			);
-			if ( $dl ) {
-				fixit_panel_card(
-					__( 'Fixit Remote yükləmələri', 'fixit' ),
-					(string) $dl['d7'],
-					/* translators: 1: bu gün, 2: 30 gün */
-					sprintf( __( 'son 7 gündə · bu gün %1$d · 30 gündə %2$d', 'fixit' ), $dl['today'], $dl['d30'] ),
-					admin_url( 'admin.php?page=fixit-remote' )
-				);
-			}
-
-			if ( function_exists( 'fixit_rs_fetch' ) ) {
-				$rs = get_option( 'fixit_rs_last' );
-				if ( is_array( $rs ) && isset( $rs['at'] ) ) {
-					fixit_panel_card(
-						__( 'Fixit Remote sessiyaları', 'fixit' ),
-						(string) (int) $rs['today'],
-						/* translators: 1: bu gün aktiv cihaz, 2: son yoxlamada gedən sessiya, 3: vaxt */
-						sprintf( __( 'bu gün sessiya · %1$d aktiv cihaz · son yoxlama %3$s: %2$d gedən sessiya', 'fixit' ), (int) $rs['active'], (int) $rs['sessions'], wp_date( 'H:i', (int) $rs['at'] ) ),
-						admin_url( 'admin.php?page=fixit-remote-sessions' ),
-						'ok'
-					);
-				} else {
-					fixit_panel_card(
-						__( 'Fixit Remote sessiyaları', 'fixit' ),
-						'—',
-						'' !== (string) get_option( 'fixit_rs_token', '' ) ? __( 'Canlı rəqəmlər üçün səhifəni açın.', 'fixit' ) : __( 'id.fixit.az statistika açarı yazılmayıb.', 'fixit' ),
-						admin_url( 'admin.php?page=fixit-remote-sessions' ),
-						'warn'
-					);
-				}
-			}
-
 			if ( is_array( $audit ) && isset( $audit['score'] ) ) {
 				$score = (int) $audit['score'];
 				fixit_panel_card(
@@ -277,7 +244,7 @@ function fixit_panel_menu_order() {
 	if ( empty( $submenu['fixit'] ) ) {
 		return;
 	}
-	$order = array( 'fixit', 'fixit-seo-audit', 'fixit-seo', 'edit.php?post_type=fixit_message', 'fixit-demo-stats', 'fixit-smtp' );
+	$order = array( 'fixit', 'fixit-seo-audit', 'fixit-seo', 'edit.php?post_type=fixit_message', 'fixit-smtp' );
 	usort(
 		$submenu['fixit'],
 		function ( $a, $b ) use ( $order ) {

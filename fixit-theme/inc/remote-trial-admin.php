@@ -19,13 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
    1. Menyu
    ============================================================ */
 /**
- * Sıra: İcmal, Sınaq müraciətləri (post növünün öz bəndi), Qiymətlər və sınaq.
- * «İcmal» post növünün bəndindən (prioritet 10) əvvəl əlavə olunmalıdır.
+ * Sıra: Sınaq müraciətləri (post növünün öz bəndi), Qiymətlər və sınaq.
  */
-function fixit_trial_admin_menu_first() {
-	add_submenu_page( 'fixit-remote', __( 'Fixit Remote', 'fixit' ), __( 'İcmal', 'fixit' ), 'manage_options', 'fixit-remote', 'fixit_remote_admin_page' );
-}
-add_action( 'admin_menu', 'fixit_trial_admin_menu_first', 9 );
 
 function fixit_trial_admin_menu() {
 	add_submenu_page( 'fixit-remote', __( 'Qiymətlər və sınaq', 'fixit' ), __( 'Qiymətlər və sınaq', 'fixit' ), 'manage_options', 'fixit-remote-settings', 'fixit_trial_settings_page' );

@@ -6,8 +6,8 @@
  * Ünvan qısadır ki, dəstək telefonda "fixit.az/yukle yazın" deyə bilsin.
  * Sorğu ən son quraşdırmadan işləyən EXE-yə yönləndirilir (FIXIT_REMOTE_WINDOWS).
  *
- * Yükləmələr gün və mənbə üzrə sayılır, admin paneldə «Fixit Remote»
- * səhifəsində görünür (inc/remote-admin.php). IP və brauzer saxlanılmır, yalnız say.
+ * Yükləmələr gün və mənbə üzrə sayılır (option fixit_remote_downloads).
+ * Statistika stats.fixit.az-dadır. IP və brauzer saxlanılmır, yalnız say.
  *
  * Yalnız 404 olanda işləyir: eyni adda səhifə yaradılsa, o üstündür.
  *

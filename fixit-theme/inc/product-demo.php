@@ -252,8 +252,7 @@ function fixit_product_open_demo_url( $post_id ) {
 /**
  * Demo linkinə mənbə əlavə edir: `?src=home` və s.
  *
- * Demo serveri bunu ziyarətə yazır və «Demo statistikası» səhifəsində hansı
- * düymənin işlədiyi görünür (bax inc/demo-stats.php → 'source' adları).
+ * Demo serveri bunu ziyarətə yazır; hansı düymənin işlədiyi stats.fixit.az-da görünür.
  *
  * @param string $url Demo ünvanı.
  * @param string $src Saytdakı yer: home, mehsul-hero, mehsul-demo, mehsul-rol, mehsullar.

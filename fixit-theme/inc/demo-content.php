@@ -119,10 +119,28 @@ function fixit_run_setup() {
 	fixit_create_menu();
 	fixit_trash_sample_post();
 	fixit_migrate_support_stat();
+	fixit_drop_stats_options();
 
 	flush_rewrite_rules();
 	update_option( 'fixit_demo_installed', FIXIT_VERSION );
 	update_option( 'fixit_seed_rev', FIXIT_SEED_REV );
+}
+
+/**
+ * Statistika 1.17.7-də saytdan çıxdı (indi stats.fixit.az-dadır).
+ * Onun bazada qalan açarları, ayarları və keşi silinir. Yükləmə sayğacı
+ * (fixit_remote_downloads) qalır: fixit.az/yukle hələ də sayır.
+ */
+function fixit_drop_stats_options() {
+	global $wpdb;
+	$prefixes = array( 'fixit_rs_', 'fixit_demo_stats_', 'fixit_remote_gh_stats' );
+	foreach ( $prefixes as $prefix ) {
+		foreach ( array( '', '_transient_', '_transient_timeout_' ) as $wp ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $wp . $prefix ) . '%' ) );
+		}
+	}
+	wp_cache_flush();
 }
 
 /**

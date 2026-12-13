@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.17.6' );
+define( 'FIXIT_VERSION', '1.17.7' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
@@ -177,8 +177,7 @@ require_once get_template_directory() . '/inc/product-demo.php';  // Məhsul: de
 require_once get_template_directory() . '/inc/product-data.php';  // Məhsul səhifələrinin detallı məzmunu
 require_once get_template_directory() . '/inc/remote-dash-mock.php'; // Fixit Remote: başlıqdakı idarə lövhəsi (HTML/CSS)
 require_once get_template_directory() . '/inc/remote-download.php'; // fixit.az/yukle: Fixit Remote-un yüklənməsi və sayı
-require_once get_template_directory() . '/inc/remote-admin.php';    // Admin: Fixit Remote — son versiya və yükləmə sayı
-require_once get_template_directory() . '/inc/remote-sessions.php'; // Admin: Fixit Remote sessiyaları (id.fixit.az statistikası)
+require_once get_template_directory() . '/inc/remote-admin.php';    // Admin: «Fixit Remote» menyusu (sınaq müraciətləri)
 require_once get_template_directory() . '/inc/currency.php';      // Valyuta məzənnələri (AMB): qiymətlərin USD / RUB ekvivalenti
 require_once get_template_directory() . '/inc/remote-pricing.php';  // Fixit Remote: qiymət cədvəli (agent sayına görə)
 require_once get_template_directory() . '/inc/remote-trial.php';    // Fixit Remote: 14 günlük sınaq müraciəti, məktub, admin izləmə
@@ -191,7 +190,6 @@ require_once get_template_directory() . '/inc/seo.php';           // Meta teqlə
 require_once get_template_directory() . '/inc/seo-admin.php';     // Admin paneldə SEO izləmə lövhəsi
 require_once get_template_directory() . '/inc/seo-audit.php';     // SEO auditi: bütün sayt, üç dil, hesabat
 require_once get_template_directory() . '/inc/admin-panel.php';   // FIXIT menyusu və icmal səhifəsi
-require_once get_template_directory() . '/inc/demo-stats.php';    // Admin paneldə demo.fixit.az ziyarət statistikası
 require_once get_template_directory() . '/inc/analytics.php';     // GA4, Meta Pixel, LinkedIn Insight, Clarity (yalnız razılıqla)
 require_once get_template_directory() . '/inc/consent.php';       // Kuki razılığı zolağı, məxfilik keçidləri
 require_once get_template_directory() . '/inc/updater.php';       // GitHub relizlərindən avtomatik yeniləmə

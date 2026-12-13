@@ -58,12 +58,11 @@ fixit-web/
         ├── seo.php           ← meta teqlər + Google struktur məlumatları
         ├── seo-admin.php     ← admin paneldəki SEO izləmə lövhəsi
         ├── remote-download.php ← fixit.az/yukle: Fixit Remote yükləməsi, sayğac, son versiya
-        ├── remote-admin.php  ← admin: «Fixit Remote» — son versiya, fayllar, yükləmə sayı
+        ├── remote-admin.php  ← admin: «Fixit Remote» menyusu (sınaq müraciətləri)
         ├── remote-pricing.php ← Fixit Remote qiymət cədvəli və kalkulyator (kompüter sayına görə)
         ├── remote-trial.php  ← 14 günlük sınaq: forma, məktub, şəxsi yükləmə linki (fixit.az/sinaq-paketi)
         ├── remote-trial-admin.php ← admin: sınaq müraciətləri, «Qiymətlər və sınaq» ayarları
         ├── consent.php       ← kuki razılığı zolağı, footerdəki «Məxfilik siyasəti» və «Kuki ayarları»
-        ├── demo-stats.php    ← admin paneldə demo.fixit.az ziyarət statistikası
         ├── analytics.php     ← GA4, Meta Pixel, LinkedIn Insight, Clarity (Fərdiləşdir → Analitika və reklam)
         └── updater.php       ← GitHub relizlərindən avtomatik yeniləmə
 ```
@@ -114,11 +113,9 @@ brauzeri yeniləmək kifayətdir, heç nə köçürmək lazım deyil.
 | Xidmət mətnləri, ikonlar, üstünlüklər | Admin → **Xidmətlər** |
 | Məhsul adı, qısa təsvir, əsas xüsusiyyətlər | Admin → **Məhsullar** |
 | Məhsulun demo ünvanı, demo rejimi, **ekran görüntüləri** | Admin → Məhsullar → məhsulu açın → **Demo və ekran görüntüləri** |
-| Fixit Remote-un son versiyası, faylları, neçə dəfə yükləndiyi | Admin → **Fixit Remote** (başlanğıc səhifəsində də vidcet var). Saytdakı «Yüklə» düymələri həmişə ən son versiyanı verir, heç nə dəyişmək lazım deyil |
-| Pulsuz (ictimai) Fixit Remote-un sessiyaları: hazırda onlayn cihaz və gedən sessiyalar (30 san-dən bir yenilənir), günlər üzrə sessiya, müddət, aktiv cihaz, yeni quraşdırma | Admin → **Fixit Remote → Sessiyalar** (`inc/remote-sessions.php`). Mənbə id.fixit.az `/api/stats` (mərkəz 1.17.4+); açar mərkəzdə `FIXITREMOTE_STATS_TOKEN` (update.env), saytda «Bağlantı» bölməsində, şifrəli saxlanılır. Lokal sınaq: `define( 'FIXIT_REMOTE_STATS_SERVER', 'http://host.docker.internal:PORT' );` |
+| Yükləmələr, Fixit Remote sessiyaları, demo ziyarətləri (statistika) | Ayrıca panel: **stats.fixit.az** (1.17.7-dən saytın admin panelində yoxdur) |
 | Saytın ümumi vəziyyəti: yeni müraciətlər, SEO balı, SMTP, versiya, məzənnələr | Admin → **FIXIT → İcmal** |
 | Admin panelin dili (EN / AZ) | Yuxarı zolaqda dil düyməsi (bax: **6. Dillər**) |
-| Demoya kim gəldi, hansı rolu seçdi, nə etdi | Admin → **FIXIT → Demo statistikası** (bir dəfəlik: «Ayarlar» → açar yarat → demo serverinin `.env`-inə `DEMO_STATS_TOKEN`; bax Fixit-Ticket-System `DEPLOY-DEMO.md` §9) |
 | Sorğu Sistemi-nin hazır ekran görüntülərini demodan yenidən çəkmək | `python tools/demo-ekranlar.py` (Chrome + Node 22+; admin qalereyası boşdursa bunlar göstərilir) |
 | Fixit Remote-un ekran görüntülərini demodan yenidən çəkmək | `python tools/remote-ekranlar.py` (eyni tələblər; başlıqlar `inc/product-data.php` → `remote` → `screens`) |
 | Fixit Remote-un qiymətləri, paketləri, qiymətləri saytda göstərmək, sınaq bələdçisinin göndərilmə qaydası | Admin → **Fixit Remote → Qiymətlər və sınaq** (qiymətlər yalnız «Qiymətləri saytda göstər» seçiləndə görünür) |
@@ -237,8 +234,7 @@ seçiləndə WordPress-in Azərbaycan dil paketi avtomatik quraşdırılır; pak
 yüklənə bilməsə WordPress-in öz mətnləri ingiliscə qalır, temanınkı yenə
 azərbaycanca olur (`inc/admin-locale.php`; AJAX, REST və cron-a toxunulmur,
 saytın ön hissəsi dəyişmir). Temanın admin mətnləri Azərbaycan dilində yazılıb, ingiliscə
-tərcüməsi `tools/translations/17-admin-remote.json`, `18-admin-site.json`,
-`19-admin-demo-stats.json`-dadır: yeni admin mətni əlavə edəndə onun `en`
+tərcüməsi `tools/translations/17-admin-remote.json` və `18-admin-site.json`-dadır: yeni admin mətni əlavə edəndə onun `en`
 tərcüməsini də yazın. Sahibə gedən bildirişlər (yeni müraciət, sınaq müraciəti,
 paket verilə bilmədi) ingiliscədir; müştəriyə gedən məktublar müştərinin
 dilindədir (`fixit_trial_in_lang`).
