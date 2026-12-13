@@ -1520,337 +1520,9 @@ msgstr "Написать в WhatsApp"
 msgid "Əlaqə formu"
 msgstr "Форма связи"
 
-#: template-remote-privacy.php
+#: template-ticket-privacy.php
 msgid "Məxfilik"
 msgstr "Конфиденциальность"
-
-#: template-remote-privacy.php
-msgid "Fixit Remote — Məxfilik siyasəti"
-msgstr "Fixit Remote — Политика конфиденциальности"
-
-#: template-remote-privacy.php
-msgid "Mobil tətbiq (Android və iOS) haqqında. Son yenilənmə: 18 oktyabr 2026."
-msgstr "О мобильном приложении (Android и iOS). Последнее обновление: 18 октября 2026 г."
-
-#: template-remote-privacy.php
-msgid "Qısa cavab"
-msgstr "Коротко"
-
-#: template-remote-privacy.php
-msgid "Reklam, analitika, çökmə hesabatı və izləmə vasitəsi yoxdur."
-msgstr "Нет рекламы, аналитики, отчётов о сбоях и средств отслеживания."
-
-#: template-remote-privacy.php
-msgid "Məlumat satılmır və heç bir üçüncü tərəfə verilmir."
-msgstr "Данные не продаются и не передаются третьим лицам."
-
-#: template-remote-privacy.php
-msgid "Tətbiq iki serverlə işləyir:"
-msgstr "Приложение работает с двумя серверами:"
-
-#: template-remote-privacy.php
-msgid "Fixit-in ID serveri"
-msgstr "ID-сервер Fixit"
-
-#: template-remote-privacy.php
-msgid "cihazlar arasında qoşulmanı qurmaq üçün. Orada yalnız bunun üçün lazım olan minimum saxlanılır; ekran görüntüsü saxlanılmır."
-msgstr "для установки соединения между устройствами. На нём хранится только необходимый для этого минимум; изображение экрана не сохраняется."
-
-#: template-remote-privacy.php
-msgid "Şirkətinizin serveri"
-msgstr "Сервер вашей компании"
-
-#: template-remote-privacy.php
-msgid "istəyə görə"
-msgstr "по желанию"
-
-#: template-remote-privacy.php
-msgid "komandalar, cihazlar və yazışma. Server şirkətinizdə qurulubsa, məlumat orada qalır və Fixit-in ona çıxışı yoxdur. Bulud variantında məlumat yalnız şirkətiniz üçün ayrılmış serverdə, müqaviləyə uyğun saxlanılır."
-msgstr "команды, устройства и переписка. Если сервер установлен в вашей компании, данные остаются там и у Fixit к ним нет доступа. В облачном варианте данные хранятся на сервере, выделенном только для вашей компании, в соответствии с договором."
-
-#: template-remote-privacy.php
-msgid "1. ID ilə qoşulma (id.fixit.az)"
-msgstr "1. Подключение по ID (id.fixit.az)"
-
-#: template-remote-privacy.php
-msgid "Telefonunuzun ekranını paylaşmağı açdığınız zaman telefon ID serverində qeydiyyatdan keçir. Server bunları saxlayır:"
-msgstr "Когда вы включаете демонстрацию экрана, телефон регистрируется на ID-сервере. Сервер хранит:"
-
-#: template-remote-privacy.php
-msgid "tətbiqin yaratdığı təsadüfi cihaz kimliyi və 9 rəqəmli ID nömrəsi,"
-msgstr "случайный идентификатор устройства, созданный приложением, и 9-значный ID-номер,"
-
-#: template-remote-privacy.php
-msgid "cihazın adı (telefonun adı və ya modeli) və əməliyyat sisteminin versiyası,"
-msgstr "имя устройства (название или модель телефона) и версию операционной системы,"
-
-#: template-remote-privacy.php
-msgid "qoşulma parolunun hash-i — parolun özü serverə heç vaxt göndərilmir,"
-msgstr "хеш пароля подключения — сам пароль на сервер никогда не отправляется,"
-
-#: template-remote-privacy.php
-msgid "son əlaqə vaxtı,"
-msgstr "время последнего соединения,"
-
-#: template-remote-privacy.php
-msgid "ID nömrəsinin sonuncu dəfə yeniləndiyi vaxt."
-msgstr "время последнего обновления ID-номера."
-
-#: template-remote-privacy.php
-msgid "Hər qoşulma cəhdi təhlükəsizlik jurnalına yazılır: vaxt, ID nömrəsi, IP ünvanı və nəticə. Bu, parol təxmin etmə cəhdlərini aşkar edib dayandırmaq üçündür."
-msgstr "Каждая попытка подключения записывается в журнал безопасности: время, ID-номер, IP-адрес и результат. Это нужно для обнаружения и пресечения попыток подбора пароля."
-
-#: template-remote-privacy.php
-msgid "ID nömrəsini Ayarlar → \"ID-ni yenilə\" ilə gündə bir dəfə dəyişmək olar: server yeni nömrə verir, köhnə nömrə ilə bu telefona artıq qoşulmaq olmur. Bunun üçün telefon serverə qısa müddətə qoşulur (ekran paylaşımı bağlı olsa da). Yeniləmə də jurnala yazılır: vaxt, köhnə və yeni ID nömrəsi, IP ünvanı."
-msgstr "ID-номер можно менять раз в сутки в «Настройки» → «Обновить ID» (в приложении: «ID-ni yenilə»): сервер выдаёт новый номер, и по старому к этому телефону больше не подключиться. Для этого телефон ненадолго подключается к серверу (даже если демонстрация экрана выключена). Обновление тоже записывается в журнал: время, старый и новый ID-номер, IP-адрес."
-
-#: template-remote-privacy.php
-msgid "Qoşulma zamanı ekran görüntüsü, toxunuş və klaviatura əmrləri server vasitəsilə real vaxtda qarşı tərəfə ötürülür. Server onları saxlamır. Bütün əlaqə şifrəli kanal (HTTPS/TLS) ilə gedir."
-msgstr "Во время подключения изображение экрана, касания и команды клавиатуры передаются другой стороне через сервер в реальном времени. Сервер их не сохраняет. Весь обмен идёт по шифрованному каналу (HTTPS/TLS)."
-
-#: template-remote-privacy.php
-msgid "2. Telefonun ekranını paylaşmaq"
-msgstr "2. Демонстрация экрана телефона"
-
-#: template-remote-privacy.php
-msgid "Yalnız siz açanda işləyir. Bağlı olanda telefon ID serverinə qoşulmur."
-msgstr "Работает только когда вы её включаете. В выключенном состоянии телефон к ID-серверу не подключается."
-
-#: template-remote-privacy.php
-msgid "Kimsə qoşulmaq istəyəndə telefon hər dəfə sizdən icazə soruşur."
-msgstr "Когда кто-то хочет подключиться, телефон каждый раз спрашивает ваше разрешение."
-
-#: template-remote-privacy.php
-msgid "Ekranı yazmağa Android-in öz icazə pəncərəsi ilə razılıq verirsiniz."
-msgstr "Согласие на запись экрана вы даёте в стандартном окне разрешения Android."
-
-#: template-remote-privacy.php
-msgid "Paylaşım davam etdiyi müddətdə bildiriş daim görünür; istənilən an dayandıra bilərsiniz."
-msgstr "Пока идёт демонстрация, уведомление постоянно на экране; остановить её можно в любой момент."
-
-#: template-remote-privacy.php
-msgid "Qoşulan tərəf ekranınıza yalnız baxır — telefonu idarə edə bilməz."
-msgstr "Подключившаяся сторона только смотрит на экран — управлять телефоном она не может."
-
-#: template-remote-privacy.php
-msgid "3. Başqa cihaza qoşulmaq"
-msgstr "3. Подключение к другому устройству"
-
-#: template-remote-privacy.php
-msgid "Qoşulduğunuz kompüterin ekranı telefona gəlir, toxunuş və klaviatura əmrləriniz oraya gedir. Görüntü telefonda yazılmır və saxlanılmır."
-msgstr "Экран компьютера, к которому вы подключились, передаётся на телефон, а ваши касания и команды клавиатуры — на компьютер. Изображение на телефоне не записывается и не сохраняется."
-
-#: template-remote-privacy.php
-msgid "4. Şirkətinizin serveri"
-msgstr "4. Сервер вашей компании"
-
-#: template-remote-privacy.php
-msgid "\"Kontaktlar\" və yazışma bölmələri işlədiyiniz şirkətin serverinə qoşulur (ünvanı özünüz yazırsınız) və istifadəçi adı ilə parol tələb edir. Komandalar, əməkdaşların adları, cihazlar və mesajlar həmin serverdə saxlanılır. Bu məlumatın sahibi şirkətdir. Server şirkətin öz infrastrukturundadırsa, Fixit-in ona çıxışı yoxdur. Şirkət bulud variantını seçibsə, server Fixit-in buludunda yalnız həmin şirkət üçün ayrılır və məlumat müqaviləyə uyğun saxlanılır. Onunla bağlı suallar üçün şirkətinizin administratoruna müraciət edin."
-msgstr "Разделы «Контакты» и переписка подключаются к серверу компании, в которой вы работаете (адрес вы вводите сами), и требуют имя пользователя и пароль. Команды, имена сотрудников, устройства и сообщения хранятся на этом сервере. Эти данные принадлежат компании. Если сервер установлен в инфраструктуре компании, у Fixit к нему нет доступа. Если компания выбрала облачный вариант, сервер работает в облаке Fixit, выделен только для этой компании, а данные хранятся в соответствии с договором. По вопросам о них обращайтесь к администратору вашей компании."
-
-#: template-remote-privacy.php
-msgid "5. Telefonda nə saxlanılır"
-msgstr "5. Что хранится на телефоне"
-
-#: template-remote-privacy.php
-msgid "Məlumat"
-msgstr "Данные"
-
-#: template-remote-privacy.php
-msgid "Harada"
-msgstr "Где"
-
-#: template-remote-privacy.php
-msgid "Nə üçün"
-msgstr "Зачем"
-
-#: template-remote-privacy.php
-msgid "Server ünvanları və sertifikat izi"
-msgstr "Адреса серверов и отпечаток сертификата"
-
-#: template-remote-privacy.php
-msgid "Tətbiqin öz yaddaşında"
-msgstr "Во внутреннем хранилище приложения"
-
-#: template-remote-privacy.php
-msgid "Hər dəfə yazmamaq və serverin dəyişdiyini tutmaq üçün"
-msgstr "Чтобы не вводить каждый раз и замечать подмену сервера"
-
-#: template-remote-privacy.php
-msgid "Sessiya açarı (12 saat)"
-msgstr "Ключ сессии (12 часов)"
-
-#: template-remote-privacy.php
-msgid "Sistemin şifrəli anbarında"
-msgstr "В зашифрованном хранилище системы"
-
-#: template-remote-privacy.php
-msgid "Hər açılışda yenidən daxil olmamaq üçün"
-msgstr "Чтобы не входить заново при каждом запуске"
-
-#: template-remote-privacy.php
-msgid "İstifadəçi adı"
-msgstr "Имя пользователя"
-
-#: template-remote-privacy.php
-msgid "Giriş formasını doldurmaq üçün"
-msgstr "Для заполнения формы входа"
-
-#: template-remote-privacy.php
-msgid "Hesab parolu"
-msgstr "Пароль учётной записи"
-
-#: template-remote-privacy.php
-msgid "Yalnız \"Parolu yadda saxla\" seçilibsə"
-msgstr "Только если выбрано «Запомнить пароль»"
-
-#: template-remote-privacy.php
-msgid "Qoşulduğunuz cihazların parolları"
-msgstr "Пароли устройств, к которым вы подключаетесь"
-
-#: template-remote-privacy.php
-msgid "Yalnız yadda saxlamağı seçdiyiniz cihazlar üçün"
-msgstr "Только для устройств, которые вы решили запомнить"
-
-#: template-remote-privacy.php
-msgid "Telefonun öz ID-si, onu nə vaxt yeniləmək olar və qoşulma parolu"
-msgstr "Собственный ID телефона, время, когда его можно обновить, и пароль подключения"
-
-#: template-remote-privacy.php
-msgid "Ekran paylaşımı üçün"
-msgstr "Для демонстрации экрана"
-
-#: template-remote-privacy.php
-msgid "Son qoşulmalar siyahısı"
-msgstr "Список последних подключений"
-
-#: template-remote-privacy.php
-msgid "Tez yenidən qoşulmaq üçün"
-msgstr "Для быстрого повторного подключения"
-
-#: template-remote-privacy.php
-msgid "Görünüş ayarları"
-msgstr "Настройки внешнего вида"
-
-#: template-remote-privacy.php
-msgid "Mövzu və idarə rejimi"
-msgstr "Тема и режим управления"
-
-#: template-remote-privacy.php
-msgid "Son qoşulmaları Ayarlar → \"Qoşulma tarixçəsi\" ilə, sertifikatı və saxlanmış parolu Ayarlar → \"Serveri unut\" ilə silmək olar. Tətbiqi silmək bunların hamısını telefondan silir."
-msgstr "Последние подключения удаляются в Настройках → «История подключений», сертификат и сохранённый пароль — в Настройках → «Забыть сервер». Удаление приложения стирает всё это с телефона."
-
-#: template-remote-privacy.php
-msgid "6. İcazələr"
-msgstr "6. Разрешения"
-
-#: template-remote-privacy.php
-msgid "İnternet"
-msgstr "Интернет"
-
-#: template-remote-privacy.php
-msgid "serverlərə qoşulmaq üçün."
-msgstr "для подключения к серверам."
-
-#: template-remote-privacy.php
-msgid "Şəbəkə vəziyyəti"
-msgstr "Состояние сети"
-
-#: template-remote-privacy.php
-msgid "bağlantı olmadıqda düzgün mesaj göstərmək üçün."
-msgstr "чтобы показать понятное сообщение при отсутствии связи."
-
-#: template-remote-privacy.php
-msgid "Bildirişlər"
-msgstr "Уведомления"
-
-#: template-remote-privacy.php
-msgid "ekran paylaşımı açıq olduğunu göstərmək üçün."
-msgstr "чтобы показывать, что демонстрация экрана включена."
-
-#: template-remote-privacy.php
-msgid "Ekran paylaşımı xidməti"
-msgstr "Служба демонстрации экрана"
-
-#: template-remote-privacy.php
-msgid "yalnız sizin başlatdığınız paylaşım müddətində ekranı göndərmək üçün."
-msgstr "для передачи экрана только во время запущенной вами демонстрации."
-
-#: template-remote-privacy.php
-msgid "Tətbiq kamera, mikrofon, kontaktlar, məkan və fayllara müraciət etmir."
-msgstr "Приложение не обращается к камере, микрофону, контактам, геолокации и файлам."
-
-#: template-remote-privacy.php
-msgid "7. Üçüncü tərəflər"
-msgstr "7. Третьи лица"
-
-#: template-remote-privacy.php
-msgid "Yoxdur. Tətbiqdə reklam, analitika, çökmə hesabatı və izləmə vasitəsi istifadə olunmur."
-msgstr "Отсутствуют. В приложении не используются реклама, аналитика, отчёты о сбоях и средства отслеживания."
-
-#: template-remote-privacy.php
-msgid "8. Məlumatın silinməsi"
-msgstr "8. Удаление данных"
-
-#: template-remote-privacy.php
-msgid "Fixit Remote tətbiqinin ID serverindəki (id.fixit.az) məlumatınızın silinməsini belə istəyə bilərsiniz:"
-msgstr "Запросить удаление ваших данных с ID-сервера Fixit Remote (id.fixit.az) можно так:"
-
-#: template-remote-privacy.php
-msgid "Bu ünvana \"Məlumatın silinməsi\" mövzusu ilə yazın:"
-msgstr "Напишите на этот адрес с темой «Удаление данных»:"
-
-#: template-remote-privacy.php
-msgid "Məktubda telefonunuzun 9 rəqəmli ID nömrəsini göstərin — o, tətbiqin \"Əsas\" səhifəsində görünür."
-msgstr "Укажите в письме 9-значный ID-номер телефона — он виден на странице «Главная» в приложении."
-
-#: template-remote-privacy.php
-msgid "Həmin ID-yə aid məlumat 30 gün ərzində silinir və nəticə barədə sizə cavab yazılır."
-msgstr "Данные по этому ID удаляются в течение 30 дней, и мы сообщаем вам результат."
-
-#: template-remote-privacy.php
-msgid "Silinir:"
-msgstr "Удаляется:"
-
-#: template-remote-privacy.php
-msgid "cihaz qeydi (cihaz kimliyi, ID nömrəsi, cihazın adı, əməliyyat sisteminin versiyası, parolun hash-i, son əlaqə vaxtı, ID-nin yenilənmə vaxtı) və həmin cihazın indiki və əvvəlki ID nömrələrinə aid qoşulma jurnalı (vaxt, IP ünvanı, nəticə)."
-msgstr "запись устройства (идентификатор устройства, ID-номер, имя устройства, версия ОС, хеш пароля, время последнего соединения, время последнего обновления ID) и журнал подключений по текущему и прежним ID-номерам этого устройства (время, IP-адрес, результат)."
-
-#: template-remote-privacy.php
-msgid "Qalmır:"
-msgstr "Остаётся:"
-
-#: template-remote-privacy.php
-msgid "ID serverində bu ID-yə aid heç nə saxlanılmır. Ekran görüntüsü heç vaxt saxlanılmır."
-msgstr "на ID-сервере ничего по этому ID не сохраняется. Изображение экрана не хранится никогда."
-
-#: template-remote-privacy.php
-msgid "Silmə istəyi olmadıqda cihaz qeydi və qoşulma jurnalı xidmətin işləməsi və təhlükəsizliyi üçün saxlanılır."
-msgstr "Без запроса на удаление запись устройства и журнал подключений хранятся для работы и безопасности сервиса."
-
-#: template-remote-privacy.php
-msgid "Telefonda saxlananları tətbiqi silməklə özünüz silə bilərsiniz (bax: 5-ci bənd). Şirkət serverindəki hesab və mesajlar şirkətinizə məxsusdur — onların silinməsi üçün şirkətinizin administratoruna müraciət edin."
-msgstr "Хранящееся на телефоне вы можете удалить сами, удалив приложение (см. пункт 5). Учётная запись и сообщения на сервере компании принадлежат вашей компании — для их удаления обратитесь к её администратору."
-
-#: template-remote-privacy.php
-msgid "9. Uşaqlar"
-msgstr "9. Дети"
-
-#: template-remote-privacy.php
-msgid "Tətbiq iş aləti kimi nəzərdə tutulub və uşaqlara ünvanlanmır."
-msgstr "Приложение предназначено как рабочий инструмент и не ориентировано на детей."
-
-#: template-remote-privacy.php
-msgid "10. Dəyişikliklər"
-msgstr "10. Изменения"
-
-#: template-remote-privacy.php
-msgid "Bu siyasət dəyişəndə yeni mətn bu ünvanda dərc olunur və yuxarıdakı tarix yenilənir."
-msgstr "При изменении политики новый текст публикуется по этому адресу, а дата выше обновляется."
-
-#: template-remote-privacy.php
-msgid "Sual və müraciətlər üçün:"
-msgstr "По вопросам и обращениям:"
 
 #: template-ticket-privacy.php
 msgid "FIXIT Ticket: Məxfilik siyasəti"
@@ -1865,12 +1537,20 @@ msgid "Qısaca"
 msgstr "Коротко"
 
 #: template-ticket-privacy.php
+msgid "Reklam, analitika, çökmə hesabatı və izləmə vasitəsi yoxdur."
+msgstr "Нет рекламы, аналитики, отчётов о сбоях и средств отслеживания."
+
+#: template-ticket-privacy.php
 msgid "Tətbiq yalnız şirkətinizin öz FIXIT Ticket serveri ilə işləyir. Ünvanı siz yazırsınız və məlumat o serverə gedir."
 msgstr "Приложение работает только с собственным сервером FIXIT Ticket вашей компании. Адрес вы вводите сами, и данные отправляются на этот сервер."
 
 #: template-ticket-privacy.php
 msgid "FIXIT (tətbiqin tərtibatçısı) sizin hesabınızı, sorğularınızı və fayllarınızı görmür və saxlamır."
 msgstr "FIXIT (разработчик приложения) не видит и не хранит вашу учётную запись, обращения и файлы."
+
+#: template-ticket-privacy.php
+msgid "Məlumat satılmır və heç bir üçüncü tərəfə verilmir."
+msgstr "Данные не продаются и не передаются третьим лицам."
 
 #: template-ticket-privacy.php
 msgid "1. Kim nəyə cavabdehdir"
@@ -2021,12 +1701,20 @@ msgid "7. Uşaqlar"
 msgstr "7. Дети"
 
 #: template-ticket-privacy.php
+msgid "Tətbiq iş aləti kimi nəzərdə tutulub və uşaqlara ünvanlanmır."
+msgstr "Приложение предназначено как рабочий инструмент и не ориентировано на детей."
+
+#: template-ticket-privacy.php
 msgid "8. Dəyişikliklər"
 msgstr "8. Изменения"
 
 #: template-ticket-privacy.php
 msgid "Siyasət dəyişəndə bu səhifə yenilənir, yuxarıdakı tarix dəyişir."
 msgstr "При изменении политики эта страница обновляется, а дата вверху меняется."
+
+#: template-ticket-privacy.php
+msgid "Sual və müraciətlər üçün:"
+msgstr "По вопросам и обращениям:"
 
 #: template-services.php
 msgid "İKT Xidmətləri"
@@ -3273,6 +2961,10 @@ msgid "Canlı interfeys trafiki"
 msgstr "Живой трафик интерфейсов"
 
 #: inc/product-data.php
+msgid "Bildirişlər"
+msgstr "Уведомления"
+
+#: inc/product-data.php
 msgid "Telegram, e-poçt (SMTP), WhatsApp və masaüstü"
 msgstr "Telegram, почта (SMTP), WhatsApp и рабочий стол"
 
@@ -4317,6 +4009,10 @@ msgid "Kimindir"
 msgstr "Владелец"
 
 #: template-privacy.php
+msgid "Nə üçün"
+msgstr "Зачем"
+
+#: template-privacy.php
 msgid "Müddət"
 msgstr "Срок"
 
@@ -4423,6 +4119,10 @@ msgstr "Мобильное приложение FIXIT Ticket"
 #: template-privacy.php
 msgid "Şirkətinizin serverində qurulan sistemlərdə (Fixit Remote, Sorğu Sistemi) məlumat sizin serverinizdə qalır və onu siz idarə edirsiniz."
 msgstr "В системах, установленных на сервере вашей компании (Fixit Remote, Служба заявок), данные остаются на вашем сервере, и управляете ими вы."
+
+#: template-privacy.php
+msgid "10. Dəyişikliklər"
+msgstr "10. Изменения"
 
 #: template-privacy.php
 msgid "Siyasət dəyişəndə yeni mətn bu səhifədə dərc olunur və yuxarıdakı tarix yenilənir. Əhəmiyyətli dəyişikliklərdə kuki razılığı yenidən soruşula bilər."
@@ -4849,6 +4549,306 @@ msgid "sizin öz serveriniz"
 msgstr "ваш собственный сервер"
 
 #: tools/translations
+msgid "Fixit Remote — Məxfilik siyasəti"
+msgstr "Fixit Remote — Политика конфиденциальности"
+
+#: tools/translations
+msgid "Mobil tətbiq (Android və iOS) haqqında. Son yenilənmə: 18 oktyabr 2026."
+msgstr "О мобильном приложении (Android и iOS). Последнее обновление: 18 октября 2026 г."
+
+#: tools/translations
+msgid "Qısa cavab"
+msgstr "Коротко"
+
+#: tools/translations
+msgid "Tətbiq iki serverlə işləyir:"
+msgstr "Приложение работает с двумя серверами:"
+
+#: tools/translations
+msgid "Fixit-in ID serveri"
+msgstr "ID-сервер Fixit"
+
+#: tools/translations
+msgid "cihazlar arasında qoşulmanı qurmaq üçün. Orada yalnız bunun üçün lazım olan minimum saxlanılır; ekran görüntüsü saxlanılmır."
+msgstr "для установки соединения между устройствами. На нём хранится только необходимый для этого минимум; изображение экрана не сохраняется."
+
+#: tools/translations
+msgid "Şirkətinizin serveri"
+msgstr "Сервер вашей компании"
+
+#: tools/translations
+msgid "istəyə görə"
+msgstr "по желанию"
+
+#: tools/translations
+msgid "komandalar, cihazlar və yazışma. Server şirkətinizdə qurulubsa, məlumat orada qalır və Fixit-in ona çıxışı yoxdur. Bulud variantında məlumat yalnız şirkətiniz üçün ayrılmış serverdə, müqaviləyə uyğun saxlanılır."
+msgstr "команды, устройства и переписка. Если сервер установлен в вашей компании, данные остаются там и у Fixit к ним нет доступа. В облачном варианте данные хранятся на сервере, выделенном только для вашей компании, в соответствии с договором."
+
+#: tools/translations
+msgid "1. ID ilə qoşulma (id.fixit.az)"
+msgstr "1. Подключение по ID (id.fixit.az)"
+
+#: tools/translations
+msgid "Telefonunuzun ekranını paylaşmağı açdığınız zaman telefon ID serverində qeydiyyatdan keçir. Server bunları saxlayır:"
+msgstr "Когда вы включаете демонстрацию экрана, телефон регистрируется на ID-сервере. Сервер хранит:"
+
+#: tools/translations
+msgid "tətbiqin yaratdığı təsadüfi cihaz kimliyi və 9 rəqəmli ID nömrəsi,"
+msgstr "случайный идентификатор устройства, созданный приложением, и 9-значный ID-номер,"
+
+#: tools/translations
+msgid "cihazın adı (telefonun adı və ya modeli) və əməliyyat sisteminin versiyası,"
+msgstr "имя устройства (название или модель телефона) и версию операционной системы,"
+
+#: tools/translations
+msgid "qoşulma parolunun hash-i — parolun özü serverə heç vaxt göndərilmir,"
+msgstr "хеш пароля подключения — сам пароль на сервер никогда не отправляется,"
+
+#: tools/translations
+msgid "son əlaqə vaxtı,"
+msgstr "время последнего соединения,"
+
+#: tools/translations
+msgid "ID nömrəsinin sonuncu dəfə yeniləndiyi vaxt."
+msgstr "время последнего обновления ID-номера."
+
+#: tools/translations
+msgid "Hər qoşulma cəhdi təhlükəsizlik jurnalına yazılır: vaxt, ID nömrəsi, IP ünvanı və nəticə. Bu, parol təxmin etmə cəhdlərini aşkar edib dayandırmaq üçündür."
+msgstr "Каждая попытка подключения записывается в журнал безопасности: время, ID-номер, IP-адрес и результат. Это нужно для обнаружения и пресечения попыток подбора пароля."
+
+#: tools/translations
+msgid "ID nömrəsini Ayarlar → \"ID-ni yenilə\" ilə gündə bir dəfə dəyişmək olar: server yeni nömrə verir, köhnə nömrə ilə bu telefona artıq qoşulmaq olmur. Bunun üçün telefon serverə qısa müddətə qoşulur (ekran paylaşımı bağlı olsa da). Yeniləmə də jurnala yazılır: vaxt, köhnə və yeni ID nömrəsi, IP ünvanı."
+msgstr "ID-номер можно менять раз в сутки в «Настройки» → «Обновить ID» (в приложении: «ID-ni yenilə»): сервер выдаёт новый номер, и по старому к этому телефону больше не подключиться. Для этого телефон ненадолго подключается к серверу (даже если демонстрация экрана выключена). Обновление тоже записывается в журнал: время, старый и новый ID-номер, IP-адрес."
+
+#: tools/translations
+msgid "Qoşulma zamanı ekran görüntüsü, toxunuş və klaviatura əmrləri server vasitəsilə real vaxtda qarşı tərəfə ötürülür. Server onları saxlamır. Bütün əlaqə şifrəli kanal (HTTPS/TLS) ilə gedir."
+msgstr "Во время подключения изображение экрана, касания и команды клавиатуры передаются другой стороне через сервер в реальном времени. Сервер их не сохраняет. Весь обмен идёт по шифрованному каналу (HTTPS/TLS)."
+
+#: tools/translations
+msgid "2. Telefonun ekranını paylaşmaq"
+msgstr "2. Демонстрация экрана телефона"
+
+#: tools/translations
+msgid "Yalnız siz açanda işləyir. Bağlı olanda telefon ID serverinə qoşulmur."
+msgstr "Работает только когда вы её включаете. В выключенном состоянии телефон к ID-серверу не подключается."
+
+#: tools/translations
+msgid "Kimsə qoşulmaq istəyəndə telefon hər dəfə sizdən icazə soruşur."
+msgstr "Когда кто-то хочет подключиться, телефон каждый раз спрашивает ваше разрешение."
+
+#: tools/translations
+msgid "Ekranı yazmağa Android-in öz icazə pəncərəsi ilə razılıq verirsiniz."
+msgstr "Согласие на запись экрана вы даёте в стандартном окне разрешения Android."
+
+#: tools/translations
+msgid "Paylaşım davam etdiyi müddətdə bildiriş daim görünür; istənilən an dayandıra bilərsiniz."
+msgstr "Пока идёт демонстрация, уведомление постоянно на экране; остановить её можно в любой момент."
+
+#: tools/translations
+msgid "Qoşulan tərəf ekranınıza yalnız baxır — telefonu idarə edə bilməz."
+msgstr "Подключившаяся сторона только смотрит на экран — управлять телефоном она не может."
+
+#: tools/translations
+msgid "3. Başqa cihaza qoşulmaq"
+msgstr "3. Подключение к другому устройству"
+
+#: tools/translations
+msgid "Qoşulduğunuz kompüterin ekranı telefona gəlir, toxunuş və klaviatura əmrləriniz oraya gedir. Görüntü telefonda yazılmır və saxlanılmır."
+msgstr "Экран компьютера, к которому вы подключились, передаётся на телефон, а ваши касания и команды клавиатуры — на компьютер. Изображение на телефоне не записывается и не сохраняется."
+
+#: tools/translations
+msgid "4. Şirkətinizin serveri"
+msgstr "4. Сервер вашей компании"
+
+#: tools/translations
+msgid "\"Kontaktlar\" və yazışma bölmələri işlədiyiniz şirkətin serverinə qoşulur (ünvanı özünüz yazırsınız) və istifadəçi adı ilə parol tələb edir. Komandalar, əməkdaşların adları, cihazlar və mesajlar həmin serverdə saxlanılır. Bu məlumatın sahibi şirkətdir. Server şirkətin öz infrastrukturundadırsa, Fixit-in ona çıxışı yoxdur. Şirkət bulud variantını seçibsə, server Fixit-in buludunda yalnız həmin şirkət üçün ayrılır və məlumat müqaviləyə uyğun saxlanılır. Onunla bağlı suallar üçün şirkətinizin administratoruna müraciət edin."
+msgstr "Разделы «Контакты» и переписка подключаются к серверу компании, в которой вы работаете (адрес вы вводите сами), и требуют имя пользователя и пароль. Команды, имена сотрудников, устройства и сообщения хранятся на этом сервере. Эти данные принадлежат компании. Если сервер установлен в инфраструктуре компании, у Fixit к нему нет доступа. Если компания выбрала облачный вариант, сервер работает в облаке Fixit, выделен только для этой компании, а данные хранятся в соответствии с договором. По вопросам о них обращайтесь к администратору вашей компании."
+
+#: tools/translations
+msgid "5. Telefonda nə saxlanılır"
+msgstr "5. Что хранится на телефоне"
+
+#: tools/translations
+msgid "Məlumat"
+msgstr "Данные"
+
+#: tools/translations
+msgid "Harada"
+msgstr "Где"
+
+#: tools/translations
+msgid "Server ünvanları və sertifikat izi"
+msgstr "Адреса серверов и отпечаток сертификата"
+
+#: tools/translations
+msgid "Tətbiqin öz yaddaşında"
+msgstr "Во внутреннем хранилище приложения"
+
+#: tools/translations
+msgid "Hər dəfə yazmamaq və serverin dəyişdiyini tutmaq üçün"
+msgstr "Чтобы не вводить каждый раз и замечать подмену сервера"
+
+#: tools/translations
+msgid "Sessiya açarı (12 saat)"
+msgstr "Ключ сессии (12 часов)"
+
+#: tools/translations
+msgid "Sistemin şifrəli anbarında"
+msgstr "В зашифрованном хранилище системы"
+
+#: tools/translations
+msgid "Hər açılışda yenidən daxil olmamaq üçün"
+msgstr "Чтобы не входить заново при каждом запуске"
+
+#: tools/translations
+msgid "İstifadəçi adı"
+msgstr "Имя пользователя"
+
+#: tools/translations
+msgid "Giriş formasını doldurmaq üçün"
+msgstr "Для заполнения формы входа"
+
+#: tools/translations
+msgid "Hesab parolu"
+msgstr "Пароль учётной записи"
+
+#: tools/translations
+msgid "Yalnız \"Parolu yadda saxla\" seçilibsə"
+msgstr "Только если выбрано «Запомнить пароль»"
+
+#: tools/translations
+msgid "Qoşulduğunuz cihazların parolları"
+msgstr "Пароли устройств, к которым вы подключаетесь"
+
+#: tools/translations
+msgid "Yalnız yadda saxlamağı seçdiyiniz cihazlar üçün"
+msgstr "Только для устройств, которые вы решили запомнить"
+
+#: tools/translations
+msgid "Telefonun öz ID-si, onu nə vaxt yeniləmək olar və qoşulma parolu"
+msgstr "Собственный ID телефона, время, когда его можно обновить, и пароль подключения"
+
+#: tools/translations
+msgid "Ekran paylaşımı üçün"
+msgstr "Для демонстрации экрана"
+
+#: tools/translations
+msgid "Son qoşulmalar siyahısı"
+msgstr "Список последних подключений"
+
+#: tools/translations
+msgid "Tez yenidən qoşulmaq üçün"
+msgstr "Для быстрого повторного подключения"
+
+#: tools/translations
+msgid "Görünüş ayarları"
+msgstr "Настройки внешнего вида"
+
+#: tools/translations
+msgid "Mövzu və idarə rejimi"
+msgstr "Тема и режим управления"
+
+#: tools/translations
+msgid "Son qoşulmaları Ayarlar → \"Qoşulma tarixçəsi\" ilə, sertifikatı və saxlanmış parolu Ayarlar → \"Serveri unut\" ilə silmək olar. Tətbiqi silmək bunların hamısını telefondan silir."
+msgstr "Последние подключения удаляются в Настройках → «История подключений», сертификат и сохранённый пароль — в Настройках → «Забыть сервер». Удаление приложения стирает всё это с телефона."
+
+#: tools/translations
+msgid "6. İcazələr"
+msgstr "6. Разрешения"
+
+#: tools/translations
+msgid "İnternet"
+msgstr "Интернет"
+
+#: tools/translations
+msgid "serverlərə qoşulmaq üçün."
+msgstr "для подключения к серверам."
+
+#: tools/translations
+msgid "Şəbəkə vəziyyəti"
+msgstr "Состояние сети"
+
+#: tools/translations
+msgid "bağlantı olmadıqda düzgün mesaj göstərmək üçün."
+msgstr "чтобы показать понятное сообщение при отсутствии связи."
+
+#: tools/translations
+msgid "ekran paylaşımı açıq olduğunu göstərmək üçün."
+msgstr "чтобы показывать, что демонстрация экрана включена."
+
+#: tools/translations
+msgid "Ekran paylaşımı xidməti"
+msgstr "Служба демонстрации экрана"
+
+#: tools/translations
+msgid "yalnız sizin başlatdığınız paylaşım müddətində ekranı göndərmək üçün."
+msgstr "для передачи экрана только во время запущенной вами демонстрации."
+
+#: tools/translations
+msgid "Tətbiq kamera, mikrofon, kontaktlar, məkan və fayllara müraciət etmir."
+msgstr "Приложение не обращается к камере, микрофону, контактам, геолокации и файлам."
+
+#: tools/translations
+msgid "7. Üçüncü tərəflər"
+msgstr "7. Третьи лица"
+
+#: tools/translations
+msgid "Yoxdur. Tətbiqdə reklam, analitika, çökmə hesabatı və izləmə vasitəsi istifadə olunmur."
+msgstr "Отсутствуют. В приложении не используются реклама, аналитика, отчёты о сбоях и средства отслеживания."
+
+#: tools/translations
+msgid "8. Məlumatın silinməsi"
+msgstr "8. Удаление данных"
+
+#: tools/translations
+msgid "Fixit Remote tətbiqinin ID serverindəki (id.fixit.az) məlumatınızın silinməsini belə istəyə bilərsiniz:"
+msgstr "Запросить удаление ваших данных с ID-сервера Fixit Remote (id.fixit.az) можно так:"
+
+#: tools/translations
+msgid "Bu ünvana \"Məlumatın silinməsi\" mövzusu ilə yazın:"
+msgstr "Напишите на этот адрес с темой «Удаление данных»:"
+
+#: tools/translations
+msgid "Məktubda telefonunuzun 9 rəqəmli ID nömrəsini göstərin — o, tətbiqin \"Əsas\" səhifəsində görünür."
+msgstr "Укажите в письме 9-значный ID-номер телефона — он виден на странице «Главная» в приложении."
+
+#: tools/translations
+msgid "Həmin ID-yə aid məlumat 30 gün ərzində silinir və nəticə barədə sizə cavab yazılır."
+msgstr "Данные по этому ID удаляются в течение 30 дней, и мы сообщаем вам результат."
+
+#: tools/translations
+msgid "Silinir:"
+msgstr "Удаляется:"
+
+#: tools/translations
+msgid "cihaz qeydi (cihaz kimliyi, ID nömrəsi, cihazın adı, əməliyyat sisteminin versiyası, parolun hash-i, son əlaqə vaxtı, ID-nin yenilənmə vaxtı) və həmin cihazın indiki və əvvəlki ID nömrələrinə aid qoşulma jurnalı (vaxt, IP ünvanı, nəticə)."
+msgstr "запись устройства (идентификатор устройства, ID-номер, имя устройства, версия ОС, хеш пароля, время последнего соединения, время последнего обновления ID) и журнал подключений по текущему и прежним ID-номерам этого устройства (время, IP-адрес, результат)."
+
+#: tools/translations
+msgid "Qalmır:"
+msgstr "Остаётся:"
+
+#: tools/translations
+msgid "ID serverində bu ID-yə aid heç nə saxlanılmır. Ekran görüntüsü heç vaxt saxlanılmır."
+msgstr "на ID-сервере ничего по этому ID не сохраняется. Изображение экрана не хранится никогда."
+
+#: tools/translations
+msgid "Silmə istəyi olmadıqda cihaz qeydi və qoşulma jurnalı xidmətin işləməsi və təhlükəsizliyi üçün saxlanılır."
+msgstr "Без запроса на удаление запись устройства и журнал подключений хранятся для работы и безопасности сервиса."
+
+#: tools/translations
+msgid "Telefonda saxlananları tətbiqi silməklə özünüz silə bilərsiniz (bax: 5-ci bənd). Şirkət serverindəki hesab və mesajlar şirkətinizə məxsusdur — onların silinməsi üçün şirkətinizin administratoruna müraciət edin."
+msgstr "Хранящееся на телефоне вы можете удалить сами, удалив приложение (см. пункт 5). Учётная запись и сообщения на сервере компании принадлежат вашей компании — для их удаления обратитесь к её администратору."
+
+#: tools/translations
+msgid "9. Uşaqlar"
+msgstr "9. Дети"
+
+#: tools/translations
+msgid "Bu siyasət dəyişəndə yeni mətn bu ünvanda dərc olunur və yuxarıdakı tarix yenilənir."
+msgstr "При изменении политики новый текст публикуется по этому адресу, а дата выше обновляется."
+
+#: tools/translations
 msgid "Müştəri müraciətləri və komandanın daxili işləri bir platformada: e-poçt, portal, SLA, lövhə və vaxt uçotu."
 msgstr "Обращения клиентов и внутренние задачи команды на одной платформе: почта, портал, SLA, доска и учёт времени."
 
@@ -4995,3 +4995,19 @@ msgstr "Что входит"
 #: tools/translations
 msgid "Digər xidmətlərimiz"
 msgstr "Другие наши услуги"
+
+#: tools/translations
+msgid "Lisenziya müqaviləsi"
+msgstr "Лицензионное соглашение"
+
+#: tools/translations
+msgid "İstifadəçi təlimatı"
+msgstr "Руководство пользователя"
+
+#: tools/translations
+msgid "Mündəricat"
+msgstr "Содержание"
+
+#: tools/translations
+msgid "WhatsApp dəstək"
+msgstr "Поддержка в WhatsApp"

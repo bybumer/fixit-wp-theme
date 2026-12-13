@@ -324,6 +324,16 @@ function fixit_create_pages() {
 			'title'    => 'Fixit Remote — Məxfilik siyasəti',
 			'template' => 'template-remote-privacy.php',
 		),
+		// Fixit Remote lisenziya müqaviləsi və şəkilli istifadəçi təlimatı:
+		// proqramın ☰ menyusu, Kömək və Ayarlar bu ünvanları açır. Menyuya düşmür.
+		'fixit-remote-license' => array(
+			'title'    => 'Fixit Remote — Lisenziya müqaviləsi',
+			'template' => 'template-remote-eula.php',
+		),
+		'fixit-remote-user-guide' => array(
+			'title'    => 'Fixit Remote — İstifadəçi təlimatı',
+			'template' => 'template-remote-user-guide.php',
+		),
 		// FIXIT Ticket Android tətbiqi: Google Play «Privacy policy» və
 		// «Delete account URL» bu ünvanı göstərir. Menyuya düşmür.
 		'fixit-ticket-privacy' => array(

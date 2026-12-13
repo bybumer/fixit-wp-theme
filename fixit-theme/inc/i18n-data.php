@@ -34,6 +34,8 @@ function fixit_title_translations() {
 		'Fixit Remote server qurulumu'  => array( 'en' => 'Fixit Remote server setup', 'ru' => 'Установка сервера Fixit Remote' ),
 		'Uzaqdan dəstək'                => array( 'en' => 'Remote support', 'ru' => 'Удалённая поддержка' ),
 		'Fixit Remote — Məxfilik siyasəti' => array( 'en' => 'Fixit Remote — Privacy policy', 'ru' => 'Fixit Remote — Политика конфиденциальности' ),
+		'Fixit Remote — Lisenziya müqaviləsi' => array( 'en' => 'Fixit Remote — License agreement', 'ru' => 'Fixit Remote — Лицензионное соглашение' ),
+		'Fixit Remote — İstifadəçi təlimatı' => array( 'en' => 'Fixit Remote — User guide', 'ru' => 'Fixit Remote — Руководство пользователя' ),
 		'FIXIT Ticket: Məxfilik siyasəti' => array( 'en' => 'FIXIT Ticket: Privacy policy', 'ru' => 'FIXIT Ticket: Политика конфиденциальности' ),
 
 		// Məhsullar.

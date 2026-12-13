@@ -4,7 +4,7 @@ Theme URI: https://fixit.az
 Author: FIXIT
 Author URI: https://fixit.az
 Description: FIXIT şirkəti üçün hazırlanmış peşəkar İKT xidmətləri teması. Tam responsiv, işıqlı/qaranlıq rejim, daxili əlaqə formu, SEO və sürət üçün optimallaşdırılmışdır.
-Version: 1.17.7
+Version: 1.17.8
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -1420,3 +1420,29 @@ html[data-theme="dark"] .price-save{color:#4ade80}
 .guide-steps h3{margin:2px 0 6px;font-size:1.08rem}
 .guide-steps p{margin:0;color:var(--text-soft)}
 .guide-code{margin:10px 0 0;background:#0f1724;color:#e6edf6;padding:12px 14px;border-radius:10px;font:500 .86rem/1.55 Consolas,"SFMono-Regular",monospace;white-space:pre-wrap;overflow-x:auto}
+
+/* Fixit Remote sənədləri: məxfilik, lisenziya, istifadəçi təlimatı (inc/remote-docs.php) */
+.doc-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}
+.doc-side{position:sticky;top:96px;display:grid;gap:18px;font-size:.92rem}
+.doc-toc strong{display:block;margin-bottom:8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft)}
+.doc-toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:calc(100vh - 260px);overflow:auto}
+.doc-toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-soft);text-decoration:none;line-height:1.35}
+.doc-toc a:hover,.doc-toc a:focus-visible{background:var(--bg-soft);color:var(--text)}
+.doc-links{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--surface-line)}
+.doc-links a{color:var(--brand-600);text-decoration:none;font-weight:500}
+.doc-links a:hover{text-decoration:underline}
+.doc-links .doc-wa{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:9px 14px;border-radius:999px;background:#1fa855;color:#fff;justify-self:start}
+.doc-links .doc-wa:hover{background:#178a45;text-decoration:none}
+.doc-links .doc-wa svg{width:18px;height:18px}
+.doc-body{max-width:none;margin:0}
+.doc-body h2{scroll-margin-top:96px}
+.doc-body h3{scroll-margin-top:96px}
+.doc-shot{margin:18px 0 24px;text-align:center}
+.doc-shot img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--surface-line);box-shadow:0 10px 30px rgba(15,23,36,.10)}
+.doc-shot figcaption{margin-top:8px;font-size:.85rem;color:var(--text-soft)}
+.doc-table{overflow-x:auto}
+@media (max-width:900px){
+  .doc-layout{grid-template-columns:1fr;gap:24px}
+  .doc-side{position:static}
+  .doc-toc ol{max-height:none}
+}
