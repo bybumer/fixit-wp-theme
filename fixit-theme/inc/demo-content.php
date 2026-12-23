@@ -124,6 +124,9 @@ function fixit_run_setup() {
 	flush_rewrite_rules();
 	update_option( 'fixit_demo_installed', FIXIT_VERSION );
 	update_option( 'fixit_seed_rev', FIXIT_SEED_REV );
+
+	// Tema yenilənib: səhifə keşi köhnə mətni 7 günə qədər göstərməsin.
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache-in öz hook-u
 }
 
 /**
