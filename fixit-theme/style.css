@@ -4,7 +4,7 @@ Theme URI: https://fixit.az
 Author: FIXIT
 Author URI: https://fixit.az
 Description: FIXIT şirkəti üçün hazırlanmış peşəkar İKT xidmətləri teması. Tam responsiv, işıqlı/qaranlıq rejim, daxili əlaqə formu, SEO və sürət üçün optimallaşdırılmışdır.
-Version: 1.17.11
+Version: 1.18.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -1242,25 +1242,34 @@ html[data-theme="dark"] .clients__item span{color:#3c4657}
 /* Ödəniş dövrü: aylıq / illik (seçim bölmənin data-billing atributundadır) */
 .price-section[data-billing="month"] [data-bill="year"],
 .price-section[data-billing="year"] [data-bill="month"]{display:none!important}
+/* Seçilmiş paket (bölmənin data-package atributundadır) */
+.price-section[data-package="esas"] [data-pkg]:not([data-pkg="esas"]),
+.price-section[data-package="idareetme"] [data-pkg]:not([data-pkg="idareetme"]),
+.price-section[data-package="korporativ"] [data-pkg]:not([data-pkg="korporativ"]){display:none!important}
 
-.bill-toggle{
+.bill-toggle,.pkg-toggle{
   display:flex;width:max-content;max-width:100%;margin:-12px auto 34px;padding:5px;gap:4px;
   background:var(--bg-elev);border:1px solid var(--surface-line);border-radius:999px;box-shadow:var(--shadow-sm);
 }
-.bill-toggle[hidden]{display:none}
-.bill-toggle button{
+.bill-toggle[hidden],.pkg-toggle[hidden]{display:none}
+.bill-toggle button,.pkg-toggle button{
   display:inline-flex;align-items:center;gap:8px;border:0;background:none;cursor:pointer;white-space:nowrap;
   padding:10px 22px;border-radius:999px;font:inherit;font-weight:700;font-size:.95rem;color:var(--text-soft);
   transition:background .2s,color .2s,box-shadow .2s;
 }
-.bill-toggle button:hover{color:var(--text)}
-.bill-toggle button[aria-pressed="true"]{
+.bill-toggle button:hover,.pkg-toggle button:hover{color:var(--text)}
+.bill-toggle button[aria-pressed="true"],.pkg-toggle button[aria-pressed="true"]{
   color:#fff;background:linear-gradient(100deg,var(--brand-600),var(--brand-500));
   box-shadow:0 4px 14px color-mix(in srgb,var(--brand-500) 35%,transparent);
 }
 .bill-toggle__save{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#22c55e 16%,transparent);color:#15803d}
 html[data-theme="dark"] .bill-toggle__save{color:#4ade80}
 .bill-toggle button[aria-pressed="true"] .bill-toggle__save{background:rgba(255,255,255,.22);color:#fff}
+
+.pkg-toggle{margin-bottom:14px}
+.pkg-toggle button{font-size:1.05rem;padding:12px 28px}
+.pkg-text{max-width:760px;margin:0 auto 40px;text-align:center;color:var(--text-soft)}
+.pkg-text b{color:var(--text)}
 
 /* Valyuta: AZN / USD / RUB (ödəniş dövrünün yanında) */
 .price-tools{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:-12px 0 34px}
@@ -1302,8 +1311,6 @@ html[data-theme="dark"] .cur-toggle button[aria-pressed="true"]{color:var(--bran
 html[data-theme="dark"] .price-card__note{color:var(--brand-400)}
 .price-save{display:inline-block;white-space:nowrap;font-style:normal;margin-left:2px;padding:1px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:color-mix(in srgb,#22c55e 16%,transparent);color:#15803d}
 html[data-theme="dark"] .price-save{color:#4ade80}
-.price-card__range{display:flex;align-items:center;gap:7px;margin:0 0 18px;font-size:.84rem;color:var(--text-soft);font-weight:600;white-space:nowrap}
-.price-card__range svg{width:17px;height:17px;color:var(--brand-600);flex-shrink:0}
 .price-card .btn{margin-top:auto;padding-inline:12px;font-size:.92rem;justify-content:center}
 .price-card--featured{
   border-color:var(--brand-500);
@@ -1351,12 +1358,26 @@ html[data-theme="dark"] .price-save{color:#4ade80}
 .price-calc__big:empty{display:none}
 .price-calc__alt{font-size:.88rem;color:var(--text-soft)}
 
-/* Hər paketə daxil olanlar */
+/* Paketlərin müqayisəsi, hər paketə daxil olanlar */
 .price-compare{
   margin:28px 0 0;padding:28px;border-radius:var(--radius-lg);
   background:var(--bg-elev);border:1px solid var(--surface-line);box-shadow:var(--shadow-sm);
 }
 .price-compare h3{font-size:1.15rem;margin:0 0 16px}
+
+.pkg-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.pkg-table th,.pkg-table td{padding:12px 10px;border-bottom:1px solid var(--surface-line);text-align:center;width:17%}
+.pkg-table th:first-child{width:auto;text-align:left;padding-left:0}
+.pkg-table tbody tr:last-child>*{border-bottom:0}
+.pkg-table thead th{font-weight:700;color:var(--text);vertical-align:bottom}
+.pkg-table thead small{display:block;margin-top:2px;font-weight:600;font-size:.78rem;color:var(--text-mute)}
+.pkg-table tbody th{font-weight:500;color:var(--text-soft)}
+.pkg-table svg{width:20px;height:20px;color:var(--brand-600);vertical-align:middle}
+html[data-theme="dark"] .pkg-table svg{color:var(--brand-400)}
+.pkg-table__no{color:var(--text-mute)}
+.price-section[data-package="esas"] [data-col="esas"],
+.price-section[data-package="idareetme"] [data-col="idareetme"],
+.price-section[data-package="korporativ"] [data-col="korporativ"]{background:color-mix(in srgb,var(--brand-500) 8%,transparent)}
 
 .price-includes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px}
 .price-includes li{display:flex;gap:10px;align-items:flex-start;color:var(--text-soft);font-size:.92rem;line-height:1.5}
@@ -1403,6 +1424,17 @@ html[data-theme="dark"] .price-save{color:#4ade80}
   .price-calc__row input[type=number]{width:100%}
   .price-license{padding:20px}
   .bill-toggle button{padding:9px 14px;font-size:.88rem}
+  .pkg-toggle{gap:2px}
+  .pkg-toggle button{padding:10px 9px;font-size:.84rem}
+  /* Telefonda imkanın adı ayrıca sətirdə, altında üç paket */
+  .pkg-table{font-size:.9rem}
+  .pkg-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--surface-line)}
+  .pkg-table tbody tr:last-child{border-bottom:0}
+  .pkg-table th,.pkg-table td{width:auto;padding:8px 4px;border:0}
+  .pkg-table tbody th{grid-column:1/-1;padding:10px 0 4px;color:var(--text)}
+  .pkg-table thead th{font-size:.76rem;padding-inline:0}
+  .pkg-table thead th:first-child{display:none}
+  .pkg-table thead small{font-size:.7rem}
   .cur-toggle button{padding:9px 11px}
 }
 @media (max-width:520px){

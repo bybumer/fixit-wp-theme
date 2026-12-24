@@ -1,0 +1,112 @@
+{
+ "Əsas": {
+  "en": "Basic",
+  "ru": "Базовый"
+ },
+ "paket\u0004İdarəetmə": {
+  "en": "Management",
+  "ru": "Управление"
+ },
+ "Korporativ": {
+  "en": "Enterprise",
+  "ru": "Корпоративный"
+ },
+ "Paket": {
+  "en": "Package",
+  "ru": "Пакет"
+ },
+ "İmkan": {
+  "en": "Feature",
+  "ru": "Возможность"
+ },
+ "Kompüterlərə uzaqdan qoşulmaq və inventar üçün.": {
+  "en": "For connecting to computers remotely and keeping an inventory.",
+  "ru": "Для удалённого подключения к компьютерам и инвентаризации."
+ },
+ "Əsas paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq.": {
+  "en": "Everything in Basic, plus scripts, software deployment and monitoring.",
+  "ru": "Всё из пакета «Базовый», а также скрипты, распространение ПО и мониторинг."
+ },
+ "İdarəetmə paketindəki hər şey, üstəlik SSO, API və webhooklar.": {
+  "en": "Everything in Management, plus SSO, API and webhooks.",
+  "ru": "Всё из пакета «Управление», а также SSO, API и вебхуки."
+ },
+ "Uzaqdan qoşulma, fayl ötürmə və çat": {
+  "en": "Remote connection, file transfer and chat",
+  "ru": "Удалённое подключение, передача файлов и чат"
+ },
+ "İnventar, System Manager və ekran bildirişləri": {
+  "en": "Inventory, System Manager and screen notices",
+  "ru": "Инвентаризация, System Manager и экранные уведомления"
+ },
+ "Rollar, iki mərhələli giriş və Active Directory": {
+  "en": "Roles, two-step login and Active Directory",
+  "ru": "Роли, двухэтапный вход и Active Directory"
+ },
+ "Jurnal və ehtiyat nüsxə": {
+  "en": "Audit log and backups",
+  "ru": "Журнал и резервное копирование"
+ },
+ "FIXIT Sorğu Sistemi ilə inteqrasiya": {
+  "en": "Integration with the FIXIT Helpdesk",
+  "ru": "Интеграция со Службой заявок FIXIT"
+ },
+ "Skript kitabxanası və işlər": {
+  "en": "Script library and jobs",
+  "ru": "Библиотека скриптов и задания"
+ },
+ "Proqram yayımı, Windows və Linux yeniləmələri": {
+  "en": "Software deployment, Windows and Linux updates",
+  "ru": "Распространение ПО, обновления Windows и Linux"
+ },
+ "Monitorinq qaydaları və xəbərdarlıqları": {
+  "en": "Monitoring rules and alerts",
+  "ru": "Правила мониторинга и оповещения"
+ },
+ "SSO, API və webhooklar": {
+  "en": "SSO, API and webhooks",
+  "ru": "SSO, API и вебхуки"
+ },
+ "14 günlük sınaqda bütün paketlərin imkanları açıqdır": {
+  "en": "The 14-day trial includes the features of every package",
+  "ru": "В пробный период на 14 дней открыты возможности всех пакетов"
+ },
+ "Yalnız lazım olan imkanlara və cihaz sayına görə ödəyirsiniz": {
+  "en": "You pay only for the features you need and the number of devices",
+  "ru": "Вы платите только за нужные возможности и число устройств"
+ },
+ "Paketi seçin, qiymət cihaz sayına görə hesablanır. Komandanızda neçə operator olsa da qiymət dəyişmir. Ödənişi aylıq və ya illik edə bilərsiniz.": {
+  "en": "Choose a package, and the price is set by the number of devices. It stays the same no matter how many operators your team has. You can pay monthly or yearly.",
+  "ru": "Выберите пакет, цена рассчитывается по числу устройств. Сколько бы операторов ни было в вашей команде, она не меняется. Платить можно помесячно или за год."
+ },
+ "{package} paketi, {max} cihaz{extra}": {
+  "en": "{package} package, {max} devices{extra}",
+  "ru": "Пакет «{package}», {max} устройств{extra}"
+ },
+ "Sizin qiymətiniz": {
+  "en": "Your price",
+  "ru": "Ваша цена"
+ },
+ "ayda %s-dən": {
+  "en": "from %s a month",
+  "ru": "от %s в месяц"
+ },
+ "Qiymət seçdiyiniz paketə və idarə olunan cihazların sayına görədir, operator sayı məhdud deyil. Aylıq və ya illik ödəyə bilərsiniz.": {
+  "en": "The price depends on the package you choose and the number of managed devices, with no limit on operators. You can pay monthly or yearly.",
+  "ru": "Цена зависит от выбранного пакета и числа управляемых устройств, число операторов не ограничено. Платить можно помесячно или за год."
+ },
+ "Göstərilən saydan artıq cihazlar %s-luq əlavə ilə, eyni qiymətə hesablanır.": {
+  "en": "Devices above the listed number are added in blocks of %s at the same per-device price.",
+  "ru": "Устройства сверх указанного числа добавляются блоками по %s по той же цене за устройство."
+ },
+ "Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Əsas, İdarəetmə və Korporativ. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə.": {
+  "en": "By the package you choose and the number of managed devices. There are three packages: Basic, Management and Enterprise, none of which limits the number of operators. The differences and prices are in the Pricing section of this page, and the 14-day free trial includes all features. Licenses are issued under a contract and paid by bank transfer.",
+  "ru": "По выбранному пакету и числу управляемых устройств. Пакетов три: «Базовый», «Управление» и «Корпоративный», число операторов не ограничено ни в одном. Отличия и цены указаны в разделе «Цены» на этой странице, в бесплатный пробный период на 14 дней открыты все возможности. Лицензия оформляется по договору, оплата банковским переводом."
+ },
+ "Hər paket üçün qiymət cihaz başına, ayda yazılır; altında bütün cihazların aylıq və illik məbləği görünür (yadda saxlayandan sonra yenilənir). Saytda müştəri əvvəl paketi, sonra «Aylıq / İllik» ödənişi seçir. Göstərilən saydan artıq cihaz 10-luq əlavə ilə eyni qiymətə hesablanır.": {
+  "en": "Prices are entered per device per month for each package; the monthly and yearly totals for all devices are shown below each price (updated after you save). On the site the customer chooses a package first, then monthly or yearly payment. Devices above the listed number are added in blocks of 10 at the same price."
+ },
+ "ayda %1$s, ildə %2$s": {
+  "en": "%1$s per month, %2$s per year"
+ }
+}

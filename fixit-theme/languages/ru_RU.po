@@ -2873,8 +2873,8 @@ msgid "Qiymət necə hesablanır?"
 msgstr "Как рассчитывается цена?"
 
 #: inc/product-data.php
-msgid "İdarə olunan cihazların sayına görə. Operator sayı məhdud deyil, bütün imkanlar hər paketdədir. Paketlər bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaq var. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə."
-msgstr "По числу управляемых устройств. Число операторов не ограничено, все возможности входят в каждый пакет. Пакеты указаны в разделе «Цены» на этой странице, есть бесплатный пробный период на 14 дней. Лицензия оформляется по договору, оплата банковским переводом."
+msgid "Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Əsas, İdarəetmə və Korporativ. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə."
+msgstr "По выбранному пакету и числу управляемых устройств. Пакетов три: «Базовый», «Управление» и «Корпоративный», число операторов не ограничено ни в одном. Отличия и цены указаны в разделе «Цены» на этой странице, в бесплатный пробный период на 14 дней открыты все возможности. Лицензия оформляется по договору, оплата банковским переводом."
 
 #: inc/product-data.php
 msgid "İşçi kompüterlərində port açmaq lazımdırmı?"
@@ -3353,20 +3353,60 @@ msgid "Məlumatlarınız yalnız bələdçini göndərmək və sizinlə əlaqə 
 msgstr "Ваши данные используются только для отправки руководства и связи с вами."
 
 #: inc/remote-pricing.php
-msgid "Start"
-msgstr "Старт"
+msgid "Əsas"
+msgstr "Базовый"
 
 #: inc/remote-pricing.php
-msgid "Peşəkar"
-msgstr "Профессиональный"
+msgid "Kompüterlərə uzaqdan qoşulmaq və inventar üçün."
+msgstr "Для удалённого подключения к компьютерам и инвентаризации."
+
+#: inc/remote-pricing.php
+msgid "Əsas paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq."
+msgstr "Всё из пакета «Базовый», а также скрипты, распространение ПО и мониторинг."
 
 #: inc/remote-pricing.php
 msgid "Korporativ"
 msgstr "Корпоративный"
 
 #: inc/remote-pricing.php
-msgid "Müəssisə"
-msgstr "Предприятие"
+msgid "İdarəetmə paketindəki hər şey, üstəlik SSO, API və webhooklar."
+msgstr "Всё из пакета «Управление», а также SSO, API и вебхуки."
+
+#: inc/remote-pricing.php
+msgid "Uzaqdan qoşulma, fayl ötürmə və çat"
+msgstr "Удалённое подключение, передача файлов и чат"
+
+#: inc/remote-pricing.php
+msgid "İnventar, System Manager və ekran bildirişləri"
+msgstr "Инвентаризация, System Manager и экранные уведомления"
+
+#: inc/remote-pricing.php
+msgid "Rollar, iki mərhələli giriş və Active Directory"
+msgstr "Роли, двухэтапный вход и Active Directory"
+
+#: inc/remote-pricing.php
+msgid "Jurnal və ehtiyat nüsxə"
+msgstr "Журнал и резервное копирование"
+
+#: inc/remote-pricing.php
+msgid "FIXIT Sorğu Sistemi ilə inteqrasiya"
+msgstr "Интеграция со Службой заявок FIXIT"
+
+#: inc/remote-pricing.php
+msgid "Skript kitabxanası və işlər"
+msgstr "Библиотека скриптов и задания"
+
+#: inc/remote-pricing.php
+msgid "Proqram yayımı, Windows və Linux yeniləmələri"
+msgstr "Распространение ПО, обновления Windows и Linux"
+
+#: inc/remote-pricing.php
+msgid "Monitorinq qaydaları və xəbərdarlıqları"
+msgstr "Правила мониторинга и оповещения"
+
+#: inc/remote-pricing.php
+msgid "SSO, API və webhooklar"
+msgstr "SSO, API и вебхуки"
 
 #: inc/remote-pricing.php
 msgid "Kiçik ofis üçün"
@@ -3389,10 +3429,6 @@ msgid "Böyük təşkilat üçün"
 msgstr "Для крупной организации"
 
 #: inc/remote-pricing.php
-msgid "Bütün imkanlar hər paketdə: uzaqdan dəstək, inventar, skriptlər, proqram yayımı, monitorinq, SSO və API"
-msgstr "Все возможности в каждом пакете: удалённая поддержка, инвентаризация, скрипты, распространение ПО, мониторинг, SSO и API"
-
-#: inc/remote-pricing.php
 msgid "Operator sayı məhdud deyil, eyni anda istənilən qədər sessiya"
 msgstr "Число операторов и одновременных сессий не ограничено"
 
@@ -3413,6 +3449,10 @@ msgid "Cihaz silinəndə və ya bloklananda yeri boşalır"
 msgstr "Удалённое или заблокированное устройство освобождает место"
 
 #: inc/remote-pricing.php
+msgid "14 günlük sınaqda bütün paketlərin imkanları açıqdır"
+msgstr "В пробный период на 14 дней открыты возможности всех пакетов"
+
+#: inc/remote-pricing.php
 msgid "ayda"
 msgstr "в месяц"
 
@@ -3421,16 +3461,36 @@ msgid "ildə"
 msgstr "в год"
 
 #: inc/remote-pricing.php
+msgid "İmkan"
+msgstr "Возможность"
+
+#: inc/remote-pricing.php
+msgid "ayda %s-dən"
+msgstr "от %s в месяц"
+
+#: inc/remote-pricing.php
+msgid "Var"
+msgstr "Есть"
+
+#: inc/remote-pricing.php
+msgid "Yoxdur"
+msgstr "Нет"
+
+#: inc/remote-pricing.php
 msgid "%s%% qənaət"
 msgstr "Экономия %s%%"
 
 #: inc/remote-pricing.php
-msgid "İdarə etdiyiniz cihaz sayına görə ödəyirsiniz"
-msgstr "Вы платите за количество управляемых устройств"
+msgid "Yalnız lazım olan imkanlara və cihaz sayına görə ödəyirsiniz"
+msgstr "Вы платите только за нужные возможности и число устройств"
 
 #: inc/remote-pricing.php
-msgid "Komandanızda neçə operator olsa da qiymət dəyişmir, bütün imkanlar hər paketdə var. Ödənişi aylıq və ya illik edə bilərsiniz."
-msgstr "Сколько бы операторов ни было в вашей команде, цена не меняется, а все возможности есть в каждом пакете. Платить можно помесячно или за год."
+msgid "Paketi seçin, qiymət cihaz sayına görə hesablanır. Komandanızda neçə operator olsa da qiymət dəyişmir. Ödənişi aylıq və ya illik edə bilərsiniz."
+msgstr "Выберите пакет, цена рассчитывается по числу устройств. Сколько бы операторов ни было в вашей команде, она не меняется. Платить можно помесячно или за год."
+
+#: inc/remote-pricing.php
+msgid "Paket"
+msgstr "Пакет"
 
 #: inc/remote-pricing.php
 msgid "Ödəniş dövrü"
@@ -3453,6 +3513,10 @@ msgid "Ən çox seçilən"
 msgstr "Чаще всего выбирают"
 
 #: inc/remote-pricing.php
+msgid "%s cihaza qədər"
+msgstr "До %s устройств"
+
+#: inc/remote-pricing.php
 msgid "cihaz başına %s"
 msgstr "%s за устройство"
 
@@ -3467,10 +3531,6 @@ msgstr "Цена по запросу"
 #: inc/remote-pricing.php
 msgid "təklifi sınaqla birlikdə göndəririk"
 msgstr "предложение пришлём вместе с пробной версией"
-
-#: inc/remote-pricing.php
-msgid "%s cihaza qədər"
-msgstr "До %s устройств"
 
 #: inc/remote-pricing.php
 msgid "Qiymətlər AZN ilə müəyyən olunur. {cur} məbləği Azərbaycan Mərkəzi Bankının {date} tarixli məzənnəsi ilə təxminidir: 1 {cur} = {rate} AZN."
@@ -3489,8 +3549,8 @@ msgid "%s cihazdan çox olduqda qiyməti həcmə və filialların sayına görə
 msgstr "Если устройств больше %s, рассчитываем цену отдельно, с учётом объёма и числа филиалов."
 
 #: inc/remote-pricing.php
-msgid "{tier} paketi{extra}"
-msgstr "Пакет {tier}{extra}"
+msgid "{package} paketi, {max} cihaz{extra}"
+msgstr "Пакет «{package}», {max} устройств{extra}"
 
 #: inc/remote-pricing.php
 msgid " və {extra} əlavə cihaz"
@@ -3517,8 +3577,12 @@ msgid "Cihaz sayı"
 msgstr "Число устройств"
 
 #: inc/remote-pricing.php
-msgid "Sizə uyğun paket"
-msgstr "Подходящий пакет"
+msgid "Sizin qiymətiniz"
+msgstr "Ваша цена"
+
+#: inc/remote-pricing.php
+msgid "Paketlər nə ilə fərqlənir"
+msgstr "Чем отличаются пакеты"
 
 #: inc/remote-pricing.php
 msgid "Hər paketə daxildir"
@@ -3539,6 +3603,11 @@ msgstr "Лицензия оформляется по договору, опла�
 #: inc/remote-pricing.php
 msgid "Lisenziya üçün müraciət"
 msgstr "Запросить лицензию"
+
+#: inc/remote-pricing.php
+msgctxt "paket"
+msgid "İdarəetmə"
+msgstr "Управление"
 
 #: inc/remote-trial.php
 msgid "Sınaq müraciətləri"
@@ -3785,12 +3854,12 @@ msgid "Ətraflı bələdçi və problem olarsa nə etməli:"
 msgstr "Подробное руководство и что делать при проблемах:"
 
 #: inc/remote-trial.php
-msgid "Qiymət idarə olunan cihazların sayına görədir, operator sayı məhdud deyil. Bütün imkanlar hər paketdədir, aylıq və ya illik ödəyə bilərsiniz."
-msgstr "Цена зависит от числа управляемых устройств, число операторов не ограничено. Все возможности входят в каждый пакет, оплата помесячно или за год."
+msgid "Qiymət seçdiyiniz paketə və idarə olunan cihazların sayına görədir, operator sayı məhdud deyil. Aylıq və ya illik ödəyə bilərsiniz."
+msgstr "Цена зависит от выбранного пакета и числа управляемых устройств, число операторов не ограничено. Платить можно помесячно или за год."
 
 #: inc/remote-trial.php
-msgid "Paketdən artıq cihaz: hər %s cihaz həmin paketin qiyməti ilə."
-msgstr "Устройства сверх пакета: каждые %s по цене этого пакета."
+msgid "Göstərilən saydan artıq cihazlar %s-luq əlavə ilə, eyni qiymətə hesablanır."
+msgstr "Устройства сверх указанного числа добавляются блоками по %s по той же цене за устройство."
 
 #: inc/remote-trial.php
 msgid "%s cihazdan çox olduqda xüsusi təklif hazırlayırıq."
@@ -4971,18 +5040,6 @@ msgstr "Подключение SSO / LDAP с нашим специалистом
 #: tools/translations
 msgid "Ehtiyat nüsxə və bərpa planı"
 msgstr "План резервного копирования и восстановления"
-
-#: tools/translations
-msgid "Paketlər nə ilə fərqlənir"
-msgstr "Чем отличаются пакеты"
-
-#: tools/translations
-msgid "Var"
-msgstr "Есть"
-
-#: tools/translations
-msgid "Yoxdur"
-msgstr "Нет"
 
 #: tools/translations
 msgid "Xidmət haqqında"

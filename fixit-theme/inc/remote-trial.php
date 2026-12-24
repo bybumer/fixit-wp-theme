@@ -750,8 +750,8 @@ function fixit_trial_mail_html( $name, $link ) {
 	$email   = fixit_trial_settings()['notify'];
 	// Bələdçi məktubun dilində (məktub admin-post-dan gedir, orada ünvanlara dil özü düşmür).
 	$guide   = fixit_add_lang_to_url( fixit_strip_lang_from_url( fixit_page_url( 'template-remote-guide.php' ) ), fixit_lang() );
-	$pricing = fixit_pricing();
-	$names   = fixit_pricing_tier_names();
+	$pricing  = fixit_pricing();
+	$packages = fixit_pricing_packages();
 
 	ob_start();
 	?>
@@ -812,16 +812,27 @@ function fixit_trial_mail_html( $name, $link ) {
 
 				<div style="font-size:17px;font-weight:700;margin:0 0 10px"><?php esc_html_e( 'Qiymətlər', 'fixit' ); ?></div>
 				<?php if ( $pricing['show'] ) : ?>
-					<p style="margin:0 0 10px;font-size:14px;color:#3b4658"><?php esc_html_e( 'Qiymət idarə olunan cihazların sayına görədir, operator sayı məhdud deyil. Bütün imkanlar hər paketdədir, aylıq və ya illik ödəyə bilərsiniz.', 'fixit' ); ?></p>
-					<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:14px;margin:0 0 8px">
+					<p style="margin:0 0 10px;font-size:14px;color:#3b4658"><?php esc_html_e( 'Qiymət seçdiyiniz paketə və idarə olunan cihazların sayına görədir, operator sayı məhdud deyil. Aylıq və ya illik ödəyə bilərsiniz.', 'fixit' ); ?></p>
+					<?php foreach ( $packages as $package ) : ?>
+						<p style="margin:0 0 6px;font-size:14px"><b><?php echo esc_html( $package['name'] ); ?>:</b> <?php echo esc_html( $package['text'] ); ?></p>
+					<?php endforeach; ?>
+					<table cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0 8px">
+						<tr>
+							<th style="padding:8px 6px 8px 0;border-bottom:2px solid #e3e8f0;text-align:left"><?php esc_html_e( 'Cihaz sayı', 'fixit' ); ?></th>
+							<?php foreach ( $packages as $package ) : ?>
+								<th style="padding:8px 0 8px 6px;border-bottom:2px solid #e3e8f0;text-align:right"><?php echo esc_html( $package['name'] ); ?></th>
+							<?php endforeach; ?>
+						</tr>
 						<?php foreach ( $pricing['tiers'] as $tier ) : ?>
 							<tr>
-								<td style="padding:8px 0;border-bottom:1px solid #eef1f6"><b><?php echo esc_html( $names[ $tier['key'] ] ); ?></b><br><span style="color:#5b6678"><?php echo esc_html( sprintf( /* translators: %s: say */ __( '%s cihaza qədər', 'fixit' ), number_format_i18n( $tier['max'] ) ) ); ?></span></td>
-								<td style="padding:8px 0;border-bottom:1px solid #eef1f6;text-align:right;white-space:nowrap"><b><?php echo esc_html( fixit_pricing_money( $tier['month'] ) ); ?></b> <?php esc_html_e( 'ayda', 'fixit' ); ?><br><span style="color:#5b6678"><?php echo esc_html( fixit_pricing_money( $tier['year'] ) ); ?> <?php esc_html_e( 'ildə', 'fixit' ); ?></span></td>
+								<td style="padding:8px 6px 8px 0;border-bottom:1px solid #eef1f6"><?php echo esc_html( sprintf( /* translators: %s: say */ __( '%s cihaza qədər', 'fixit' ), number_format_i18n( $tier['max'] ) ) ); ?></td>
+								<?php foreach ( $tier['prices'] as $price ) : ?>
+									<td style="padding:8px 0 8px 6px;border-bottom:1px solid #eef1f6;text-align:right"><b><?php echo esc_html( fixit_pricing_money( $price['month'] ) ); ?></b> <?php esc_html_e( 'ayda', 'fixit' ); ?><br><span style="color:#5b6678"><?php echo esc_html( fixit_pricing_money( $price['year'] ) ); ?> <?php esc_html_e( 'ildə', 'fixit' ); ?></span></td>
+								<?php endforeach; ?>
 							</tr>
 						<?php endforeach; ?>
 					</table>
-					<p style="margin:0 0 6px;font-size:14px"><?php echo esc_html( sprintf( /* translators: %s: say */ __( 'Paketdən artıq cihaz: hər %s cihaz həmin paketin qiyməti ilə.', 'fixit' ), $pricing['step'] ) ); ?></p>
+					<p style="margin:0 0 6px;font-size:14px"><?php echo esc_html( sprintf( /* translators: %s: say */ __( 'Göstərilən saydan artıq cihazlar %s-luq əlavə ilə, eyni qiymətə hesablanır.', 'fixit' ), $pricing['step'] ) ); ?></p>
 					<p style="margin:0 0 6px;font-size:14px"><?php echo esc_html( sprintf( /* translators: %s: say */ __( '%s cihazdan çox olduqda xüsusi təklif hazırlayırıq.', 'fixit' ), number_format_i18n( end( $pricing['tiers'] )['max'] ) ) ); ?></p>
 				<?php else : ?>
 					<p style="margin:0 0 10px;font-size:14px;color:#3b4658"><?php esc_html_e( 'Qiymət idarə olunan cihazların sayına görədir, operator sayı məhdud deyil. Cihaz sayınızı bildirin, dəqiq təklifi göndərək.', 'fixit' ); ?></p>

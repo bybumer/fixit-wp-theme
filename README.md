@@ -59,7 +59,7 @@ fixit-web/
         ├── seo-admin.php     ← admin paneldəki SEO izləmə lövhəsi
         ├── remote-download.php ← fixit.az/yukle: Fixit Remote yükləməsi, sayğac, son versiya
         ├── remote-admin.php  ← admin: «Fixit Remote» menyusu (sınaq müraciətləri)
-        ├── remote-pricing.php ← Fixit Remote qiymət cədvəli və kalkulyator (kompüter sayına görə)
+        ├── remote-pricing.php ← Fixit Remote paketləri, qiymət cədvəli və kalkulyator (paketə və cihaz sayına görə)
         ├── remote-trial.php  ← 14 günlük sınaq: forma, məktub, şəxsi yükləmə linki (fixit.az/sinaq-paketi)
         ├── remote-trial-admin.php ← admin: sınaq müraciətləri, «Qiymətlər və sınaq» ayarları
         ├── consent.php       ← kuki razılığı zolağı, footerdəki «Məxfilik siyasəti» və «Kuki ayarları»

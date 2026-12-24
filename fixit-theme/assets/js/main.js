@@ -423,15 +423,17 @@
 	}
 
 	/* ---------------------------------------------
-	   9. Fixit Remote: aylıq / illik seçimi və qiymət kalkulyatoru
+	   9. Fixit Remote: paket, aylıq / illik seçimi və qiymət kalkulyatoru
+	   Seçilmiş paket bölmənin data-package atributundadır.
 	   Hesab inc/remote-pricing.php → fixit_pricing_quote() ilə eynidir:
-	   hər paket üçün «paket + 10-luq əlavələr» hesablanır, ən ucuzu seçilir.
+	   hər pillə üçün «pillə + 10-luq əlavələr» hesablanır, ən ucuzu seçilir.
 	   Aylıq = cihaz × qiymət; illik = aylıq × data-months.
 	   Valyuta: qiymətlər AZN-dədir ([data-azn]); USD / RUB seçiləndə
 	   AMB məzənnəsi ilə (/wp-json/fixit/v1/rates) brauzerdə çevrilir.
 	   --------------------------------------------- */
 	var priceSection = doc.querySelector('.price-section');
 	var billToggle = priceSection ? priceSection.querySelector('.bill-toggle') : null;
+	var pkgToggle = priceSection ? priceSection.querySelector('.pkg-toggle') : null;
 	var curToggle = priceSection ? priceSection.querySelector('.cur-toggle') : null;
 	var fxNote = priceSection ? priceSection.querySelector('.price-fx') : null;
 	var calc = doc.querySelector('[data-price-calc]');
@@ -489,18 +491,21 @@
 		return priceSection && priceSection.getAttribute('data-billing') === 'year' ? 'year' : 'month';
 	};
 
-	if (billToggle) {
-		var billButtons = billToggle.querySelectorAll('[data-bill-set]');
-		billToggle.hidden = false;
-		billButtons.forEach(function (btn) {
+	// Düymələr bölmənin atributunu dəyişir, görünən qiyməti CSS seçir.
+	var bindToggle = function (box, name, attribute) {
+		if (!box) return;
+		var buttons = box.querySelectorAll('[' + name + ']');
+		box.hidden = false;
+		buttons.forEach(function (btn) {
 			btn.addEventListener('click', function () {
-				var mode = btn.getAttribute('data-bill-set');
-				priceSection.setAttribute('data-billing', mode);
-				billButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+				priceSection.setAttribute(attribute, btn.getAttribute(name));
+				buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
 				if (renderCalc) renderCalc();
 			});
 		});
-	}
+	};
+	bindToggle(billToggle, 'data-bill-set', 'data-billing');
+	bindToggle(pkgToggle, 'data-pkg-set', 'data-package');
 
 	if (calc) {
 		var tiers = [];
@@ -519,12 +524,12 @@
 		var outAlt = calc.querySelector('[data-calc="alt"]');
 		var attr = function (n) { return calc.getAttribute('data-' + n) || ''; };
 
-		var quote = function (n) {
+		var quote = function (n, pkg) {
 			var best = null;
 			if (!tiers.length || n > tiers[tiers.length - 1].max) return null;
 			tiers.forEach(function (t) {
 				var extra = Math.max(0, Math.ceil((n - t.max) / step) * step);
-				var month = Math.round((t.max + extra) * t.price * 100) / 100;
+				var month = Math.round((t.max + extra) * t.prices[pkg].price * 100) / 100;
 				if (!best || month < best.month) best = { tier: t, extra: extra, month: month };
 			});
 			best.year = Math.round(best.month * months * 100) / 100;
@@ -537,7 +542,8 @@
 
 		renderCalc = function () {
 			var n = current();
-			var q = quote(n);
+			var pkg = priceSection.getAttribute('data-package');
+			var q = quote(n, pkg);
 			if (!q) {
 				outTier.textContent = attr('tpl-custom-title');
 				outBig.textContent = '';
@@ -545,7 +551,7 @@
 				return;
 			}
 			var extra = q.extra ? attr('tpl-extra').replace('{extra}', q.extra) : '';
-			outTier.textContent = attr('tpl-tier').replace('{tier}', names[q.tier.key] || q.tier.key).replace('{extra}', extra);
+			outTier.textContent = attr('tpl-tier').replace('{package}', names[pkg] || pkg).replace('{max}', q.tier.max).replace('{extra}', extra);
 
 			var year = billing() === 'year';
 			outBig.textContent = '';

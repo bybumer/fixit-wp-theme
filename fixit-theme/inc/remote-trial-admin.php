@@ -499,11 +499,11 @@ function fixit_trial_settings_page() {
 		return;
 	}
 
-	$p     = fixit_pricing();
-	$s     = fixit_trial_settings();
-	$names = fixit_pricing_tier_names();
-	$pub   = fixit_trial_public_key();
-	$test  = null;
+	$p        = fixit_pricing();
+	$s        = fixit_trial_settings();
+	$packages = fixit_pricing_packages();
+	$pub      = fixit_trial_public_key();
+	$test     = null;
 
 	// «Mərkəzi yoxla»: mərkəz saytın biletini tanıyır və paketi verə bilir.
 	if ( isset( $_GET['ft_test'], $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'fixit_trial_test' ) ) {
@@ -518,24 +518,30 @@ function fixit_trial_settings_page() {
 			<?php wp_nonce_field( 'fixit_trial_settings' ); ?>
 
 			<h2><?php esc_html_e( 'Qiymətlər', 'fixit' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'Qiymət cihaz başına, ayda yazılır. Saytda yuxarıda «Aylıq / İllik» seçimi var: aylıqda paketin aylıq məbləği, illikdə illik məbləği görünür. Paketdən artıq cihaz 10-luq əlavə ilə həmin paketin qiymətinə hesablanır.', 'fixit' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Hər paket üçün qiymət cihaz başına, ayda yazılır; altında bütün cihazların aylıq və illik məbləği görünür (yadda saxlayandan sonra yenilənir). Saytda müştəri əvvəl paketi, sonra «Aylıq / İllik» ödənişi seçir. Göstərilən saydan artıq cihaz 10-luq əlavə ilə eyni qiymətə hesablanır.', 'fixit' ); ?></p>
 
-			<table class="widefat striped" style="max-width:720px;margin:12px 0 18px">
+			<table class="widefat striped" style="max-width:820px;margin:12px 0 18px">
 				<thead><tr>
-					<th><?php esc_html_e( 'Paket', 'fixit' ); ?></th>
 					<th><?php esc_html_e( 'Cihaza qədər', 'fixit' ); ?></th>
-					<th><?php esc_html_e( 'Cihaz başına, ayda (AZN)', 'fixit' ); ?></th>
-					<th><?php esc_html_e( 'Paket, ayda', 'fixit' ); ?></th>
-					<th><?php esc_html_e( 'Paket, ildə', 'fixit' ); ?></th>
+					<?php foreach ( $packages as $package ) : ?>
+						<th><strong><?php echo esc_html( $package['name'] ); ?></strong><br><?php esc_html_e( 'Cihaz başına, ayda (AZN)', 'fixit' ); ?></th>
+					<?php endforeach; ?>
 				</tr></thead>
 				<tbody>
 					<?php foreach ( $p['tiers'] as $i => $tier ) : ?>
 						<tr>
-							<td><strong><?php echo esc_html( $names[ $tier['key'] ] ); ?></strong></td>
-							<td><input type="number" min="1" name="tiers[<?php echo esc_attr( $i ); ?>][max]" value="<?php echo esc_attr( $tier['max'] ); ?>" style="width:100px"></td>
-							<td><input type="number" min="0" step="0.05" name="tiers[<?php echo esc_attr( $i ); ?>][price]" value="<?php echo esc_attr( $tier['price'] ); ?>" style="width:100px"></td>
-							<td><?php echo esc_html( fixit_pricing_money( $tier['month'] ) ); ?></td>
-							<td><?php echo esc_html( fixit_pricing_money( $tier['year'] ) ); ?></td>
+							<td><input type="number" min="1" name="tiers[<?php echo esc_attr( $i ); ?>][max]" value="<?php echo esc_attr( $tier['max'] ); ?>" style="width:100px" aria-label="<?php esc_attr_e( 'Cihaza qədər', 'fixit' ); ?>"></td>
+							<?php foreach ( $packages as $key => $package ) : ?>
+								<td>
+									<input type="number" min="0" step="0.01" name="tiers[<?php echo esc_attr( $i ); ?>][prices][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $tier['prices'][ $key ]['price'] ); ?>" style="width:100px" aria-label="<?php echo esc_attr( $package['name'] ); ?>">
+									<p class="description" style="margin:4px 0 0">
+										<?php
+										/* translators: 1: aylıq məbləğ, 2: illik məbləğ */
+										echo esc_html( sprintf( __( 'ayda %1$s, ildə %2$s', 'fixit' ), fixit_pricing_money( $tier['prices'][ $key ]['month'] ), fixit_pricing_money( $tier['prices'][ $key ]['year'] ) ) );
+										?>
+									</p>
+								</td>
+							<?php endforeach; ?>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
@@ -683,9 +689,15 @@ function fixit_trial_settings_save() {
 	$tiers = array();
 	$raw   = isset( $_POST['tiers'] ) && is_array( $_POST['tiers'] ) ? wp_unslash( $_POST['tiers'] ) : array();
 	foreach ( fixit_pricing_defaults()['tiers'] as $i => $def ) {
+		$prices = array();
+		foreach ( $def['prices'] as $package => $price ) {
+			$prices[ $package ] = isset( $raw[ $i ]['prices'][ $package ] ) ? round( (float) str_replace( ',', '.', (string) $raw[ $i ]['prices'][ $package ] ), 2 ) : $price;
+		}
 		$tiers[] = array(
-			'max'   => isset( $raw[ $i ]['max'] ) ? absint( $raw[ $i ]['max'] ) : $def['max'],
-			'price' => isset( $raw[ $i ]['price'] ) ? round( (float) str_replace( ',', '.', (string) $raw[ $i ]['price'] ), 2 ) : $def['price'],
+			'max'    => isset( $raw[ $i ]['max'] ) ? absint( $raw[ $i ]['max'] ) : $def['max'],
+			'prices' => $prices,
+			// 1.17-yə geri qayıdılsa, köhnə tema yalnız bu sahəni oxuyur.
+			'price'  => $prices[ FIXIT_PRICING_MAIN ],
 		);
 	}
 	// phpcs:enable
