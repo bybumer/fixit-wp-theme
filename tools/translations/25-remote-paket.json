@@ -1,15 +1,7 @@
 {
- "Əsas": {
-  "en": "Basic",
-  "ru": "Базовый"
- },
- "paket\u0004İdarəetmə": {
-  "en": "Management",
-  "ru": "Управление"
- },
- "Korporativ": {
-  "en": "Enterprise",
-  "ru": "Корпоративный"
+ "Standart": {
+  "en": "Standard",
+  "ru": "Стандарт"
  },
  "Paket": {
   "en": "Package",
@@ -23,13 +15,13 @@
   "en": "For connecting to computers remotely and keeping an inventory.",
   "ru": "Для удалённого подключения к компьютерам и инвентаризации."
  },
- "Əsas paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq.": {
-  "en": "Everything in Basic, plus scripts, software deployment and monitoring.",
-  "ru": "Всё из пакета «Базовый», а также скрипты, распространение ПО и мониторинг."
+ "Standart paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq.": {
+  "en": "Everything in Standard, plus scripts, software deployment and monitoring.",
+  "ru": "Всё из пакета «Стандарт», а также скрипты, распространение ПО и мониторинг."
  },
- "İdarəetmə paketindəki hər şey, üstəlik SSO, API və webhooklar.": {
-  "en": "Everything in Management, plus SSO, API and webhooks.",
-  "ru": "Всё из пакета «Управление», а также SSO, API и вебхуки."
+ "Pro paketindəki hər şey, üstəlik SSO, API və webhooklar.": {
+  "en": "Everything in Pro, plus SSO, API and webhooks.",
+  "ru": "Всё из пакета «Pro», а также SSO, API и вебхуки."
  },
  "Uzaqdan qoşulma, fayl ötürmə və çat": {
   "en": "Remote connection, file transfer and chat",
@@ -99,9 +91,9 @@
   "en": "Devices above the listed number are added in blocks of %s at the same per-device price.",
   "ru": "Устройства сверх указанного числа добавляются блоками по %s по той же цене за устройство."
  },
- "Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Əsas, İdarəetmə və Korporativ. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə.": {
-  "en": "By the package you choose and the number of managed devices. There are three packages: Basic, Management and Enterprise, none of which limits the number of operators. The differences and prices are in the Pricing section of this page, and the 14-day free trial includes all features. Licenses are issued under a contract and paid by bank transfer.",
-  "ru": "По выбранному пакету и числу управляемых устройств. Пакетов три: «Базовый», «Управление» и «Корпоративный», число операторов не ограничено ни в одном. Отличия и цены указаны в разделе «Цены» на этой странице, в бесплатный пробный период на 14 дней открыты все возможности. Лицензия оформляется по договору, оплата банковским переводом."
+ "Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Standart, Pro və Enterprise. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə.": {
+  "en": "By the package you choose and the number of managed devices. There are three packages: Standard, Pro and Enterprise, none of which limits the number of operators. The differences and prices are in the Pricing section of this page, and the 14-day free trial includes all features. Licenses are issued under a contract and paid by bank transfer.",
+  "ru": "По выбранному пакету и числу управляемых устройств. Пакетов три: «Стандарт», «Pro» и «Enterprise», число операторов не ограничено ни в одном. Отличия и цены указаны в разделе «Цены» на этой странице, в бесплатный пробный период на 14 дней открыты все возможности. Лицензия оформляется по договору, оплата банковским переводом."
  },
  "Hər paket üçün qiymət cihaz başına, ayda yazılır; altında bütün cihazların aylıq və illik məbləği görünür (yadda saxlayandan sonra yenilənir). Saytda müştəri əvvəl paketi, sonra «Aylıq / İllik» ödənişi seçir. Göstərilən saydan artıq cihaz 10-luq əlavə ilə eyni qiymətə hesablanır.": {
   "en": "Prices are entered per device per month for each package; the monthly and yearly totals for all devices are shown below each price (updated after you save). On the site the customer chooses a package first, then monthly or yearly payment. Devices above the listed number are added in blocks of 10 at the same price."

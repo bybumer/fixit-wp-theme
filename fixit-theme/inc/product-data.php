@@ -457,7 +457,7 @@ function fixit_product_details() {
 				),
 				array(
 					__( 'Qiymət necə hesablanır?', 'fixit' ),
-					__( 'Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Əsas, İdarəetmə və Korporativ. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə.', 'fixit' ),
+					__( 'Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Standart, Pro və Enterprise. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə.', 'fixit' ),
 				),
 				array(
 					__( 'İşçi kompüterlərində port açmaq lazımdırmı?', 'fixit' ),
