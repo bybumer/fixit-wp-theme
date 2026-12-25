@@ -5,7 +5,9 @@
  * Model (Fixit Remote-un lisenziyası agent sayını və açıq modulları yazır):
  * - qiymət paketə və idarə olunan cihazın (agentin) sayına görədir, operator
  *   sayı və eyni anda sessiya sayı heç bir paketdə məhdud deyil;
- * - paketlər: Əsas, İdarəetmə, Korporativ (fixit_pricing_packages); hansı
+ * - paketlər: Standart, Pro, Enterprise (fixit_pricing_packages); adlar
+ *   lisenziya proqramındakı standard / pro / enterprise ilə eynidir. Ayarda
+ *   və kodda köhnə açarlar qalır (esas, idareetme, korporativ); hansı
  *   imkanın hansı paketdə olduğu fixit_pricing_matrix-dədir və lisenziyanın
  *   limits.modules siyahısına uyğun olmalıdır;
  * - pillələr: 50, 100, 250, 500 cihaz; cihaz başına qiymət həcm
@@ -39,16 +41,16 @@ const FIXIT_PRICING_MAIN = 'idareetme';
 function fixit_pricing_packages() {
 	return array(
 		'esas'       => array(
-			'name' => __( 'Əsas', 'fixit' ),
+			'name' => __( 'Standart', 'fixit' ),
 			'text' => __( 'Kompüterlərə uzaqdan qoşulmaq və inventar üçün.', 'fixit' ),
 		),
 		'idareetme'  => array(
-			'name' => _x( 'İdarəetmə', 'paket', 'fixit' ),
-			'text' => __( 'Əsas paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq.', 'fixit' ),
+			'name' => 'Pro',
+			'text' => __( 'Standart paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq.', 'fixit' ),
 		),
 		'korporativ' => array(
-			'name' => __( 'Korporativ', 'fixit' ),
-			'text' => __( 'İdarəetmə paketindəki hər şey, üstəlik SSO, API və webhooklar.', 'fixit' ),
+			'name' => 'Enterprise',
+			'text' => __( 'Pro paketindəki hər şey, üstəlik SSO, API və webhooklar.', 'fixit' ),
 		),
 	);
 }

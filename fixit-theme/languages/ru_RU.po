@@ -2873,8 +2873,8 @@ msgid "Qiymət necə hesablanır?"
 msgstr "Как рассчитывается цена?"
 
 #: inc/product-data.php
-msgid "Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Əsas, İdarəetmə və Korporativ. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə."
-msgstr "По выбранному пакету и числу управляемых устройств. Пакетов три: «Базовый», «Управление» и «Корпоративный», число операторов не ограничено ни в одном. Отличия и цены указаны в разделе «Цены» на этой странице, в бесплатный пробный период на 14 дней открыты все возможности. Лицензия оформляется по договору, оплата банковским переводом."
+msgid "Seçdiyiniz paketə və idarə olunan cihazların sayına görə. Üç paket var: Standart, Pro və Enterprise. Operator sayı heç birində məhdud deyil. Paketlərin fərqi və qiymətləri bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaqda bütün imkanlar açıqdır. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə."
+msgstr "По выбранному пакету и числу управляемых устройств. Пакетов три: «Стандарт», «Pro» и «Enterprise», число операторов не ограничено ни в одном. Отличия и цены указаны в разделе «Цены» на этой странице, в бесплатный пробный период на 14 дней открыты все возможности. Лицензия оформляется по договору, оплата банковским переводом."
 
 #: inc/product-data.php
 msgid "İşçi kompüterlərində port açmaq lazımdırmı?"
@@ -3353,24 +3353,20 @@ msgid "Məlumatlarınız yalnız bələdçini göndərmək və sizinlə əlaqə 
 msgstr "Ваши данные используются только для отправки руководства и связи с вами."
 
 #: inc/remote-pricing.php
-msgid "Əsas"
-msgstr "Базовый"
+msgid "Standart"
+msgstr "Стандарт"
 
 #: inc/remote-pricing.php
 msgid "Kompüterlərə uzaqdan qoşulmaq və inventar üçün."
 msgstr "Для удалённого подключения к компьютерам и инвентаризации."
 
 #: inc/remote-pricing.php
-msgid "Əsas paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq."
-msgstr "Всё из пакета «Базовый», а также скрипты, распространение ПО и мониторинг."
+msgid "Standart paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq."
+msgstr "Всё из пакета «Стандарт», а также скрипты, распространение ПО и мониторинг."
 
 #: inc/remote-pricing.php
-msgid "Korporativ"
-msgstr "Корпоративный"
-
-#: inc/remote-pricing.php
-msgid "İdarəetmə paketindəki hər şey, üstəlik SSO, API və webhooklar."
-msgstr "Всё из пакета «Управление», а также SSO, API и вебхуки."
+msgid "Pro paketindəki hər şey, üstəlik SSO, API və webhooklar."
+msgstr "Всё из пакета «Pro», а также SSO, API и вебхуки."
 
 #: inc/remote-pricing.php
 msgid "Uzaqdan qoşulma, fayl ötürmə və çat"
@@ -3599,11 +3595,6 @@ msgstr "Лицензия оформляется по договору, опла�
 #: inc/remote-pricing.php
 msgid "Lisenziya üçün müraciət"
 msgstr "Запросить лицензию"
-
-#: inc/remote-pricing.php
-msgctxt "paket"
-msgid "İdarəetmə"
-msgstr "Управление"
 
 #: inc/remote-trial.php
 msgid "Sınaq müraciətləri"
