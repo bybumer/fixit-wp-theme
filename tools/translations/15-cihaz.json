@@ -67,8 +67,8 @@
   "en": "Number of users or devices",
   "ru": "Количество пользователей или устройств"
  },
- "%s cihazdan çox olduqda qiyməti həcmə və filialların sayına görə ayrıca hesablayırıq.": {
-  "en": "For more than %s devices we price separately, based on volume and the number of branches.",
-  "ru": "Если устройств больше %s, рассчитываем цену отдельно, с учётом объёма и числа филиалов."
+ "%s cihazdan çox olduqda qiymət fərdi yanaşma ilə hesablanır.": {
+  "en": "For more than %s devices, the price is calculated individually.",
+  "ru": "Если устройств больше %s, цена рассчитывается индивидуально."
  }
 }

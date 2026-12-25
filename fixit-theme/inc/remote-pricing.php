@@ -429,7 +429,7 @@ function fixit_pricing_section() {
 					<span>
 						<?php
 						/* translators: %s: cihaz sayı */
-						echo esc_html( sprintf( __( '%s cihazdan çox olduqda qiyməti həcmə və filialların sayına görə ayrıca hesablayırıq.', 'fixit' ), number_format_i18n( $last['max'] ) ) );
+						echo esc_html( sprintf( __( '%s cihazdan çox olduqda qiymət fərdi yanaşma ilə hesablanır.', 'fixit' ), number_format_i18n( $last['max'] ) ) );
 						?>
 					</span>
 				</p>

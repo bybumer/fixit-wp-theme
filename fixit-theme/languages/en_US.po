@@ -3541,8 +3541,8 @@ msgid "Fərdi təklif"
 msgstr "Custom offer"
 
 #: inc/remote-pricing.php
-msgid "%s cihazdan çox olduqda qiyməti həcmə və filialların sayına görə ayrıca hesablayırıq."
-msgstr "For more than %s devices we price separately, based on volume and the number of branches."
+msgid "%s cihazdan çox olduqda qiymət fərdi yanaşma ilə hesablanır."
+msgstr "For more than %s devices, the price is calculated individually."
 
 #: inc/remote-pricing.php
 msgid "{package} paketi, {max} cihaz{extra}"
