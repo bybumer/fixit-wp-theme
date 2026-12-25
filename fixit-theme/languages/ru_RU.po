@@ -745,6 +745,10 @@ msgid "Digər məhsullarımız"
 msgstr "Другие наши продукты"
 
 #: single-fixit_product.php
+msgid "Bu da maraqlı ola bilər"
+msgstr "Это тоже может быть интересно"
+
+#: single-fixit_product.php
 msgid "Bunlar da maraqlı ola bilər"
 msgstr "Это тоже может быть интересно"
 
@@ -1009,8 +1013,8 @@ msgid "Lisenziya ehtiyaca görə"
 msgstr "Лицензия под ваши задачи"
 
 #: template-products.php
-msgid "Fixit Remote cihaz sayına görə paketlərlə satılır. Sorğu Sistemi və Şəbəkə Monitorinqi üçün qiymət istifadəçi sayına və modullara görə hesablanır."
-msgstr "Fixit Remote продаётся пакетами по числу устройств. Для Службы заявок и Мониторинга сети цена зависит от числа пользователей и нужных модулей."
+msgid "Fixit Remote cihaz sayına görə paketlərlə satılır. Sorğu Sistemi üçün qiymət istifadəçi sayına və modullara görə hesablanır."
+msgstr "Fixit Remote продаётся пакетами по числу устройств. Для Службы заявок цена зависит от числа пользователей и нужных модулей."
 
 #: template-products.php
 msgid "Quraşdırma və köçürmə"
@@ -1045,8 +1049,8 @@ msgid "Şəffaf qiymət, yazılı təklif"
 msgstr "Прозрачная цена, письменное предложение"
 
 #: template-products.php
-msgid "Fixit Remote-un paketləri və qiymətləri məhsul səhifəsindədir, 14 gün pulsuz sınamaq olar. Sorğu Sistemi və Şəbəkə Monitorinqi üçün istifadəçi sayınızı və ehtiyacınızı öyrənib qısa söhbətdən sonra yazılı təklif göndəririk."
-msgstr "Пакеты и цены Fixit Remote указаны на странице продукта, попробовать можно бесплатно 14 дней. Для Службы заявок и Мониторинга сети мы уточняем число пользователей и потребности и после короткого разговора присылаем письменное предложение."
+msgid "Fixit Remote-un paketləri və qiymətləri məhsul səhifəsindədir, 14 gün pulsuz sınamaq olar. Sorğu Sistemi üçün istifadəçi sayınızı və ehtiyacınızı öyrənib qısa söhbətdən sonra yazılı təklif göndəririk."
+msgstr "Пакеты и цены Fixit Remote указаны на странице продукта, попробовать можно бесплатно 14 дней. Для Службы заявок мы уточняем число пользователей и потребности и после короткого разговора присылаем письменное предложение."
 
 #: template-products.php
 msgid "Canlı demo — məhsulu real işdə görürsünüz"
@@ -1793,8 +1797,8 @@ msgid "Qiymətlər necə hesablanır?"
 msgstr "Как рассчитывается цена?"
 
 #: inc/faq.php
-msgid "Fixit Remote idarə olunan cihazların sayına görə paketlərlə satılır, operator sayı məhdud deyil; paketlər məhsul səhifəsindədir. Sorğu Sistemi və Şəbəkə Monitorinqi üçün qiymət istifadəçi sayından, modullardan və quraşdırma həcmindən asılıdır: ehtiyacınızı öyrənib yazılı təklif hazırlayırıq."
-msgstr "Fixit Remote продаётся пакетами по числу управляемых устройств, число операторов не ограничено; пакеты указаны на странице продукта. Для Службы заявок и Мониторинга сети цена зависит от числа пользователей, модулей и объёма установки: мы уточняем потребности и готовим письменное предложение."
+msgid "Fixit Remote idarə olunan cihazların sayına görə paketlərlə satılır, operator sayı məhdud deyil; paketlər məhsul səhifəsindədir. Sorğu Sistemi üçün qiymət istifadəçi sayından, modullardan və quraşdırma həcmindən asılıdır: ehtiyacınızı öyrənib yazılı təklif hazırlayırıq."
+msgstr "Fixit Remote продаётся пакетами по числу управляемых устройств, число операторов не ограничено; пакеты указаны на странице продукта. Для Службы заявок цена зависит от числа пользователей, модулей и объёма установки: мы уточняем потребности и готовим письменное предложение."
 
 #: inc/faq.php
 msgid "Məlumatlarımız harada saxlanılacaq?"
@@ -3041,8 +3045,8 @@ msgid "Kompüter servisi, video müşahidə, IP telefoniya, korporativ mail, bul
 msgstr "Компьютерный сервис, видеонаблюдение, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
 
 #: inc/seo.php
-msgid "Sorğu Sistemi (Ticket + Task), Fixit Remote və Şəbəkə Monitorinqi: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var."
-msgstr "Служба заявок (Ticket + Task), Fixit Remote и Мониторинг сети: программы нашей команды, на вашем сервере или в нашем облаке. Есть онлайн-демо."
+msgid "Sorğu Sistemi (Ticket + Task) və Fixit Remote: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var."
+msgstr "Служба заявок (Ticket + Task) и Fixit Remote: программы нашей команды, на вашем сервере или в нашем облаке. Есть онлайн-демо."
 
 #: inc/seo.php
 msgid "2017-ci ildən İT sahəsində fəaliyyət göstəririk: 40-dan çox şirkətlə əməkdaşlıq, 30-dan çox tamamlanmış layihə. Ofisimiz Bakıdadır."
@@ -3117,8 +3121,8 @@ msgid "İT xidmətləri Bakıda: dəstək, servis, video müşahidə"
 msgstr "ИТ услуги в Баку: поддержка, сервис, видеонаблюдение"
 
 #: inc/seo.php
-msgid "Məhsullar: helpdesk, uzaqdan dəstək, monitorinq"
-msgstr "Продукты: система заявок, удаленный доступ, мониторинг"
+msgid "Məhsullar: helpdesk və uzaqdan dəstək"
+msgstr "Продукты: система заявок и удаленный доступ"
 
 #: inc/seo.php
 msgid "Haqqımızda: Bakıda İT şirkəti, 2017-ci ildən"

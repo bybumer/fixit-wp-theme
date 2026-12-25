@@ -2,7 +2,7 @@
 /**
  * Template Name: Məhsullar səhifəsi
  *
- * Öz proqram təminatımızın (Sorğu Sistemi, Fixit Remote, Şəbəkə Monitorinqi)
+ * Öz proqram təminatımızın (Sorğu Sistemi, Fixit Remote)
  * təqdimatı və satış şərtləri.
  *
  * @package FIXIT
@@ -137,7 +137,7 @@ $fixit_phone       = fixit_get( 'fixit_phone' );
 				$fixit_terms = array(
 					array( 'server', __( 'Öz infrastrukturunuzda', 'fixit' ), __( 'Proqram sizin serverinizə quraşdırılır; məlumat bazası da sizdə saxlanılır.', 'fixit' ) ),
 					array( 'cloud', __( 'Bizim buludda', 'fixit' ), __( 'Server almağa ehtiyac yoxdur: sistemi biz işə salırıq, yeniləmə və nəzarət də bizim üzərimizdədir.', 'fixit' ) ),
-					array( 'users', __( 'Lisenziya ehtiyaca görə', 'fixit' ), __( 'Fixit Remote cihaz sayına görə paketlərlə satılır. Sorğu Sistemi və Şəbəkə Monitorinqi üçün qiymət istifadəçi sayına və modullara görə hesablanır.', 'fixit' ) ),
+					array( 'users', __( 'Lisenziya ehtiyaca görə', 'fixit' ), __( 'Fixit Remote cihaz sayına görə paketlərlə satılır. Sorğu Sistemi üçün qiymət istifadəçi sayına və modullara görə hesablanır.', 'fixit' ) ),
 					array( 'wrench', __( 'Quraşdırma və köçürmə', 'fixit' ), __( 'Sistemin qurulması, mövcud məlumatların köçürülməsi və ilkin ayarlar bizim üzərimizdədir.', 'fixit' ) ),
 					array( 'support', __( 'Təlim və dəstək', 'fixit' ), __( 'Komandanız üçün təlim keçirilir, sonrasında texniki dəstək paketi təklif olunur.', 'fixit' ) ),
 					array( 'zap', __( 'Yeniliklər', 'fixit' ), __( 'Məhsullar daim inkişaf etdirilir; yeni versiyalar dəstək müddəti ərzində təqdim olunur.', 'fixit' ) ),
@@ -160,7 +160,7 @@ $fixit_phone       = fixit_get( 'fixit_phone' );
 				<span class="eyebrow"><?php esc_html_e( 'Qiymət', 'fixit' ); ?></span>
 				<h3 style="font-size:1.5rem;margin:14px 0 12px"><?php esc_html_e( 'Şəffaf qiymət, yazılı təklif', 'fixit' ); ?></h3>
 				<p style="color:var(--text-soft);font-size:.97rem">
-					<?php esc_html_e( 'Fixit Remote-un paketləri və qiymətləri məhsul səhifəsindədir, 14 gün pulsuz sınamaq olar. Sorğu Sistemi və Şəbəkə Monitorinqi üçün istifadəçi sayınızı və ehtiyacınızı öyrənib qısa söhbətdən sonra yazılı təklif göndəririk.', 'fixit' ); ?>
+					<?php esc_html_e( 'Fixit Remote-un paketləri və qiymətləri məhsul səhifəsindədir, 14 gün pulsuz sınamaq olar. Sorğu Sistemi üçün istifadəçi sayınızı və ehtiyacınızı öyrənib qısa söhbətdən sonra yazılı təklif göndəririk.', 'fixit' ); ?>
 				</p>
 
 				<ul class="bullets" style="margin-top:20px">

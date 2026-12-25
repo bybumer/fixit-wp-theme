@@ -167,7 +167,7 @@ function fixit_template_description( $post_id ) {
 			return __( 'Kompüter servisi, video müşahidə, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.', 'fixit' );
 
 		case 'template-products.php':
-			return __( 'Sorğu Sistemi (Ticket + Task), Fixit Remote və Şəbəkə Monitorinqi: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var.', 'fixit' );
+			return __( 'Sorğu Sistemi (Ticket + Task) və Fixit Remote: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var.', 'fixit' );
 
 		case 'template-about.php':
 			return __( '2017-ci ildən İT sahəsində fəaliyyət göstəririk: 40-dan çox şirkətlə əməkdaşlıq, 30-dan çox tamamlanmış layihə. Ofisimiz Bakıdadır.', 'fixit' );
@@ -271,7 +271,7 @@ function fixit_seo_default_title( $post ) {
 			case 'template-services.php':
 				return __( 'İT xidmətləri Bakıda: dəstək, servis, video müşahidə', 'fixit' );
 			case 'template-products.php':
-				return __( 'Məhsullar: helpdesk, uzaqdan dəstək, monitorinq', 'fixit' );
+				return __( 'Məhsullar: helpdesk və uzaqdan dəstək', 'fixit' );
 			case 'template-about.php':
 				return __( 'Haqqımızda: Bakıda İT şirkəti, 2017-ci ildən', 'fixit' );
 			case 'template-contact.php':

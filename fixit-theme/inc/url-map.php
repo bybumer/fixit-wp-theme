@@ -200,6 +200,17 @@ function fixit_legacy_redirect() {
 		$parts[1] = $prods[ $parts[1] ];
 		$found    = true;
 	}
+
+	// Saytdan götürülmüş məhsul: Məhsullar səhifəsinə. 302, çünki məhsul qayıda bilər.
+	$code = 301;
+	if ( isset( $parts[1] ) && 'product' === $parts[0] && in_array( $parts[1], fixit_retired_products(), true ) ) {
+		$product = get_page_by_path( $parts[1], OBJECT, 'fixit_product' );
+		if ( ! $product || 'publish' !== $product->post_status ) {
+			$parts = array( 'products' );
+			$found = true;
+			$code  = 302;
+		}
+	}
 	if ( ! $found ) {
 		return;
 	}
@@ -212,7 +223,7 @@ function fixit_legacy_redirect() {
 		$url .= '?' . $query;
 	}
 
-	wp_safe_redirect( esc_url_raw( $url ), 301, 'FIXIT' );
+	wp_safe_redirect( esc_url_raw( $url ), $code, 'FIXIT' );
 	exit;
 }
 add_action( 'template_redirect', 'fixit_legacy_redirect', 0 );

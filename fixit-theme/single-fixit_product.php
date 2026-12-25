@@ -532,10 +532,10 @@ while ( have_posts() ) :
 			<div class="container">
 				<div class="section-head section-head--center reveal">
 					<span class="eyebrow"><?php esc_html_e( 'Digər məhsullarımız', 'fixit' ); ?></span>
-					<h2><?php esc_html_e( 'Bunlar da maraqlı ola bilər', 'fixit' ); ?></h2>
+					<h2><?php echo esc_html( 1 === count( $fixit_others ) ? __( 'Bu da maraqlı ola bilər', 'fixit' ) : __( 'Bunlar da maraqlı ola bilər', 'fixit' ) ); ?></h2>
 				</div>
 
-				<div class="grid <?php echo count( $fixit_others ) > 2 ? 'grid--3' : 'grid--2'; ?>">
+				<div class="grid <?php echo esc_attr( fixit_product_grid_class( count( $fixit_others ) ) ); ?> grid--others">
 					<?php foreach ( $fixit_others as $fixit_other ) : ?>
 						<?php $fixit_o_icon = get_post_meta( $fixit_other->ID, '_fixit_icon', true ); ?>
 						<a class="card reveal" href="<?php echo esc_url( get_permalink( $fixit_other ) ); ?>">
