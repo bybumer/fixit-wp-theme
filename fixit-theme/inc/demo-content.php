@@ -110,6 +110,7 @@ function fixit_run_setup() {
 	fixit_create_pages();
 	fixit_create_services();
 	fixit_create_products();
+	fixit_retire_products();
 	fixit_refresh_seeded_products();
 	fixit_fix_encoded_slugs();
 	fixit_apply_seed_translations();
@@ -675,7 +676,7 @@ function fixit_create_products() {
 	}
 
 	foreach ( fixit_product_seed() as $prod ) {
-		if ( in_array( $prod['title'], $created, true ) ) {
+		if ( in_array( $prod['title'], $created, true ) || in_array( $prod['slug'], fixit_retired_products(), true ) ) {
 			continue;
 		}
 
@@ -703,6 +704,30 @@ function fixit_create_products() {
 	}
 
 	update_option( 'fixit_seeded_products', $created, false );
+}
+
+/**
+ * Saytdan götürülmüş məhsulları qaralamaya keçirir.
+ *
+ * Hər məhsul YALNIZ BİR DƏFƏ keçir (`fixit_retired_done`): sonra admin
+ * paneldə özünüz dərc etsəniz, açıq qalır. Status birbaşa bazada dəyişir ki,
+ * save_post hook-ları («əl ilə redaktə olunub» nişanı) işə düşməsin.
+ */
+function fixit_retire_products() {
+	global $wpdb;
+
+	$done = (array) get_option( 'fixit_retired_done', array() );
+
+	foreach ( array_diff( fixit_retired_products(), $done ) as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'fixit_product' );
+		if ( $post && 'publish' === $post->post_status ) {
+			$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $post->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( $post->ID );
+		}
+		$done[] = $slug;
+	}
+
+	update_option( 'fixit_retired_done', array_values( array_unique( $done ) ), false );
 }
 
 /**

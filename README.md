@@ -244,7 +244,7 @@ dilindədir (`fixit_trial_in_lang`).
 Məzmun üç dildədir (AZ əsas, `/en/`, `/ru/`), ünvanların özü isə ingiliscədir:
 `/services/`, `/products/`, `/about/`, `/contact/`, `/remote-access/`,
 `/privacy-policy/`, `/product/remote/`, `/product/ticket-system/`,
-`/product/network-monitoring/`, `/fixit-remote-privacy/`, `/fixit-ticket-privacy/`,
+`/fixit-remote-privacy/`, `/fixit-ticket-privacy/`,
 `/fixit-remote-setup/`, `/download/`, `/trial-package/`. Lövbərlər də:
 `#pricing`, `#trial`, `#contact`, `#contact-form`, `#service-ID`; əlaqə formasında
 məhsul `?product=` ilə seçilir.
@@ -411,7 +411,8 @@ bu səhifəni göstərir). Formaların altında ona keçid var.
 - Menyuda *Məhsullar* altında hər məhsul (açılan menyu)
 - Təmiz ünvanlar: WordPress "ə" hərfini kodlayırdı (`%c9%99`) — indi `e` olur,
   köhnə ünvanlar yeniyə yönləndirilir
-- Məhsullar bölməsi: FIXIT Sorğu Sistemi və FIXIT Şəbəkə Monitorinqi —
+- Məhsullar bölməsi: FIXIT Sorğu Sistemi və Fixit Remote (FIXIT Şəbəkə Monitorinqi
+  1.18.4-dən saytda yoxdur: `fixit_retired_products()`) —
   xüsusiyyətlər, on-premise satış şərtləri, demo prosesi və FAQ
   (qiymət yazılmır, "Təklif üçün əlaqə" modeli)
 - İşıqlı / qaranlıq rejim (istifadəçinin seçimi yadda qalır)

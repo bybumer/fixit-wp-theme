@@ -55,13 +55,13 @@
   "en": "The price is based on the number of managed devices, with no limit on operators. Tell us how many devices you have and we will send an exact quote.",
   "ru": "Цена зависит от числа управляемых устройств, число операторов не ограничено. Сообщите число устройств, и мы пришлём точное предложение."
  },
- "Fixit Remote idarə olunan cihazların sayına görə paketlərlə satılır, operator sayı məhdud deyil; paketlər məhsul səhifəsindədir. Sorğu Sistemi və Şəbəkə Monitorinqi üçün qiymət istifadəçi sayından, modullardan və quraşdırma həcmindən asılıdır: ehtiyacınızı öyrənib yazılı təklif hazırlayırıq.": {
-  "en": "Fixit Remote is sold in packages based on the number of managed devices, with no limit on operators; the packages are listed on its product page. For the Helpdesk and Network Monitoring the price depends on the number of users, the modules and the scope of installation: we learn what you need and prepare a written quote.",
-  "ru": "Fixit Remote продаётся пакетами по числу управляемых устройств, число операторов не ограничено; пакеты указаны на странице продукта. Для Службы заявок и Мониторинга сети цена зависит от числа пользователей, модулей и объёма установки: мы уточняем потребности и готовим письменное предложение."
+ "Fixit Remote idarə olunan cihazların sayına görə paketlərlə satılır, operator sayı məhdud deyil; paketlər məhsul səhifəsindədir. Sorğu Sistemi üçün qiymət istifadəçi sayından, modullardan və quraşdırma həcmindən asılıdır: ehtiyacınızı öyrənib yazılı təklif hazırlayırıq.": {
+  "en": "Fixit Remote is sold in packages based on the number of managed devices, with no limit on operators; the packages are listed on its product page. For the Helpdesk the price depends on the number of users, the modules and the scope of installation: we learn what you need and prepare a written quote.",
+  "ru": "Fixit Remote продаётся пакетами по числу управляемых устройств, число операторов не ограничено; пакеты указаны на странице продукта. Для Службы заявок цена зависит от числа пользователей, модулей и объёма установки: мы уточняем потребности и готовим письменное предложение."
  },
- "Fixit Remote cihaz sayına görə paketlərlə satılır. Sorğu Sistemi və Şəbəkə Monitorinqi üçün qiymət istifadəçi sayına və modullara görə hesablanır.": {
-  "en": "Fixit Remote is sold in packages based on the number of devices. For the Helpdesk and Network Monitoring the price depends on the number of users and the modules you need.",
-  "ru": "Fixit Remote продаётся пакетами по числу устройств. Для Службы заявок и Мониторинга сети цена зависит от числа пользователей и нужных модулей."
+ "Fixit Remote cihaz sayına görə paketlərlə satılır. Sorğu Sistemi üçün qiymət istifadəçi sayına və modullara görə hesablanır.": {
+  "en": "Fixit Remote is sold in packages based on the number of devices. For the Helpdesk the price depends on the number of users and the modules you need.",
+  "ru": "Fixit Remote продаётся пакетами по числу устройств. Для Службы заявок цена зависит от числа пользователей и нужных модулей."
  },
  "İstifadəçi və ya cihaz sayı": {
   "en": "Number of users or devices",

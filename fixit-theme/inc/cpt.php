@@ -281,6 +281,52 @@ function fixit_get_products( $limit = -1 ) {
 }
 
 /**
+ * Məhsul kartlarının sütun sinfi: tək kartın yanında boş yer qalmasın.
+ *
+ * @param int $count Kartların sayı.
+ * @return string
+ */
+function fixit_product_grid_class( $count ) {
+	if ( 1 === $count ) {
+		return 'grid--1';
+	}
+	return $count > 2 ? 'grid--3' : 'grid--2';
+}
+
+/**
+ * Saytdan götürülmüş məhsullar (ünvan slug-u ilə).
+ *
+ * Belə məhsul yaradılmır, mövcuddursa bir dəfə qaralamaya keçir
+ * (fixit_retire_products), ünvanı isə Məhsullar səhifəsinə yönlənir
+ * (fixit_legacy_redirect). Mətnləri silinmir: geri qaytarmaq üçün slug-u
+ * buradan çıxarıb məhsulu admin paneldə dərc etmək kifayətdir.
+ *
+ * @return string[]
+ */
+function fixit_retired_products() {
+	return array( 'network-monitoring' );
+}
+
+/**
+ * Dərc olunmamış məhsulu saytın menyusunda göstərmir.
+ *
+ * WordPress qaralamaya keçən yazının menyu bəndini saxlayır və link 404 verir.
+ * Bənd bazadan silinmir: məhsul yenidən dərc olunanda menyuya özü qayıdır.
+ *
+ * @param WP_Post[] $items Menyu bəndləri.
+ * @return WP_Post[]
+ */
+function fixit_menu_hide_unpublished( $items ) {
+	foreach ( $items as $i => $item ) {
+		if ( 'fixit_product' === $item->object && 'publish' !== get_post_status( (int) $item->object_id ) ) {
+			unset( $items[ $i ] );
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'fixit_menu_hide_unpublished' );
+
+/**
  * Rəyləri gətirir.
  */
 function fixit_get_reviews( $limit = 3 ) {

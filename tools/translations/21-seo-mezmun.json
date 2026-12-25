@@ -51,9 +51,9 @@
   "en": "IT services in Azerbaijan: support, repair, CCTV",
   "ru": "ИТ услуги в Баку: поддержка, сервис, видеонаблюдение"
  },
- "Məhsullar: helpdesk, uzaqdan dəstək, monitorinq": {
-  "en": "Products: helpdesk, remote support, network monitoring",
-  "ru": "Продукты: система заявок, удаленный доступ, мониторинг"
+ "Məhsullar: helpdesk və uzaqdan dəstək": {
+  "en": "Products: helpdesk and remote support",
+  "ru": "Продукты: система заявок и удаленный доступ"
  },
  "Uzaqdan qoşulma: fərdi istifadə üçün pulsuz": {
   "en": "Remote support software, free for personal use",

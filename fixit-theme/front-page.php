@@ -367,7 +367,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 			</article>
 
 			<?php if ( $fixit_products ) : ?>
-			<div class="grid <?php echo count( $fixit_products ) > 2 ? 'grid--3' : 'grid--2'; ?>">
+			<div class="grid <?php echo esc_attr( fixit_product_grid_class( count( $fixit_products ) ) ); ?>">
 				<?php foreach ( $fixit_products as $fixit_prod ) : ?>
 					<?php
 					$fixit_p_icon  = get_post_meta( $fixit_prod->ID, '_fixit_icon', true );
