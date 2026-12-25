@@ -1,20 +1,4 @@
 {
- "Start": {
-  "en": "Start",
-  "ru": "Старт"
- },
- "Peşəkar": {
-  "en": "Professional",
-  "ru": "Профессиональный"
- },
- "Korporativ": {
-  "en": "Corporate",
-  "ru": "Корпоративный"
- },
- "Müəssisə": {
-  "en": "Enterprise",
-  "ru": "Предприятие"
- },
  "E-poçt ilə dəstək, iş günləri": {
   "en": "Email support on business days",
   "ru": "Поддержка по почте в рабочие дни"
@@ -54,10 +38,6 @@
  "Yazılı SLA: cavab və həll müddətləri": {
   "en": "Written SLA: response and resolution times",
   "ru": "Письменный SLA: сроки ответа и решения"
- },
- "Bütün imkanlar hər paketdə: uzaqdan dəstək, inventar, skriptlər, proqram yayımı, monitorinq, SSO və API": {
-  "en": "Every feature in every package: remote support, inventory, scripts, software deployment, monitoring, SSO and API",
-  "ru": "Все возможности в каждом пакете: удалённая поддержка, инвентаризация, скрипты, распространение ПО, мониторинг, SSO и API"
  },
  "Operator sayı məhdud deyil, eyni anda istənilən qədər sessiya": {
   "en": "No limit on operators or concurrent sessions",

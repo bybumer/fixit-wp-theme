@@ -1,12 +1,4 @@
 {
- "İdarə etdiyiniz cihaz sayına görə ödəyirsiniz": {
-  "en": "You pay for the number of devices you manage",
-  "ru": "Вы платите за количество управляемых устройств"
- },
- "Komandanızda neçə operator olsa da qiymət dəyişmir, bütün imkanlar hər paketdə var. Ödənişi aylıq və ya illik edə bilərsiniz.": {
-  "en": "The price stays the same no matter how many operators your team has, and every package includes all features. You can pay monthly or yearly.",
-  "ru": "Сколько бы операторов ни было в вашей команде, цена не меняется, а все возможности есть в каждом пакете. Платить можно помесячно или за год."
- },
  "Windows və Linux cihazları eyni qaydada sayılır": {
   "en": "Windows and Linux devices are counted the same way",
   "ru": "Устройства с Windows и Linux считаются одинаково"
@@ -55,14 +47,6 @@
   "en": "The trial runs for 14 days from the server's first start, with no limit on devices. For a license, send us the Installation ID from System → License in the panel and enter the key you receive on the same page. The server and all settings stay as they are.",
   "ru": "Пробный период длится 14 дней с первого запуска сервера, число устройств не ограничено. Для лицензии пришлите нам ID установки со страницы «Система → Лицензия» в панели и введите полученный ключ на той же странице. Сервер и все настройки остаются как есть."
  },
- "Qiymət idarə olunan cihazların sayına görədir, operator sayı məhdud deyil. Bütün imkanlar hər paketdədir, aylıq və ya illik ödəyə bilərsiniz.": {
-  "en": "The price depends on the number of managed devices, with no limit on operators. Every package includes all features, and you can pay monthly or yearly.",
-  "ru": "Цена зависит от числа управляемых устройств, число операторов не ограничено. Все возможности входят в каждый пакет, оплата помесячно или за год."
- },
- "Paketdən artıq cihaz: hər %s cihaz həmin paketin qiyməti ilə.": {
-  "en": "Devices above the package: each extra %s at that package's price.",
-  "ru": "Устройства сверх пакета: каждые %s по цене этого пакета."
- },
  "%s cihazdan çox olduqda xüsusi təklif hazırlayırıq.": {
   "en": "For more than %s devices we prepare a custom offer.",
   "ru": "Для более чем %s устройств готовим индивидуальное предложение."
@@ -74,10 +58,6 @@
  "Fixit Remote idarə olunan cihazların sayına görə paketlərlə satılır, operator sayı məhdud deyil; paketlər məhsul səhifəsindədir. Sorğu Sistemi və Şəbəkə Monitorinqi üçün qiymət istifadəçi sayından, modullardan və quraşdırma həcmindən asılıdır: ehtiyacınızı öyrənib yazılı təklif hazırlayırıq.": {
   "en": "Fixit Remote is sold in packages based on the number of managed devices, with no limit on operators; the packages are listed on its product page. For the Helpdesk and Network Monitoring the price depends on the number of users, the modules and the scope of installation: we learn what you need and prepare a written quote.",
   "ru": "Fixit Remote продаётся пакетами по числу управляемых устройств, число операторов не ограничено; пакеты указаны на странице продукта. Для Службы заявок и Мониторинга сети цена зависит от числа пользователей, модулей и объёма установки: мы уточняем потребности и готовим письменное предложение."
- },
- "İdarə olunan cihazların sayına görə. Operator sayı məhdud deyil, bütün imkanlar hər paketdədir. Paketlər bu səhifənin «Qiymətlər» bölməsindədir, 14 günlük pulsuz sınaq var. Lisenziya müqavilə ilə rəsmiləşdirilir, ödəniş bank köçürməsi ilə.": {
-  "en": "By the number of managed devices. There is no limit on operators and every package includes all features. The packages are in the Pricing section of this page, and there is a 14-day free trial. Licenses are issued under a contract and paid by bank transfer.",
-  "ru": "По числу управляемых устройств. Число операторов не ограничено, все возможности входят в каждый пакет. Пакеты указаны в разделе «Цены» на этой странице, есть бесплатный пробный период на 14 дней. Лицензия оформляется по договору, оплата банковским переводом."
  },
  "Fixit Remote cihaz sayına görə paketlərlə satılır. Sorğu Sistemi və Şəbəkə Monitorinqi üçün qiymət istifadəçi sayına və modullara görə hesablanır.": {
   "en": "Fixit Remote is sold in packages based on the number of devices. For the Helpdesk and Network Monitoring the price depends on the number of users and the modules you need.",

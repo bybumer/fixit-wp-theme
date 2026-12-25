@@ -83,10 +83,6 @@
   "en": "Yearly",
   "ru": "За год"
  },
- "{tier} paketi{extra}": {
-  "en": "{tier} package{extra}",
-  "ru": "Пакет {tier}{extra}"
- },
  "Aylıq ödənişdə: {v}": {
   "en": "Paid monthly: {v}",
   "ru": "При оплате помесячно: {v}"
@@ -94,10 +90,6 @@
  "İllik ödənişdə: {v}": {
   "en": "Paid yearly: {v}",
   "ru": "При оплате за год: {v}"
- },
- "Sizə uyğun paket": {
-  "en": "Your package",
-  "ru": "Подходящий пакет"
  },
  "Hər paketə daxildir": {
   "en": "Included in every package",

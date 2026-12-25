@@ -2,23 +2,24 @@
 /**
  * Fixit Remote: qiymət cədvəli.
  *
- * Model (bazarın RMM tərəfi belə satır, Fixit Remote-un lisenziyası da
- * yalnız agent sayını məhdudlaşdırır):
- * - qiymət idarə olunan cihazın (agentin) sayına görədir, operator sayı
- *   və eyni anda sessiya sayı məhdud deyil;
- * - paketlər: 25, 50, 100, 250, 500 cihaz; cihaz başına qiymət həcm
+ * Model (Fixit Remote-un lisenziyası agent sayını və açıq modulları yazır):
+ * - qiymət paketə və idarə olunan cihazın (agentin) sayına görədir, operator
+ *   sayı və eyni anda sessiya sayı heç bir paketdə məhdud deyil;
+ * - paketlər: Əsas, İdarəetmə, Korporativ (fixit_pricing_packages); hansı
+ *   imkanın hansı paketdə olduğu fixit_pricing_matrix-dədir və lisenziyanın
+ *   limits.modules siyahısına uyğun olmalıdır;
+ * - pillələr: 25, 50, 100, 250, 500 cihaz; cihaz başına qiymət həcm
  *   artdıqca düşür;
  * - ödəniş aylıq və ya illik ola bilər: aylıq məbləğ = cihaz sayı ×
  *   cihaz başına aylıq qiymət; illik məbləğ = aylıq × (12 − hədiyyə ay).
  *   Hədiyyə ay admin paneldə seçilir (standart 0: illik = 12 ay);
- * - paketdən artıq cihaz 10-luq əlavə ilə həmin paketin qiymətinə alınır,
- *   ona görə qiymət paketlər arasında sıçrayış etmir (101 cihaz 100-dən
- *   ucuz olmur); kalkulyator ən sərfəli variantı özü seçir;
- * - bütün imkanlar hər paketdədir, paketlər dəstək səviyyəsi ilə fərqlənir.
+ * - pillədən artıq cihaz 10-luq əlavə ilə həmin pillənin qiymətinə alınır,
+ *   ona görə qiymət pillələr arasında sıçrayış etmir (101 cihaz 100-dən
+ *   ucuz olmur); kalkulyator ən sərfəli variantı özü seçir.
  *
  * Rəqəmlər admin paneldə dəyişir: Fixit Remote → Qiymətlər və sınaq.
  * Qiymətlər saytda yalnız «Qiymətləri saytda göstər» seçiləndən sonra
- * görünür; o vaxta qədər paketlər «qiymət sorğu ilə» kimi göstərilir.
+ * görünür; o vaxta qədər kartlar «qiymət sorğu ilə» kimi göstərilir.
  *
  * @package FIXIT
  */
@@ -27,21 +28,51 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Səhifə açılanda seçilmiş paket. 1.18.0-a qədər saytda olan tək qiymət də bu paketindir. */
+const FIXIT_PRICING_MAIN = 'idareetme';
+
 /**
- * Paketlərin adları (tərcümə olunur).
+ * Satılan paketlər, ucuzdan bahaya.
+ *
+ * @return array<string,array{name:string,text:string}>
  */
-function fixit_pricing_tier_names() {
+function fixit_pricing_packages() {
 	return array(
-		'start'      => __( 'Start', 'fixit' ),
-		'biznes'     => __( 'Biznes', 'fixit' ),
-		'pesekar'    => __( 'Peşəkar', 'fixit' ),
-		'korporativ' => __( 'Korporativ', 'fixit' ),
-		'muessise'   => __( 'Müəssisə', 'fixit' ),
+		'esas'       => array(
+			'name' => __( 'Əsas', 'fixit' ),
+			'text' => __( 'Kompüterlərə uzaqdan qoşulmaq və inventar üçün.', 'fixit' ),
+		),
+		'idareetme'  => array(
+			'name' => _x( 'İdarəetmə', 'paket', 'fixit' ),
+			'text' => __( 'Əsas paketdəki hər şey, üstəlik skriptlər, proqram yayımı və monitorinq.', 'fixit' ),
+		),
+		'korporativ' => array(
+			'name' => __( 'Korporativ', 'fixit' ),
+			'text' => __( 'İdarəetmə paketindəki hər şey, üstəlik SSO, API və webhooklar.', 'fixit' ),
+		),
 	);
 }
 
 /**
- * Paket kimin üçündür (kartda adın altında).
+ * Hansı imkan hansı paketdədir. Sətir: mətn və imkanın başladığı paket
+ * (ondan bahalı paketlərdə də var).
+ */
+function fixit_pricing_matrix() {
+	return array(
+		array( __( 'Uzaqdan qoşulma, fayl ötürmə və çat', 'fixit' ), 'esas' ),
+		array( __( 'İnventar, System Manager və ekran bildirişləri', 'fixit' ), 'esas' ),
+		array( __( 'Rollar, iki mərhələli giriş və Active Directory', 'fixit' ), 'esas' ),
+		array( __( 'Jurnal və ehtiyat nüsxə', 'fixit' ), 'esas' ),
+		array( __( 'FIXIT Sorğu Sistemi ilə inteqrasiya', 'fixit' ), 'esas' ),
+		array( __( 'Skript kitabxanası və işlər', 'fixit' ), 'idareetme' ),
+		array( __( 'Proqram yayımı, Windows və Linux yeniləmələri', 'fixit' ), 'idareetme' ),
+		array( __( 'Monitorinq qaydaları və xəbərdarlıqları', 'fixit' ), 'idareetme' ),
+		array( __( 'SSO, API və webhooklar', 'fixit' ), 'korporativ' ),
+	);
+}
+
+/**
+ * Pillə kimin üçündür (kartda cihaz sayının altında).
  */
 function fixit_pricing_tier_audience() {
 	return array(
@@ -54,46 +85,41 @@ function fixit_pricing_tier_audience() {
 }
 
 /**
- * Defolt rəqəmlər (sahib təsdiq edənə qədər saytda görünmür).
+ * Defolt rəqəmlər: cihaz başına aylıq qiymət (sahib 24.12.2026-da təsdiqləyib).
  */
 function fixit_pricing_defaults() {
+	$tier = static function ( $key, $max, $esas, $idareetme, $korporativ ) {
+		return array(
+			'key'    => $key,
+			'max'    => $max,
+			'prices' => array(
+				'esas'       => $esas,
+				'idareetme'  => $idareetme,
+				'korporativ' => $korporativ,
+			),
+		);
+	};
+
 	return array(
 		'show'   => false,
 		'gift'   => 0,
 		'multi2' => 10,
 		'multi3' => 15,
 		'tiers'  => array(
-			array(
-				'key'   => 'start',
-				'max'   => 25,
-				'price' => 3.5,
-			),
-			array(
-				'key'   => 'biznes',
-				'max'   => 50,
-				'price' => 3.25,
-			),
-			array(
-				'key'   => 'pesekar',
-				'max'   => 100,
-				'price' => 3.0,
-			),
-			array(
-				'key'   => 'korporativ',
-				'max'   => 250,
-				'price' => 2.5,
-			),
-			array(
-				'key'   => 'muessise',
-				'max'   => 500,
-				'price' => 2.0,
-			),
+			$tier( 'start', 25, 1.2, 2, 2.6 ),
+			$tier( 'biznes', 50, 1, 1.7, 2.2 ),
+			$tier( 'pesekar', 100, 0.7, 1.2, 1.55 ),
+			$tier( 'korporativ', 250, 0.6, 1, 1.3 ),
+			$tier( 'muessise', 500, 0.42, 0.7, 0.91 ),
 		),
 	);
 }
 
 /**
  * Qüvvədə olan qiymətlər (admin ayarı + defolt).
+ *
+ * Hər pillənin «prices» siyahısında paket üzrə price (cihaz başına, ayda),
+ * month və year (pillənin tam məbləği) var.
  *
  * @return array{show:bool,gift:int,months:int,save:int,multi2:int,multi3:int,currency:string,step:int,tiers:array}
  */
@@ -109,16 +135,29 @@ function fixit_pricing() {
 	$tiers = array();
 	$prev  = 0;
 	foreach ( $defaults['tiers'] as $i => $def ) {
-		$row   = isset( $data['tiers'][ $i ] ) && is_array( $data['tiers'][ $i ] ) ? $data['tiers'][ $i ] : array();
-		$max   = max( $prev + 1, (int) ( isset( $row['max'] ) ? $row['max'] : $def['max'] ) );
-		$price = max( 0, round( (float) ( isset( $row['price'] ) ? $row['price'] : $def['price'] ), 2 ) );
+		$row = isset( $data['tiers'][ $i ] ) && is_array( $data['tiers'][ $i ] ) ? $data['tiers'][ $i ] : array();
+		$max = max( $prev + 1, (int) ( isset( $row['max'] ) ? $row['max'] : $def['max'] ) );
+
+		$prices = array();
+		foreach ( $def['prices'] as $package => $price ) {
+			if ( isset( $row['prices'][ $package ] ) ) {
+				$price = $row['prices'][ $package ];
+			} elseif ( FIXIT_PRICING_MAIN === $package && isset( $row['price'] ) ) {
+				$price = $row['price']; // 1.18.0-a qədər yadda saxlanan tək qiymət.
+			}
+			$price = max( 0, round( (float) $price, 2 ) );
+
+			$prices[ $package ] = array(
+				'price' => $price,
+				'month' => round( $max * $price, 2 ),
+				'year'  => round( $max * $price * $months, 2 ),
+			);
+		}
 
 		$tiers[] = array(
-			'key'   => $def['key'],
-			'max'   => $max,
-			'price' => $price,
-			'month' => round( $max * $price, 2 ),
-			'year'  => round( $max * $price * $months, 2 ),
+			'key'    => $def['key'],
+			'max'    => $max,
+			'prices' => $prices,
 		);
 		$prev = $max;
 	}
@@ -163,10 +202,11 @@ function fixit_pricing_money( $amount ) {
 /**
  * Agent sayı üçün ən sərfəli variant (sayt kalkulyatoru ilə eyni hesab).
  *
- * @param int $agents Cihaz sayı.
+ * @param int    $agents  Cihaz sayı.
+ * @param string $package Paketin açarı.
  * @return array{tier:array,extra:int,month:float,year:float}|null null — fərdi təklif.
  */
-function fixit_pricing_quote( $agents ) {
+function fixit_pricing_quote( $agents, $package = FIXIT_PRICING_MAIN ) {
 	$p    = fixit_pricing();
 	$last = end( $p['tiers'] );
 	if ( $agents > $last['max'] ) {
@@ -176,7 +216,7 @@ function fixit_pricing_quote( $agents ) {
 	$best = null;
 	foreach ( $p['tiers'] as $tier ) {
 		$extra = max( 0, (int) ceil( ( $agents - $tier['max'] ) / $p['step'] ) * $p['step'] );
-		$month = round( ( $tier['max'] + $extra ) * $tier['price'], 2 );
+		$month = round( ( $tier['max'] + $extra ) * $tier['prices'][ $package ]['price'], 2 );
 		if ( null === $best || $month < $best['month'] ) {
 			$best = array(
 				'tier'  => $tier,
@@ -190,16 +230,16 @@ function fixit_pricing_quote( $agents ) {
 }
 
 /**
- * Bütün paketlərə daxil olanlar.
+ * Hər paketdə eyni olan şərtlər.
  */
 function fixit_pricing_includes() {
 	return array(
-		__( 'Bütün imkanlar hər paketdə: uzaqdan dəstək, inventar, skriptlər, proqram yayımı, monitorinq, SSO və API', 'fixit' ),
 		__( 'Operator sayı məhdud deyil, eyni anda istənilən qədər sessiya', 'fixit' ),
 		__( 'Server sizdə qurulur, məlumat şirkətdən çıxmır', 'fixit' ),
 		__( 'Lisenziya müddətində bütün yeni versiyalar', 'fixit' ),
 		__( 'Windows və Linux cihazları eyni qaydada sayılır', 'fixit' ),
 		__( 'Cihaz silinəndə və ya bloklananda yeri boşalır', 'fixit' ),
+		__( '14 günlük sınaqda bütün paketlərin imkanları açıqdır', 'fixit' ),
 	);
 }
 
@@ -229,26 +269,84 @@ function fixit_pricing_amount( $month, $year, $class = '' ) {
 }
 
 /**
+ * Paketlərin müqayisə cədvəli.
+ *
+ * @param array $p        fixit_pricing().
+ * @param array $packages fixit_pricing_packages().
+ */
+function fixit_pricing_compare( $p, $packages ) {
+	$order = array_keys( $packages );
+	?>
+	<table class="pkg-table">
+		<thead>
+			<tr>
+				<th scope="col"><?php esc_html_e( 'İmkan', 'fixit' ); ?></th>
+				<?php foreach ( $packages as $key => $package ) : ?>
+					<th scope="col" data-col="<?php echo esc_attr( $key ); ?>">
+						<?php echo esc_html( $package['name'] ); ?>
+						<?php if ( $p['show'] ) : ?>
+							<small>
+								<?php
+								/* translators: %s: ən kiçik pillənin aylıq qiyməti */
+								echo sprintf( esc_html__( 'ayda %s-dən', 'fixit' ), fixit_pricing_money_html( $p['tiers'][0]['prices'][ $key ]['month'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hər iki hissə escape olunub
+								?>
+							</small>
+						<?php endif; ?>
+					</th>
+				<?php endforeach; ?>
+			</tr>
+		</thead>
+		<tbody>
+			<?php foreach ( fixit_pricing_matrix() as $row ) : ?>
+				<tr>
+					<th scope="row"><?php echo esc_html( $row[0] ); ?></th>
+					<?php foreach ( $order as $i => $key ) : ?>
+						<td data-col="<?php echo esc_attr( $key ); ?>">
+							<?php if ( $i >= array_search( $row[1], $order, true ) ) : ?>
+								<?php fixit_icon( 'check' ); ?><span class="screen-reader-text"><?php esc_html_e( 'Var', 'fixit' ); ?></span>
+							<?php else : ?>
+								<span class="pkg-table__no" aria-hidden="true">–</span><span class="screen-reader-text"><?php esc_html_e( 'Yoxdur', 'fixit' ); ?></span>
+							<?php endif; ?>
+						</td>
+					<?php endforeach; ?>
+				</tr>
+			<?php endforeach; ?>
+		</tbody>
+	</table>
+	<?php
+}
+
+/**
  * Qiymət bölməsi (Fixit Remote məhsul səhifəsində).
  */
 function fixit_pricing_section() {
 	$p        = fixit_pricing();
-	$names    = fixit_pricing_tier_names();
+	$packages = fixit_pricing_packages();
 	$audience = fixit_pricing_tier_audience();
 	$last     = end( $p['tiers'] );
 	$contact  = add_query_arg( 'product', 'Fixit Remote', fixit_page_url( 'template-contact.php' ) );
 	/* translators: %s: faiz */
 	$save = $p['save'] ? sprintf( __( '%s%% qənaət', 'fixit' ), number_format_i18n( $p['save'] ) ) : '';
 	?>
-	<section class="section section--soft price-section" id="pricing" data-billing="month" data-rates="<?php echo esc_url( rest_url( 'fixit/v1/rates' ) ); ?>" data-sep="<?php echo esc_attr( wp_json_encode( fixit_pricing_separators() ) ); ?>">
+	<section class="section section--soft price-section" id="pricing" data-billing="month" data-package="<?php echo esc_attr( FIXIT_PRICING_MAIN ); ?>" data-rates="<?php echo esc_url( rest_url( 'fixit/v1/rates' ) ); ?>" data-sep="<?php echo esc_attr( wp_json_encode( fixit_pricing_separators() ) ); ?>">
 		<div class="container">
 			<div class="section-head section-head--center reveal">
 				<span class="eyebrow"><?php fixit_icon( 'tag' ); ?><?php esc_html_e( 'Qiymətlər', 'fixit' ); ?></span>
-				<h2><?php esc_html_e( 'İdarə etdiyiniz cihaz sayına görə ödəyirsiniz', 'fixit' ); ?></h2>
-				<p><?php esc_html_e( 'Komandanızda neçə operator olsa da qiymət dəyişmir, bütün imkanlar hər paketdə var. Ödənişi aylıq və ya illik edə bilərsiniz.', 'fixit' ); ?></p>
+				<h2><?php esc_html_e( 'Yalnız lazım olan imkanlara və cihaz sayına görə ödəyirsiniz', 'fixit' ); ?></h2>
+				<p><?php esc_html_e( 'Paketi seçin, qiymət cihaz sayına görə hesablanır. Komandanızda neçə operator olsa da qiymət dəyişmir. Ödənişi aylıq və ya illik edə bilərsiniz.', 'fixit' ); ?></p>
 			</div>
 
 			<?php if ( $p['show'] ) : ?>
+				<div class="pkg-toggle" role="group" aria-label="<?php esc_attr_e( 'Paket', 'fixit' ); ?>" hidden>
+					<?php foreach ( $packages as $key => $package ) : ?>
+						<button type="button" data-pkg-set="<?php echo esc_attr( $key ); ?>" aria-pressed="<?php echo FIXIT_PRICING_MAIN === $key ? 'true' : 'false'; ?>"><?php echo esc_html( $package['name'] ); ?></button>
+					<?php endforeach; ?>
+				</div>
+				<p class="pkg-text" aria-live="polite">
+					<?php foreach ( $packages as $key => $package ) : ?>
+						<span data-pkg="<?php echo esc_attr( $key ); ?>"><b><?php echo esc_html( $package['name'] ); ?>:</b> <?php echo esc_html( $package['text'] ); ?></span>
+					<?php endforeach; ?>
+				</p>
 				<div class="price-tools">
 				<div class="bill-toggle" role="group" aria-label="<?php esc_attr_e( 'Ödəniş dövrü', 'fixit' ); ?>" hidden>
 					<button type="button" data-bill-set="month" aria-pressed="true"><?php esc_html_e( 'Aylıq ödəniş', 'fixit' ); ?></button>
@@ -271,45 +369,44 @@ function fixit_pricing_section() {
 						<?php endif; ?>
 
 						<header class="price-card__head">
-							<h3><?php echo esc_html( isset( $names[ $tier['key'] ] ) ? $names[ $tier['key'] ] : $tier['key'] ); ?></h3>
+							<h3>
+								<?php
+								/* translators: %s: cihaz sayı */
+								echo esc_html( sprintf( __( '%s cihaza qədər', 'fixit' ), number_format_i18n( $tier['max'] ) ) );
+								?>
+							</h3>
 							<p><?php echo esc_html( isset( $audience[ $tier['key'] ] ) ? $audience[ $tier['key'] ] : '' ); ?></p>
 						</header>
 
 						<div class="price-card__price">
 							<?php if ( $p['show'] ) : ?>
-								<?php fixit_pricing_amount( $tier['month'], $tier['year'] ); ?>
-								<p class="price-card__note">
-									<span data-bill="month">
-										<?php
-										/* translators: %s: qiymət */
-										echo sprintf( esc_html__( 'cihaz başına %s', 'fixit' ), fixit_pricing_money_html( $tier['price'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hər iki hissə escape olunub
-										?>
-									</span>
-									<span data-bill="year">
-										<?php
-										/* translators: 1: aylıq məbləğ, 2: ödənilən ay sayı */
-										echo sprintf( esc_html__( '%1$s × %2$d ay', 'fixit' ), fixit_pricing_money_html( $tier['month'] ), (int) $p['months'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hər iki hissə escape olunub
-										?>
-										<?php if ( $save ) : ?>
-											<em class="price-save"><?php echo esc_html( $save ); ?></em>
-										<?php endif; ?>
-									</span>
-								</p>
+								<?php foreach ( $tier['prices'] as $key => $price ) : ?>
+									<div data-pkg="<?php echo esc_attr( $key ); ?>">
+										<?php fixit_pricing_amount( $price['month'], $price['year'] ); ?>
+										<p class="price-card__note">
+											<span data-bill="month">
+												<?php
+												/* translators: %s: qiymət */
+												echo sprintf( esc_html__( 'cihaz başına %s', 'fixit' ), fixit_pricing_money_html( $price['price'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hər iki hissə escape olunub
+												?>
+											</span>
+											<span data-bill="year">
+												<?php
+												/* translators: 1: aylıq məbləğ, 2: ödənilən ay sayı */
+												echo sprintf( esc_html__( '%1$s × %2$d ay', 'fixit' ), fixit_pricing_money_html( $price['month'] ), (int) $p['months'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hər iki hissə escape olunub
+												?>
+												<?php if ( $save ) : ?>
+													<em class="price-save"><?php echo esc_html( $save ); ?></em>
+												<?php endif; ?>
+											</span>
+										</p>
+									</div>
+								<?php endforeach; ?>
 							<?php else : ?>
 								<span class="price-amount price-amount--ask"><b><?php esc_html_e( 'Qiymət sorğu ilə', 'fixit' ); ?></b></span>
 								<p class="price-card__note"><?php esc_html_e( 'təklifi sınaqla birlikdə göndəririk', 'fixit' ); ?></p>
 							<?php endif; ?>
 						</div>
-
-						<p class="price-card__range">
-							<?php fixit_icon( 'computer' ); ?>
-							<span>
-								<?php
-								/* translators: %s: cihaz sayı */
-								echo esc_html( sprintf( __( '%s cihaza qədər', 'fixit' ), number_format_i18n( $tier['max'] ) ) );
-								?>
-							</span>
-						</p>
 
 						<a class="btn <?php echo $featured ? 'btn--primary' : 'btn--ghost'; ?> btn--block" href="#trial"><?php esc_html_e( '14 gün pulsuz sınayın', 'fixit' ); ?></a>
 					</article>
@@ -339,13 +436,13 @@ function fixit_pricing_section() {
 			<?php if ( $p['show'] ) : ?>
 				<div class="price-calc reveal" data-price-calc
 					data-tiers="<?php echo esc_attr( wp_json_encode( $p['tiers'] ) ); ?>"
-					data-names="<?php echo esc_attr( wp_json_encode( $names ) ); ?>"
+					data-names="<?php echo esc_attr( wp_json_encode( wp_list_pluck( $packages, 'name' ) ) ); ?>"
 					data-step="<?php echo esc_attr( $p['step'] ); ?>"
 					data-months="<?php echo esc_attr( $p['months'] ); ?>"
 					data-sep="<?php echo esc_attr( wp_json_encode( fixit_pricing_separators() ) ); ?>"
 					data-per-month="<?php esc_attr_e( 'ayda', 'fixit' ); ?>"
 					data-per-year="<?php esc_attr_e( 'ildə', 'fixit' ); ?>"
-					data-tpl-tier="<?php echo esc_attr__( '{tier} paketi{extra}', 'fixit' ); ?>"
+					data-tpl-tier="<?php echo esc_attr__( '{package} paketi, {max} cihaz{extra}', 'fixit' ); ?>"
 					data-tpl-extra="<?php echo esc_attr__( ' və {extra} əlavə cihaz', 'fixit' ); ?>"
 					data-tpl-alt-month="<?php echo esc_attr__( 'Aylıq ödənişdə: {v}', 'fixit' ); ?>"
 					data-tpl-alt-year="<?php echo esc_attr__( 'İllik ödənişdə: {v}', 'fixit' ); ?>"
@@ -359,13 +456,18 @@ function fixit_pricing_section() {
 						</div>
 					</div>
 					<div class="price-calc__out" aria-live="polite">
-						<span class="price-calc__label"><?php esc_html_e( 'Sizə uyğun paket', 'fixit' ); ?></span>
+						<span class="price-calc__label"><?php esc_html_e( 'Sizin qiymətiniz', 'fixit' ); ?></span>
 						<span class="price-calc__tier" data-calc="tier"></span>
 						<span class="price-calc__big" data-calc="big"></span>
 						<span class="price-calc__alt" data-calc="alt"></span>
 					</div>
 				</div>
 			<?php endif; ?>
+
+			<div class="price-compare reveal">
+				<h3><?php esc_html_e( 'Paketlər nə ilə fərqlənir', 'fixit' ); ?></h3>
+				<?php fixit_pricing_compare( $p, $packages ); ?>
+			</div>
 
 			<div class="price-compare reveal">
 				<div class="price-compare__all">

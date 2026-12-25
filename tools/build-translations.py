@@ -51,6 +51,10 @@ FRONT = [
 CALL = r"(?:esc_html__|esc_attr__|esc_html_e|esc_attr_e|__|_e)"
 PAT = re.compile(CALL + r"\(\s*(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\")\s*,\s*'fixit'", re.S)
 
+# Eyni sözün iki tərcüməsi olanda: _x( 'mətn', 'kontekst', 'fixit' ).
+# JSON-da açar "kontekst\u0004mətn" kimi yazılır (.mo faylının öz qaydası).
+PAT_X = re.compile(r"\b_x\(\s*'((?:[^'\\]|\\.)*)'\s*,\s*'([^']*)'\s*,\s*'fixit'")
+
 
 def theme_strings():
     """Ön üz fayllarındakı bütün mətnlər (sıra ilə, təkrarsız)."""
@@ -66,6 +70,11 @@ def theme_strings():
                 t = raw.replace("\\'", "'").replace('\\\\', '\\')
             else:
                 t = raw.replace('\\"', '"').replace('\\\\', '\\')
+            if t not in seen:
+                seen.add(t)
+                order.append((t, rel))
+        for m in PAT_X.finditer(s):
+            t = m.group(2) + '\x04' + m.group(1).replace("\\'", "'").replace('\\\\', '\\')
             if t not in seen:
                 seen.add(t)
                 order.append((t, rel))
@@ -100,6 +109,9 @@ def write_po(path, locale, plural, pairs):
     ]
     for src, dst, ref in pairs:
         lines.append('#: ' + ref)
+        if '\x04' in src:
+            ctx, src = src.split('\x04', 1)
+            lines.append('msgctxt "{}"'.format(po_escape(ctx)))
         lines.append('msgid "{}"'.format(po_escape(src)))
         lines.append('msgstr "{}"'.format(po_escape(dst)))
         lines.append('')
