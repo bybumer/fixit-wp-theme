@@ -3413,10 +3413,6 @@ msgid "Kiçik ofis üçün"
 msgstr "Для небольшого офиса"
 
 #: inc/remote-pricing.php
-msgid "Böyüyən komanda üçün"
-msgstr "Для растущей команды"
-
-#: inc/remote-pricing.php
 msgid "Orta şirkət üçün"
 msgstr "Для средней компании"
 

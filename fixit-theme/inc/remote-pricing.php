@@ -8,7 +8,7 @@
  * - paketlər: Əsas, İdarəetmə, Korporativ (fixit_pricing_packages); hansı
  *   imkanın hansı paketdə olduğu fixit_pricing_matrix-dədir və lisenziyanın
  *   limits.modules siyahısına uyğun olmalıdır;
- * - pillələr: 25, 50, 100, 250, 500 cihaz; cihaz başına qiymət həcm
+ * - pillələr: 50, 100, 250, 500 cihaz; cihaz başına qiymət həcm
  *   artdıqca düşür;
  * - ödəniş aylıq və ya illik ola bilər: aylıq məbləğ = cihaz sayı ×
  *   cihaz başına aylıq qiymət; illik məbləğ = aylıq × (12 − hədiyyə ay).
@@ -76,8 +76,7 @@ function fixit_pricing_matrix() {
  */
 function fixit_pricing_tier_audience() {
 	return array(
-		'start'      => __( 'Kiçik ofis üçün', 'fixit' ),
-		'biznes'     => __( 'Böyüyən komanda üçün', 'fixit' ),
+		'biznes'     => __( 'Kiçik ofis üçün', 'fixit' ),
 		'pesekar'    => __( 'Orta şirkət üçün', 'fixit' ),
 		'korporativ' => __( 'Filialları olan şirkət üçün', 'fixit' ),
 		'muessise'   => __( 'Böyük təşkilat üçün', 'fixit' ),
@@ -85,7 +84,7 @@ function fixit_pricing_tier_audience() {
 }
 
 /**
- * Defolt rəqəmlər: cihaz başına aylıq qiymət (sahib 24.12.2026-da təsdiqləyib).
+ * Defolt rəqəmlər: cihaz başına aylıq qiymət (sahib 26.12.2026-da təsdiqləyib).
  */
 function fixit_pricing_defaults() {
 	$tier = static function ( $key, $max, $esas, $idareetme, $korporativ ) {
@@ -106,11 +105,10 @@ function fixit_pricing_defaults() {
 		'multi2' => 10,
 		'multi3' => 15,
 		'tiers'  => array(
-			$tier( 'start', 25, 1.2, 2, 2.6 ),
-			$tier( 'biznes', 50, 1, 1.7, 2.2 ),
-			$tier( 'pesekar', 100, 0.7, 1.2, 1.55 ),
-			$tier( 'korporativ', 250, 0.6, 1, 1.3 ),
-			$tier( 'muessise', 500, 0.42, 0.7, 0.91 ),
+			$tier( 'biznes', 50, 0.8, 1.2, 1.8 ),
+			$tier( 'pesekar', 100, 0.7, 1, 1.5 ),
+			$tier( 'korporativ', 250, 0.6, 0.8, 1 ),
+			$tier( 'muessise', 500, 0.4, 0.7, 0.8 ),
 		),
 	);
 }
@@ -129,13 +127,18 @@ function fixit_pricing() {
 	$saved    = is_array( $saved ) ? $saved : array();
 	$data     = wp_parse_args( $saved, $defaults );
 
+	// 1.18.1-ə qədər beş pillə var idi, birincisi 25 cihazlıq idi. Köhnə ayarda o
+	// sətir atılır ki, qalan qiymətlər öz pilləsində qalsın.
+	$rows = is_array( $data['tiers'] ) ? array_values( $data['tiers'] ) : array();
+	$rows = array_slice( $rows, -count( $defaults['tiers'] ) );
+
 	$gift   = min( 3, max( 0, (int) $data['gift'] ) );
 	$months = 12 - $gift;
 
 	$tiers = array();
 	$prev  = 0;
 	foreach ( $defaults['tiers'] as $i => $def ) {
-		$row = isset( $data['tiers'][ $i ] ) && is_array( $data['tiers'][ $i ] ) ? $data['tiers'][ $i ] : array();
+		$row = isset( $rows[ $i ] ) && is_array( $rows[ $i ] ) ? $rows[ $i ] : array();
 		$max = max( $prev + 1, (int) ( isset( $row['max'] ) ? $row['max'] : $def['max'] ) );
 
 		$prices = array();
