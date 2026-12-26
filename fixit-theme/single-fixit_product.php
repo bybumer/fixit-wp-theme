@@ -358,6 +358,33 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
+	<!-- ============================ ANDROID TƏTBİQİ (Sorğu Sistemi) ============================ -->
+	<?php if ( 'sorgu-sistemi' === fixit_product_key( $fixit_post ) && FIXIT_TICKET_PLAYSTORE ) : ?>
+		<section class="section <?php echo esc_attr( $fixit_bg() ); ?>" id="android">
+			<div class="container split app-get">
+				<div class="reveal">
+					<span class="eyebrow"><?php fixit_icon( 'phone' ); ?><?php esc_html_e( 'Android tətbiqi', 'fixit' ); ?></span>
+					<h2 style="font-size:clamp(1.6rem,3vw,2.3rem);margin:16px 0 14px"><?php esc_html_e( 'Sorğular telefonunuzda', 'fixit' ); ?></h2>
+					<p><?php esc_html_e( 'FIXIT Ticket tətbiqi ilə mütəxəssis müştərinin ofisində olanda da sorğulara baxır və cavab yazır.', 'fixit' ); ?></p>
+					<ul class="bullets" style="margin:18px 0 26px;gap:10px">
+						<li><?php fixit_icon( 'check' ); ?><span><?php esc_html_e( 'Sorğuya baxmaq və cavab yazmaq', 'fixit' ); ?></span></li>
+						<li><?php fixit_icon( 'check' ); ?><span><?php esc_html_e( 'Şəkil çəkib sorğuya əlavə etmək', 'fixit' ); ?></span></li>
+						<li><?php fixit_icon( 'check' ); ?><span><?php esc_html_e( 'Sərf olunan vaxtı qeyd etmək', 'fixit' ); ?></span></li>
+						<li><?php fixit_icon( 'check' ); ?><span><?php esc_html_e( 'Müştəri öz sorğusunu açır və gedişini izləyir', 'fixit' ); ?></span></li>
+					</ul>
+					<a class="btn btn--primary" href="<?php echo esc_url( FIXIT_TICKET_PLAYSTORE ); ?>" target="_blank" rel="noopener">
+						<?php fixit_icon( 'download' ); ?><?php esc_html_e( 'Google Play-dən yükləyin', 'fixit' ); ?>
+					</a>
+				</div>
+
+				<a class="app-get__qr reveal" href="<?php echo esc_url( FIXIT_TICKET_PLAYSTORE ); ?>" target="_blank" rel="noopener">
+					<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/qr-fixit-ticket-android.svg' ); ?>" width="220" height="220" alt="<?php esc_attr_e( 'FIXIT Ticket tətbiqinin Google Play QR kodu', 'fixit' ); ?>" loading="lazy" decoding="async">
+					<span><?php esc_html_e( 'Telefonun kamerası ilə skan edin', 'fixit' ); ?></span>
+				</a>
+			</div>
+		</section>
+	<?php endif; ?>
+
 	<!-- ============================ TƏHLÜKƏSİZLİK ============================ -->
 	<?php if ( ! empty( $fixit_detail['security'] ) ) : ?>
 		<section class="section section--dark">

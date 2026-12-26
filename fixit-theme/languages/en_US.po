@@ -645,6 +645,46 @@ msgid "İş prinsipi"
 msgstr "How it works"
 
 #: single-fixit_product.php
+msgid "Android tətbiqi"
+msgstr "Android app"
+
+#: single-fixit_product.php
+msgid "Sorğular telefonunuzda"
+msgstr "Requests on your phone"
+
+#: single-fixit_product.php
+msgid "FIXIT Ticket tətbiqi ilə mütəxəssis müştərinin ofisində olanda da sorğulara baxır və cavab yazır."
+msgstr "With the FIXIT Ticket app, your specialist can view and answer requests even while on site at a customer's office."
+
+#: single-fixit_product.php
+msgid "Sorğuya baxmaq və cavab yazmaq"
+msgstr "View requests and reply"
+
+#: single-fixit_product.php
+msgid "Şəkil çəkib sorğuya əlavə etmək"
+msgstr "Take a photo and attach it to a request"
+
+#: single-fixit_product.php
+msgid "Sərf olunan vaxtı qeyd etmək"
+msgstr "Log time spent"
+
+#: single-fixit_product.php
+msgid "Müştəri öz sorğusunu açır və gedişini izləyir"
+msgstr "Customers open their own requests and track progress"
+
+#: single-fixit_product.php
+msgid "Google Play-dən yükləyin"
+msgstr "Get it on Google Play"
+
+#: single-fixit_product.php
+msgid "FIXIT Ticket tətbiqinin Google Play QR kodu"
+msgstr "QR code for the FIXIT Ticket app on Google Play"
+
+#: single-fixit_product.php
+msgid "Telefonun kamerası ilə skan edin"
+msgstr "Scan with your phone camera"
+
+#: single-fixit_product.php
 msgid "Təhlükəsizlik"
 msgstr "Security"
 
@@ -2055,10 +2095,6 @@ msgstr "On your own server or in the cloud"
 #: inc/product-data.php
 msgid "Azərbaycan · English · Русский"
 msgstr "Azerbaijani · English · Russian"
-
-#: inc/product-data.php
-msgid "Android tətbiqi"
-msgstr "Android app"
 
 #: inc/product-data.php
 msgid "İki modul, bir sistem: kənardan gələn müraciətlər (Ticket) və komandanın öz işləri (Task) eyni mühərrik üzərində — eyni axtarış, hesabat, vaxt uçotu. Hər ikisini birlikdə və ya ayrıca işlədə bilərsiniz."
