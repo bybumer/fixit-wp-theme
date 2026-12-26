@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.18.4' );
+define( 'FIXIT_VERSION', '1.18.5' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
@@ -170,6 +170,7 @@ require_once get_template_directory() . '/inc/i18n-content.php';  // Məhsul/xid
 require_once get_template_directory() . '/inc/icons.php';         // SVG ikon kitabxanası
 require_once get_template_directory() . '/inc/admin-locale.php';  // Admin panel və giriş səhifəsi ingiliscə
 require_once get_template_directory() . '/inc/url-map.php';       // İngiliscə ünvanlar, köhnə ünvanlardan 301
+require_once get_template_directory() . '/inc/sayi-yolu-privacy.php'; // Oyunun məxfilik səhifəsi: yalnız linklə
 require_once get_template_directory() . '/inc/slugs.php';         // Ünvanlarda ə → e (təmiz URL)
 require_once get_template_directory() . '/inc/customizer.php';    // Fərdiləşdirmə (əlaqə, sosial şəbəkə)
 require_once get_template_directory() . '/inc/cpt.php';           // Xidmət və rəy post növləri
