@@ -174,7 +174,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 							<ul class="hero-list">
 								<?php
 								$fixit_hero_items = array(
-									array( 'computer', __( 'Kompüter servisi', 'fixit' ), __( 'pulsuz analiz', 'fixit' ) ),
+									array( 'network', __( 'Şəbəkə və təhlükəsizlik', 'fixit' ), __( 'VPN, firewall', 'fixit' ) ),
 									array( 'globe', __( 'Veb saytlar', 'fixit' ), __( 'hazırlanma və dəstək', 'fixit' ) ),
 									array( 'cloud', __( 'Bulud serverlər', 'fixit' ), __( 'yedəkli', 'fixit' ) ),
 									array( 'phone', __( 'IP telefoniya', 'fixit' ), __( '3CX / Yeastar', 'fixit' ) ),
@@ -460,7 +460,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 				$fixit_reasons = array(
 					array( __( 'Sertifikatlı mühəndis komandası', 'fixit' ), __( 'Hər istiqamət üzrə ixtisaslaşmış, təcrübəli mütəxəssislər.', 'fixit' ) ),
 					array( __( 'Operativ reaksiya', 'fixit' ), __( 'Uzaqdan dəstək dəqiqələr içində, yerində dəstək razılaşdırılmış müddətdə.', 'fixit' ) ),
-					array( __( 'Şəffaf qiymət', 'fixit' ), __( 'Diaqnostika pulsuz, iş başlamazdan əvvəl dəqiq smeta təqdim olunur.', 'fixit' ) ),
+					array( __( 'Şəffaf qiymət', 'fixit' ), __( 'İş başlamazdan əvvəl dəqiq smeta təqdim olunur, sonradan gözlənilməz ödəniş çıxmır.', 'fixit' ) ),
 					array( __( 'Vahid məsuliyyət', 'fixit' ), __( 'Kompüter, server, mail, telefoniya — hamısı bir komandanın nəzarətində.', 'fixit' ) ),
 				);
 				foreach ( $fixit_reasons as $fixit_reason ) :
@@ -583,7 +583,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 
 <!-- ============================ CTA ============================ -->
 <?php // id="contact": demo.fixit.az-dakı "Tam versiya" linki fixit.az/#elaqe ünvanına gəlir, main.js köhnə lövbəri #contact-a çevirir. ?>
-<section class="section" id="contact" style="padding-top:0">
+<section class="section section--flush-top" id="contact">
 	<div class="container">
 		<div class="cta reveal">
 			<div>

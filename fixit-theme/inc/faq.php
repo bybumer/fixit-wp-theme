@@ -20,10 +20,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function fixit_faq_home() {
 	return array(
 		array(
-			__( 'Diaqnostika həqiqətən pulsuzdur?', 'fixit' ),
-			__( 'Bəli. Kompüter və noutbuklar üçün ilkin detallı analiz tam pulsuzdur. Analizdən sonra problem, təklif olunan həll və dəqiq qiymət sizə bildirilir — razılığınız olmadan heç bir iş görülmür.', 'fixit' ),
-		),
-		array(
 			__( 'İT dəstək xidməti hansı formada təqdim olunur?', 'fixit' ),
 			__( 'Aylıq abunə formasında. Buraya infrastrukturun ilkin tam yoxlanılması, mövcud problemlərin həlli, uzaqdan və yerində dəstək, ayda bir dəfə ümumi baxış, həmçinin İT xərclərinin analizi və optimallaşdırılması daxildir.', 'fixit' ),
 		),
@@ -109,23 +105,23 @@ function fixit_render_faq( $faqs ) {
  */
 function fixit_faq_service( $slug ) {
 	switch ( $slug ) {
-		case 'komputer-servisi':
+		case 'sebeke-ve-tehlukesizlik':
 			return array(
 				array(
-					__( 'Diaqnostika üçün pul ödəməliyəm?', 'fixit' ),
-					__( 'Xeyr, ilkin analiz pulsuzdur. Cihaza baxırıq, nasazlığın səbəbini və təmirin qiymətini deyirik. Razılıq verməsəniz, heç bir iş görülmür.', 'fixit' ),
+					__( 'Hansı avadanlıqlarla işləyirsiniz?', 'fixit' ),
+					__( 'Əsasən MikroTik, Ubiquiti və Cisco ilə. Əvvəlcə mövcud avadanlığınıza baxırıq: yararlı olanı saxlayırıq, dəyişmək lazım olanı səbəbi ilə izah edirik.', 'fixit' ),
 				),
 				array(
-					__( 'Təmir nə qədər vaxt aparır?', 'fixit' ),
-					__( 'Nasazlıqdan və lazım olan hissənin olub-olmamasından asılıdır. Müddəti analizdən sonra qiymətlə birlikdə bildiririk.', 'fixit' ),
+					__( 'Uzaqdan işləyən əməkdaşlar ofis şəbəkəsinə qoşula bilər?', 'fixit' ),
+					__( 'Bəli. VPN qururuq: əməkdaş evdən və ya səfərdən ofisdəki fayllara, proqramlara və serverlərə təhlükəsiz qoşulur.', 'fixit' ),
 				),
 				array(
-					__( 'Təmir zamanı fayllarım silinə bilər?', 'fixit' ),
-					__( 'Sistemi yenidən qurmaq lazım gələrsə, bunu əvvəlcədən deyirik və vacib faylların nüsxəsini çıxarmağı təklif edirik. Razılığınız olmadan diskdəki məlumata toxunulmur.', 'fixit' ),
+					__( 'Şəbəkədə problem olanda necə xəbər tutursunuz?', 'fixit' ),
+					__( 'Monitorinq qurulandan sonra internet xətti, router və vacib cihazlar izlənir. Nasazlıq olanda bildiriş alırıq və çox vaxt problemi uzaqdan həll edirik.', 'fixit' ),
 				),
 				array(
-					__( 'Ofisdəki bütün kompüterlərə baxırsınız?', 'fixit' ),
-					__( 'Bəli. Şirkətin kompüterlərinə müntəzəm texniki baxış və gündəlik kömək İT dəstək xidmətinə daxildir.', 'fixit' ),
+					__( 'Mövcud şəbəkəmizi yoxlaya bilərsiniz?', 'fixit' ),
+					__( 'Bəli. Şəbəkənin quruluşuna, ayarlarına və təhlükəsizlik qaydalarına baxırıq, zəif yerləri və nəyin düzəldilməli olduğunu yazılı bildiririk.', 'fixit' ),
 				),
 			);
 

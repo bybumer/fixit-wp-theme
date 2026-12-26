@@ -44,7 +44,7 @@ function fixit_title_translations() {
 		'FIXIT Şəbəkə Monitorinqi'      => array( 'en' => 'FIXIT Network Monitoring', 'ru' => 'FIXIT Мониторинг сети' ),
 
 		// Xidmətlər.
-		'Kompüter Servisi'              => array( 'en' => 'Computer Service', 'ru' => 'Компьютерный сервис' ),
+		'Şəbəkə və Təhlükəsizlik'       => array( 'en' => 'Network and Security', 'ru' => 'Сети и безопасность' ),
 		'Veb Saytların Hazırlanması'    => array( 'en' => 'Website Development', 'ru' => 'Разработка сайтов' ),
 		'İT Dəstək Xidməti'             => array( 'en' => 'IT Support', 'ru' => 'IT-поддержка' ),
 		'IP Telefoniya'                 => array( 'en' => 'IP Telephony', 'ru' => 'IP-телефония' ),
@@ -56,9 +56,9 @@ function fixit_title_translations() {
 			'en' => 'Reliable <span>ICT infrastructure</span> for your business',
 			'ru' => 'Надёжная <span>ИКТ-инфраструктура</span> для вашего бизнеса',
 		),
-		'Kompüter servisi, veb saytlar, bulud serverlər, korporativ mail və IP telefoniya: bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.' => array(
-			'en' => 'Computer service, websites, cloud servers, corporate mail and IP telephony: one partner for all your technology needs.',
-			'ru' => 'Компьютерный сервис, сайты, облачные серверы, корпоративная почта и IP-телефония: один партнёр для всех технологических задач.',
+		'Şəbəkə və təhlükəsizlik, veb saytlar, bulud serverlər, korporativ mail və IP telefoniya: bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.' => array(
+			'en' => 'Network and security, websites, cloud servers, corporate mail and IP telephony: one partner for all your technology needs.',
+			'ru' => 'Сети и безопасность, сайты, облачные серверы, корпоративная почта и IP-телефония: один партнёр для всех технологических задач.',
 		),
 		'Bakı, Nərimanov ray.'                   => array( 'en' => 'Baku, Narimanov district', 'ru' => 'Баку, Наримановский район' ),
 		'Həftənin 5 günü, 09:00 – 18:00'         => array( 'en' => '5 days a week, 09:00 – 18:00', 'ru' => '5 дней в неделю, 09:00 – 18:00' ),
@@ -204,36 +204,38 @@ function fixit_content_translations() {
 
 		/* ==================== XİDMƏTLƏR ==================== */
 
-		'Kompüter Servisi' => array(
+		'Şəbəkə və Təhlükəsizlik' => array(
 			'en' => array(
-				'title'    => 'Computer Service',
-				'short'    => 'We provide professional diagnostics and repair of computer equipment, solving our customers\' technical problems quickly.',
-				'chips'    => 'Free diagnostics, Laptop, Desktop, Server',
+				'title'    => 'Network and Security',
+				'short'    => 'We build and protect your office network: internet, Wi-Fi, firewall and secure access (VPN) for remote staff. We keep a constant eye on the network.',
+				'chips'    => 'Firewall, VPN, Wi-Fi, MikroTik, Monitoring',
 				'features' => implode(
 					"\n",
 					array(
-						'Completely free and detailed initial analysis',
-						'Original spare parts with warranty',
-						'Short turnaround time',
-						'Preventive maintenance and cleaning',
+						'Office network design and setup',
+						'Firewall and access rule configuration',
+						'VPN for remote staff and branches',
+						'Separate guest and staff Wi-Fi networks',
+						'Network monitoring and regular checks',
 					)
 				),
-				'body'     => 'You can rely on our experienced team for computer repair and service. Your device is analysed in detail completely free of charge, and the cause of the problem together with the proposed solution is explained to you clearly. Once you accept the quote, your device is returned within a short time.',
+				'body'     => 'We build your company network to fit your needs: the internet line, router and firewall, Wi-Fi and access to servers are set up to one plan. Remote staff and branches connect to the office securely over VPN, and guest Wi-Fi is kept apart from the staff network. After that we watch how the network runs and do updates and checks on time.',
 			),
 			'ru' => array(
-				'title'    => 'Компьютерный сервис',
-				'short'    => 'Профессиональная диагностика и ремонт компьютерной техники — оперативно решаем технические проблемы наших клиентов.',
-				'chips'    => 'Бесплатная диагностика, Ноутбук, Десктоп, Сервер',
+				'title'    => 'Сети и безопасность',
+				'short'    => 'Строим и защищаем офисную сеть: интернет, Wi-Fi, межсетевой экран и безопасный доступ (VPN) для удалённых сотрудников. Постоянно следим за состоянием сети.',
+				'chips'    => 'Firewall, VPN, Wi-Fi, MikroTik, Мониторинг',
 				'features' => implode(
 					"\n",
 					array(
-						'Полностью бесплатный и подробный первичный анализ',
-						'Оригинальные запчасти с гарантией',
-						'Короткие сроки выполнения',
-						'Профилактика и чистка',
+						'Проектирование и построение офисной сети',
+						'Настройка межсетевого экрана и правил доступа',
+						'VPN для удалённых сотрудников и филиалов',
+						'Раздельные гостевая и рабочая сети Wi-Fi',
+						'Мониторинг сети и регулярные проверки',
 					)
 				),
-				'body'     => 'В ремонте и обслуживании компьютеров можно довериться нашей опытной команде. Устройство проходит подробный анализ полностью бесплатно, причина неисправности и предлагаемое решение объясняются понятным языком. После согласования работы устройство возвращается в короткий срок.',
+				'body'     => 'Строим сеть компании под ваши задачи: интернет-канал, роутер и межсетевой экран, Wi-Fi и доступ к серверам настраиваются по единому плану. Удалённые сотрудники и филиалы подключаются к офису через защищённый VPN, гостевой Wi-Fi отделён от рабочей сети. Дальше следим за работой сети и вовремя проводим обновления и проверки.',
 			),
 		),
 
@@ -410,13 +412,5 @@ function fixit_content_translations() {
 
 		/* ==================== RƏYLƏR ==================== */
 
-		'Elçin Məmmədov' => array(
-			'en' => array(
-				'body' => 'Fixit\'s service was excellent. The computer repair was fast and done well.',
-			),
-			'ru' => array(
-				'body' => 'Обслуживание в Fixit было отличным. Ремонт компьютеров сделали быстро и качественно.',
-			),
-		),
 	);
 }

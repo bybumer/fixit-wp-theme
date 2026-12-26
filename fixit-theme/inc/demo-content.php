@@ -123,6 +123,7 @@ function fixit_run_setup() {
 	fixit_drop_stats_options();
 	fixit_drop_video_service();
 	fixit_add_web_service();
+	fixit_swap_computer_service();
 
 	flush_rewrite_rules();
 	update_option( 'fixit_demo_installed', FIXIT_VERSION );
@@ -130,6 +131,72 @@ function fixit_run_setup() {
 
 	// Tema yenilənib: səhifə keşi köhnə mətni 7 günə qədər göstərməsin.
 	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache-in öz hook-u
+}
+
+/**
+ * «Kompüter Servisi» saytdan çıxır, yerinə «Şəbəkə və Təhlükəsizlik» (1.19.0).
+ * Köhnə xidmət və kompüter təmiri haqqında nümunə rəy zibil qutusuna
+ * köçürülür (30 gün bərpa olunur). Bir dəfə işləyir.
+ */
+function fixit_swap_computer_service() {
+	if ( ! add_option( 'fixit_computer_service_swapped', 1, '', false ) ) {
+		return;
+	}
+
+	$old = get_posts(
+		array(
+			'name'        => 'komputer-servisi',
+			'post_type'   => 'fixit_service',
+			'post_status' => array( 'publish', 'draft', 'pending', 'private' ),
+			'numberposts' => -1,
+			'fields'      => 'ids',
+		)
+	);
+	foreach ( $old as $id ) {
+		wp_trash_post( $id );
+	}
+
+	foreach ( fixit_get_reviews( 50 ) as $rev ) {
+		if ( false !== mb_stripos( $rev->post_content, 'təmiri' ) ) {
+			wp_trash_post( $rev->ID );
+		}
+	}
+
+	$found = get_posts(
+		array(
+			'name'        => 'sebeke-ve-tehlukesizlik',
+			'post_type'   => 'fixit_service',
+			'post_status' => 'any',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		)
+	);
+	if ( ! $found ) {
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'fixit_service',
+				'post_status'  => 'publish',
+				'post_title'   => 'Şəbəkə və Təhlükəsizlik',
+				'post_name'    => 'sebeke-ve-tehlukesizlik',
+				'post_content' => 'Şirkətinizin şəbəkəsini ehtiyacınıza uyğun qururuq: internet xətti, router və firewall, Wi-Fi və serverlərə giriş bir plan üzrə ayarlanır. Uzaqdan işləyən əməkdaşlar və filiallar ofisə təhlükəsiz VPN ilə qoşulur, qonaqların Wi-Fi şəbəkəsi işçilərinkindən ayrılır. Sonra şəbəkənin işini izləyir, yeniləmələri və yoxlamaları vaxtında edirik.',
+				'post_excerpt' => 'Ofis şəbəkəsini qururuq və qoruyuruq: internet, Wi-Fi, firewall və uzaqdan işləyənlər üçün təhlükəsiz giriş (VPN). Şəbəkənin vəziyyətini daim izləyirik.',
+				'menu_order'   => 1,
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_fixit_icon', 'network' );
+			update_post_meta( $id, '_fixit_short', 'Ofis şəbəkəsini qururuq və qoruyuruq: internet, Wi-Fi, firewall və uzaqdan işləyənlər üçün təhlükəsiz giriş (VPN). Şəbəkənin vəziyyətini daim izləyirik.' );
+			update_post_meta( $id, '_fixit_features', "Ofis şəbəkəsinin layihələndirilməsi və qurulması\nFirewall və giriş qaydalarının ayarlanması\nUzaqdan işləyənlər və filiallar üçün VPN\nQonaq və işçi Wi-Fi şəbəkələrinin ayrılması\nŞəbəkənin monitorinqi və müntəzəm yoxlanması" );
+			update_post_meta( $id, '_fixit_chips', 'Firewall, VPN, Wi-Fi, MikroTik, Monitorinq' );
+		}
+	}
+
+	$hero = trim( (string) get_theme_mod( 'fixit_hero_text', '' ) );
+	if ( 'Kompüter servisi, veb saytlar, bulud serverlər, korporativ mail və IP telefoniya: bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.' === $hero ) {
+		set_theme_mod( 'fixit_hero_text', fixit_default( 'fixit_hero_text' ) );
+	}
+
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 }
 
 /**
@@ -522,12 +589,12 @@ function fixit_create_services() {
 
 	$services = array(
 		array(
-			'title' => 'Kompüter Servisi',
-			'icon'  => 'computer',
-			'short' => 'Kompüter avadanlıqlarının diaqnostikası və təmiri sahəsində peşəkar xidmət göstəririk. Müştərilərimizin texnoloji problemlərini operativ həll edirik.',
-			'chips' => 'Pulsuz diaqnostika, Notbuk, Desktop, Server',
-			'feat'  => "Tam pulsuz və detallı ilkin analiz\nOriginal və zəmanətli ehtiyat hissələri\nQısa müddətdə təhvil\nProfilaktika və təmizləmə xidməti",
-			'body'  => 'Kompüterlərin təmiri və servisi üzrə peşəkar komandamıza etibar edə bilərsiniz. Cihazınız tam pulsuz şəkildə detallı analiz edilir, problemin səbəbi və təklif olunan həll sizə aydın şəkildə izah olunur. Uyğun servis xidmətini qəbul etdikdən sonra qısa müddət ərzində cihazınız təhvil verilir.',
+			'title' => 'Şəbəkə və Təhlükəsizlik',
+			'icon'  => 'network',
+			'short' => 'Ofis şəbəkəsini qururuq və qoruyuruq: internet, Wi-Fi, firewall və uzaqdan işləyənlər üçün təhlükəsiz giriş (VPN). Şəbəkənin vəziyyətini daim izləyirik.',
+			'chips' => 'Firewall, VPN, Wi-Fi, MikroTik, Monitorinq',
+			'feat'  => "Ofis şəbəkəsinin layihələndirilməsi və qurulması\nFirewall və giriş qaydalarının ayarlanması\nUzaqdan işləyənlər və filiallar üçün VPN\nQonaq və işçi Wi-Fi şəbəkələrinin ayrılması\nŞəbəkənin monitorinqi və müntəzəm yoxlanması",
+			'body'  => 'Şirkətinizin şəbəkəsini ehtiyacınıza uyğun qururuq: internet xətti, router və firewall, Wi-Fi və serverlərə giriş bir plan üzrə ayarlanır. Uzaqdan işləyən əməkdaşlar və filiallar ofisə təhlükəsiz VPN ilə qoşulur, qonaqların Wi-Fi şəbəkəsi işçilərinkindən ayrılır. Sonra şəbəkənin işini izləyir, yeniləmələri və yoxlamaları vaxtında edirik.',
 		),
 		array(
 			'title' => 'Veb Saytların Hazırlanması',
@@ -1071,11 +1138,6 @@ function fixit_create_reviews() {
 	}
 
 	$reviews = array(
-		array(
-			'text'   => 'Fixit-in xidmətləri mükəmməl idi. Kompüterlərin təmiri sürətli və keyfiyyətli oldu.',
-			'author' => 'Elçin Məmmədov',
-			'city'   => 'Bakı',
-		),
 	);
 
 	$order = 0;

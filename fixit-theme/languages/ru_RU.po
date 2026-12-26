@@ -237,12 +237,12 @@ msgid "aktiv"
 msgstr "активно"
 
 #: front-page.php
-msgid "Kompüter servisi"
-msgstr "Компьютерный сервис"
+msgid "Şəbəkə və təhlükəsizlik"
+msgstr "Сети и безопасность"
 
 #: front-page.php
-msgid "pulsuz analiz"
-msgstr "бесплатный анализ"
+msgid "VPN, firewall"
+msgstr "VPN, firewall"
 
 #: front-page.php
 msgid "Veb saytlar"
@@ -429,8 +429,8 @@ msgid "Şəffaf qiymət"
 msgstr "Прозрачная цена"
 
 #: front-page.php
-msgid "Diaqnostika pulsuz, iş başlamazdan əvvəl dəqiq smeta təqdim olunur."
-msgstr "Диагностика бесплатна, точная смета предоставляется до начала работ."
+msgid "İş başlamazdan əvvəl dəqiq smeta təqdim olunur, sonradan gözlənilməz ödəniş çıxmır."
+msgstr "До начала работ вы получаете точную смету, без неожиданных доплат потом."
 
 #: front-page.php
 msgid "Vahid məsuliyyət"
@@ -1785,14 +1785,6 @@ msgid "Ehtiyacınızı danışın — mütəxəssisimiz ən sərfəli və dayan�
 msgstr "Расскажите о задаче — наш специалист предложит самое выгодное и надёжное решение."
 
 #: inc/faq.php
-msgid "Diaqnostika həqiqətən pulsuzdur?"
-msgstr "Диагностика действительно бесплатная?"
-
-#: inc/faq.php
-msgid "Bəli. Kompüter və noutbuklar üçün ilkin detallı analiz tam pulsuzdur. Analizdən sonra problem, təklif olunan həll və dəqiq qiymət sizə bildirilir — razılığınız olmadan heç bir iş görülmür."
-msgstr "Да. Первичный подробный анализ компьютеров и ноутбуков полностью бесплатный. После анализа мы сообщаем причину, предлагаемое решение и точную цену — без вашего согласия работы не начинаются."
-
-#: inc/faq.php
 msgid "İT dəstək xidməti hansı formada təqdim olunur?"
 msgstr "В каком формате оказывается IT-поддержка?"
 
@@ -1873,36 +1865,36 @@ msgid "Xeyr. Sistemdə iki modul var: Ticket — müştəridən gələn müraci�
 msgstr "Нет. В системе два модуля: Ticket — обращения клиентов, Task — внутренние задачи команды (доска, чек-листы, сроки, повторяющиеся работы). Их можно использовать вместе или по отдельности."
 
 #: inc/faq.php
-msgid "Diaqnostika üçün pul ödəməliyəm?"
-msgstr "Нужно ли платить за диагностику?"
+msgid "Hansı avadanlıqlarla işləyirsiniz?"
+msgstr "С каким оборудованием вы работаете?"
 
 #: inc/faq.php
-msgid "Xeyr, ilkin analiz pulsuzdur. Cihaza baxırıq, nasazlığın səbəbini və təmirin qiymətini deyirik. Razılıq verməsəniz, heç bir iş görülmür."
-msgstr "Нет, первичный анализ бесплатный. Мы осматриваем устройство и сообщаем причину неисправности и стоимость ремонта. Без вашего согласия никакие работы не выполняются."
+msgid "Əsasən MikroTik, Ubiquiti və Cisco ilə. Əvvəlcə mövcud avadanlığınıza baxırıq: yararlı olanı saxlayırıq, dəyişmək lazım olanı səbəbi ilə izah edirik."
+msgstr "В основном MikroTik, Ubiquiti и Cisco. Сначала смотрим имеющееся оборудование: пригодное оставляем, а что нужно заменить, объясняем с причинами."
 
 #: inc/faq.php
-msgid "Təmir nə qədər vaxt aparır?"
-msgstr "Сколько времени занимает ремонт?"
+msgid "Uzaqdan işləyən əməkdaşlar ofis şəbəkəsinə qoşula bilər?"
+msgstr "Могут ли удалённые сотрудники подключаться к офисной сети?"
 
 #: inc/faq.php
-msgid "Nasazlıqdan və lazım olan hissənin olub-olmamasından asılıdır. Müddəti analizdən sonra qiymətlə birlikdə bildiririk."
-msgstr "Зависит от неисправности и от наличия нужной детали. Срок мы сообщаем после анализа вместе с ценой."
+msgid "Bəli. VPN qururuq: əməkdaş evdən və ya səfərdən ofisdəki fayllara, proqramlara və serverlərə təhlükəsiz qoşulur."
+msgstr "Да. Настраиваем VPN: сотрудник из дома или командировки безопасно подключается к файлам, программам и серверам офиса."
 
 #: inc/faq.php
-msgid "Təmir zamanı fayllarım silinə bilər?"
-msgstr "Могут ли мои файлы удалиться во время ремонта?"
+msgid "Şəbəkədə problem olanda necə xəbər tutursunuz?"
+msgstr "Как вы узнаёте о проблемах в сети?"
 
 #: inc/faq.php
-msgid "Sistemi yenidən qurmaq lazım gələrsə, bunu əvvəlcədən deyirik və vacib faylların nüsxəsini çıxarmağı təklif edirik. Razılığınız olmadan diskdəki məlumata toxunulmur."
-msgstr "Если систему нужно переустановить, мы заранее предупреждаем и предлагаем сохранить копию важных файлов. Без вашего согласия данные на диске не трогаем."
+msgid "Monitorinq qurulandan sonra internet xətti, router və vacib cihazlar izlənir. Nasazlıq olanda bildiriş alırıq və çox vaxt problemi uzaqdan həll edirik."
+msgstr "После настройки мониторинга отслеживаются интернет-канал, роутер и важные устройства. При сбое мы получаем уведомление и чаще всего решаем проблему удалённо."
 
 #: inc/faq.php
-msgid "Ofisdəki bütün kompüterlərə baxırsınız?"
-msgstr "Вы обслуживаете все компьютеры в офисе?"
+msgid "Mövcud şəbəkəmizi yoxlaya bilərsiniz?"
+msgstr "Можете проверить нашу текущую сеть?"
 
 #: inc/faq.php
-msgid "Bəli. Şirkətin kompüterlərinə müntəzəm texniki baxış və gündəlik kömək İT dəstək xidmətinə daxildir."
-msgstr "Да. Регулярное обслуживание и ежедневная помощь по компьютерам компании входят в услугу ИТ-поддержки."
+msgid "Bəli. Şəbəkənin quruluşuna, ayarlarına və təhlükəsizlik qaydalarına baxırıq, zəif yerləri və nəyin düzəldilməli olduğunu yazılı bildiririk."
+msgstr "Да. Проверяем структуру сети, настройки и правила безопасности и письменно сообщаем о слабых местах и о том, что нужно исправить."
 
 #: inc/faq.php
 msgid "Sayt neçə vaxta hazır olur?"
@@ -3061,8 +3053,8 @@ msgid "Bu səhifə axtarış nəticələrində göstərilməsin (noindex)"
 msgstr "Не показывать страницу в результатах поиска (noindex)"
 
 #: inc/seo.php
-msgid "Kompüter servisi, veb saytlar, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
-msgstr "Компьютерный сервис, сайты, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+msgid "Şəbəkə və təhlükəsizlik, veb saytlar, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
+msgstr "Сети и безопасность, сайты, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
 
 #: inc/seo.php
 msgid "Sorğu Sistemi (Ticket + Task) və Fixit Remote: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var."
@@ -3109,8 +3101,8 @@ msgid "FIXIT Şəbəkə Monitorinqi: SNMP ilə cihaz monitorinqi"
 msgstr "FIXIT Мониторинг сети: SNMP-мониторинг устройств"
 
 #: inc/seo.php
-msgid "Kompüter servisi Bakıda: təmir və texniki xidmət"
-msgstr "Ремонт и обслуживание компьютеров в Баку"
+msgid "Şəbəkə qurulması və təhlükəsizlik: firewall, VPN, Wi-Fi"
+msgstr "Построение сети и безопасность: firewall, VPN, Wi-Fi"
 
 #: inc/seo.php
 msgid "Şirkətlər üçün İT dəstək xidməti Bakıda"
@@ -3137,8 +3129,8 @@ msgid "%s Bakıda"
 msgstr "%s в Баку"
 
 #: inc/seo.php
-msgid "İT xidmətləri Bakıda: dəstək, servis, veb sayt"
-msgstr "ИТ услуги в Баку: поддержка, сервис, сайты"
+msgid "İT xidmətləri Bakıda: dəstək, şəbəkə, veb sayt"
+msgstr "ИТ услуги в Баку: поддержка, сети, сайты"
 
 #: inc/seo.php
 msgid "Məhsullar: helpdesk və uzaqdan dəstək"
@@ -4257,6 +4249,14 @@ msgid "Ofislərimiz"
 msgstr "Наши офисы"
 
 #: tools/translations
+msgid "Diaqnostika həqiqətən pulsuzdur?"
+msgstr "Диагностика действительно бесплатная?"
+
+#: tools/translations
+msgid "Bəli. Kompüter və noutbuklar üçün ilkin detallı analiz tam pulsuzdur. Analizdən sonra problem, təklif olunan həll və dəqiq qiymət sizə bildirilir — razılığınız olmadan heç bir iş görülmür."
+msgstr "Да. Первичный подробный анализ компьютеров и ноутбуков полностью бесплатный. После анализа мы сообщаем причину, предлагаемое решение и точную цену — без вашего согласия работы не начинаются."
+
+#: tools/translations
 msgid "Kameralara uzaqdan baxa biləcəyəm?"
 msgstr "Смогу ли я смотреть камеры удалённо?"
 
@@ -4277,6 +4277,14 @@ msgid "Sizin öz serverinizdə. Bütün məhsullarımız on-premise modeldə tə
 msgstr "На вашем собственном сервере. Все наши продукты поставляются в модели on-premise — данные не покидают инфраструктуру компании."
 
 #: tools/translations
+msgid "Kompüter servisi"
+msgstr "Компьютерный сервис"
+
+#: tools/translations
+msgid "pulsuz analiz"
+msgstr "бесплатный анализ"
+
+#: tools/translations
 msgid "Video müşahidə"
 msgstr "Видеонаблюдение"
 
@@ -4287,6 +4295,10 @@ msgstr "удалённый просмотр"
 #: tools/translations
 msgid "Sizin öz serverinizdə işləyir, interfeysi Azərbaycan dilindədir və şirkətinizin iş axınına uyğunlaşdırıla bilir."
 msgstr "Работает на вашем сервере, интерфейс — на вашем языке, и систему можно подстроить под процессы компании."
+
+#: tools/translations
+msgid "Diaqnostika pulsuz, iş başlamazdan əvvəl dəqiq smeta təqdim olunur."
+msgstr "Диагностика бесплатна, точная смета предоставляется до начала работ."
 
 #: tools/translations
 msgid "Kamera, server, mail, telefoniya — hamısı bir komandanın nəzarətində."
@@ -5097,6 +5109,10 @@ msgid "Ehtiyat nüsxə və bərpa planı"
 msgstr "План резервного копирования и восстановления"
 
 #: tools/translations
+msgid "Kompüter servisi Bakıda: təmir və texniki xidmət"
+msgstr "Ремонт и обслуживание компьютеров в Баку"
+
+#: tools/translations
 msgid "Video müşahidə sistemləri: layihə və quraşdırma"
 msgstr "Системы видеонаблюдения: проект и установка"
 
@@ -5115,6 +5131,38 @@ msgstr "Что входит"
 #: tools/translations
 msgid "Digər xidmətlərimiz"
 msgstr "Другие наши услуги"
+
+#: tools/translations
+msgid "Diaqnostika üçün pul ödəməliyəm?"
+msgstr "Нужно ли платить за диагностику?"
+
+#: tools/translations
+msgid "Xeyr, ilkin analiz pulsuzdur. Cihaza baxırıq, nasazlığın səbəbini və təmirin qiymətini deyirik. Razılıq verməsəniz, heç bir iş görülmür."
+msgstr "Нет, первичный анализ бесплатный. Мы осматриваем устройство и сообщаем причину неисправности и стоимость ремонта. Без вашего согласия никакие работы не выполняются."
+
+#: tools/translations
+msgid "Təmir nə qədər vaxt aparır?"
+msgstr "Сколько времени занимает ремонт?"
+
+#: tools/translations
+msgid "Nasazlıqdan və lazım olan hissənin olub-olmamasından asılıdır. Müddəti analizdən sonra qiymətlə birlikdə bildiririk."
+msgstr "Зависит от неисправности и от наличия нужной детали. Срок мы сообщаем после анализа вместе с ценой."
+
+#: tools/translations
+msgid "Təmir zamanı fayllarım silinə bilər?"
+msgstr "Могут ли мои файлы удалиться во время ремонта?"
+
+#: tools/translations
+msgid "Sistemi yenidən qurmaq lazım gələrsə, bunu əvvəlcədən deyirik və vacib faylların nüsxəsini çıxarmağı təklif edirik. Razılığınız olmadan diskdəki məlumata toxunulmur."
+msgstr "Если систему нужно переустановить, мы заранее предупреждаем и предлагаем сохранить копию важных файлов. Без вашего согласия данные на диске не трогаем."
+
+#: tools/translations
+msgid "Ofisdəki bütün kompüterlərə baxırsınız?"
+msgstr "Вы обслуживаете все компьютеры в офисе?"
+
+#: tools/translations
+msgid "Bəli. Şirkətin kompüterlərinə müntəzəm texniki baxış və gündəlik kömək İT dəstək xidmətinə daxildir."
+msgstr "Да. Регулярное обслуживание и ежедневная помощь по компьютерам компании входят в услугу ИТ-поддержки."
 
 #: tools/translations
 msgid "Kameralara telefondan baxmaq olar?"
@@ -5191,3 +5239,11 @@ msgstr "Компьютерный сервис, IP-телефония, корпо
 #: tools/translations
 msgid "İT xidmətləri Bakıda: dəstək, servis, bulud"
 msgstr "ИТ услуги в Баку: поддержка, сервис, облако"
+
+#: tools/translations
+msgid "Kompüter servisi, veb saytlar, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
+msgstr "Компьютерный сервис, сайты, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+
+#: tools/translations
+msgid "İT xidmətləri Bakıda: dəstək, servis, veb sayt"
+msgstr "ИТ услуги в Баку: поддержка, сервис, сайты"

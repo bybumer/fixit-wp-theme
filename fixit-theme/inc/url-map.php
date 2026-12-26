@@ -211,8 +211,8 @@ function fixit_legacy_redirect() {
 			$code  = 302;
 		}
 	}
-	// Saytdan götürülmüş xidmət (video müşahidə, 1.18.8): Xidmətlər səhifəsinə.
-	if ( isset( $parts[1] ) && 'service' === $parts[0] && 'video-musahide-sistemleri' === $parts[1] ) {
+	// Saytdan götürülmüş xidmətlər (video müşahidə 1.18.8, kompüter servisi 1.19.0): Xidmətlər səhifəsinə.
+	if ( isset( $parts[1] ) && 'service' === $parts[0] && in_array( $parts[1], array( 'video-musahide-sistemleri', 'komputer-servisi' ), true ) ) {
 		$parts = array( 'services' );
 		$found = true;
 	}

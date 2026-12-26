@@ -43,7 +43,7 @@ function fixit_seo_keywords() {
 		return $saved;
 	}
 	return array(
-		'az' => array( 'İT xidmətləri Bakı', 'kompüter servisi', 'veb sayt hazırlanması', 'IP telefoniya', 'uzaqdan dəstək proqramı', 'helpdesk sistemi' ),
+		'az' => array( 'İT xidmətləri Bakı', 'şəbəkə qurulması', 'veb sayt hazırlanması', 'IP telefoniya', 'uzaqdan dəstək proqramı', 'helpdesk sistemi' ),
 		'en' => array( 'remote support software', 'self-hosted remote desktop', 'helpdesk ticket system', 'IT services Azerbaijan' ),
 		'ru' => array( 'программа удаленного доступа', 'удаленная поддержка', 'система заявок', 'ИТ услуги Баку' ),
 	);

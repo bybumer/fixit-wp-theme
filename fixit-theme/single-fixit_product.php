@@ -578,7 +578,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<!-- ============================ CTA ============================ -->
-	<section class="section" style="padding-top:0">
+	<section class="section section--flush-top">
 		<div class="container">
 			<div class="cta reveal">
 				<div>
