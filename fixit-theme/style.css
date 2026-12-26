@@ -4,7 +4,7 @@ Theme URI: https://fixit.az
 Author: FIXIT
 Author URI: https://fixit.az
 Description: FIXIT şirkəti üçün hazırlanmış peşəkar İKT xidmətləri teması. Tam responsiv, işıqlı/qaranlıq rejim, daxili əlaqə formu, SEO və sürət üçün optimallaşdırılmışdır.
-Version: 1.18.6
+Version: 1.18.7
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -1486,3 +1486,18 @@ html[data-theme="dark"] .pkg-table svg{color:var(--brand-400)}
 .app-get__qr img{display:block;width:220px;height:220px}
 html[data-theme="dark"] .app-get__qr{border-color:transparent;color:#3c4657}
 @media (max-width:900px){.app-get{grid-template-columns:1fr}.app-get__qr{display:none}}
+
+/* Alt hissə: mobil tətbiqlər (QR) */
+.footer__apps{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:26px 0;border-top:1px solid rgba(255,255,255,.09)}
+.footer__apps-head{flex:1 1 220px}
+.footer__apps-head h4{margin-bottom:6px}
+.footer__apps-head p{font-size:.88rem;color:#7b90ae;margin:0}
+.footer__app{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#c0d2e8;text-decoration:none;transition:border-color .2s,background .2s}
+.footer__app:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.footer__app img{width:84px;height:84px;border-radius:10px;background:#fff;padding:4px;flex:none}
+.footer__app span{display:grid;gap:3px}
+.footer__app b{color:#fff;font-size:.98rem}
+.footer__app small{font-size:.84rem;color:#9db2cc}
+.footer__app em{font-style:normal;font-size:.84rem;color:var(--accent-400);display:inline-flex;align-items:center;gap:6px;margin-top:3px}
+.footer__app em svg{width:15px;height:15px}
+@media (max-width:900px){.footer__app img{display:none}.footer__app{padding:12px 16px}}

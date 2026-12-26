@@ -61,6 +61,22 @@ msgid "Əlaqə"
 msgstr "Contact"
 
 #: footer.php
+msgid "Mobil tətbiqlərimiz"
+msgstr "Our mobile apps"
+
+#: footer.php
+msgid "Telefonun kamerası ilə skan edin və ya Google Play-də açın."
+msgstr "Scan with your phone camera or open in Google Play."
+
+#: footer.php
+msgid "%s QR kodu"
+msgstr "%s QR code"
+
+#: footer.php
+msgid "Google Play"
+msgstr "Google Play"
+
+#: footer.php
 msgid "Bütün hüquqlar qorunur."
 msgstr "All rights reserved."
 
@@ -1265,20 +1281,12 @@ msgid "Android"
 msgstr "Android"
 
 #: template-remote.php
-msgid "Google Play"
-msgstr "Google Play"
-
-#: template-remote.php
 msgid "iPhone / iPad"
 msgstr "iPhone / iPad"
 
 #: template-remote.php
 msgid "App Store"
 msgstr "App Store"
-
-#: template-remote.php
-msgid "%s QR kodu"
-msgstr "%s QR code"
 
 #: template-remote.php
 msgid "%s-dən yüklə"
@@ -7295,3 +7303,11 @@ msgstr "Prices are entered per device per month for each package; the monthly an
 #: tools/translations
 msgid "ayda %1$s, ildə %2$s"
 msgstr "%1$s per month, %2$s per year"
+
+#: tools/translations
+msgid "Sorğu Sistemi telefonda"
+msgstr "Helpdesk on your phone"
+
+#: tools/translations
+msgid "Uzaqdan qoşulma telefondan"
+msgstr "Remote access from your phone"

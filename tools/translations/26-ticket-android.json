@@ -1,12 +1,66 @@
 {
-"Android tətbiqi": {"en": "Android app", "ru": "Android-приложение"},
-"Sorğular telefonunuzda": {"en": "Requests on your phone", "ru": "Заявки в вашем телефоне"},
-"FIXIT Ticket tətbiqi ilə mütəxəssis müştərinin ofisində olanda da sorğulara baxır və cavab yazır.": {"en": "With the FIXIT Ticket app, your specialist can view and answer requests even while on site at a customer's office.", "ru": "С приложением FIXIT Ticket специалист видит заявки и отвечает на них, даже находясь в офисе клиента."},
-"Sorğuya baxmaq və cavab yazmaq": {"en": "View requests and reply", "ru": "Просмотр заявок и ответы"},
-"Şəkil çəkib sorğuya əlavə etmək": {"en": "Take a photo and attach it to a request", "ru": "Фото с камеры прямо в заявку"},
-"Sərf olunan vaxtı qeyd etmək": {"en": "Log time spent", "ru": "Учёт затраченного времени"},
-"Müştəri öz sorğusunu açır və gedişini izləyir": {"en": "Customers open their own requests and track progress", "ru": "Клиент сам создаёт заявку и следит за её ходом"},
-"Google Play-dən yükləyin": {"en": "Get it on Google Play", "ru": "Скачать в Google Play"},
-"FIXIT Ticket tətbiqinin Google Play QR kodu": {"en": "QR code for the FIXIT Ticket app on Google Play", "ru": "QR-код приложения FIXIT Ticket в Google Play"},
-"Telefonun kamerası ilə skan edin": {"en": "Scan with your phone camera", "ru": "Отсканируйте камерой телефона"}
+"Android tətbiqi": {
+"en": "Android app",
+"ru": "Android-приложение"
+},
+"Sorğular telefonunuzda": {
+"en": "Requests on your phone",
+"ru": "Заявки в вашем телефоне"
+},
+"FIXIT Ticket tətbiqi ilə mütəxəssis müştərinin ofisində olanda da sorğulara baxır və cavab yazır.": {
+"en": "With the FIXIT Ticket app, your specialist can view and answer requests even while on site at a customer's office.",
+"ru": "С приложением FIXIT Ticket специалист видит заявки и отвечает на них, даже находясь в офисе клиента."
+},
+"Sorğuya baxmaq və cavab yazmaq": {
+"en": "View requests and reply",
+"ru": "Просмотр заявок и ответы"
+},
+"Şəkil çəkib sorğuya əlavə etmək": {
+"en": "Take a photo and attach it to a request",
+"ru": "Фото с камеры прямо в заявку"
+},
+"Sərf olunan vaxtı qeyd etmək": {
+"en": "Log time spent",
+"ru": "Учёт затраченного времени"
+},
+"Müştəri öz sorğusunu açır və gedişini izləyir": {
+"en": "Customers open their own requests and track progress",
+"ru": "Клиент сам создаёт заявку и следит за её ходом"
+},
+"Google Play-dən yükləyin": {
+"en": "Get it on Google Play",
+"ru": "Скачать в Google Play"
+},
+"FIXIT Ticket tətbiqinin Google Play QR kodu": {
+"en": "QR code for the FIXIT Ticket app on Google Play",
+"ru": "QR-код приложения FIXIT Ticket в Google Play"
+},
+"Telefonun kamerası ilə skan edin": {
+"en": "Scan with your phone camera",
+"ru": "Отсканируйте камерой телефона"
+},
+"Mobil tətbiqlərimiz": {
+"en": "Our mobile apps",
+"ru": "Наши мобильные приложения"
+},
+"Telefonun kamerası ilə skan edin və ya Google Play-də açın.": {
+"en": "Scan with your phone camera or open in Google Play.",
+"ru": "Отсканируйте камерой телефона или откройте в Google Play."
+},
+"Sorğu Sistemi telefonda": {
+"en": "Helpdesk on your phone",
+"ru": "Служба заявок в телефоне"
+},
+"Uzaqdan qoşulma telefondan": {
+"en": "Remote access from your phone",
+"ru": "Удалённый доступ с телефона"
+},
+"%s QR kodu": {
+"en": "%s QR code",
+"ru": "QR-код %s"
+},
+"Google Play": {
+"en": "Google Play",
+"ru": "Google Play"
+}
 }

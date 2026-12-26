@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.18.6' );
+define( 'FIXIT_VERSION', '1.18.7' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
@@ -186,6 +186,7 @@ require_once get_template_directory() . '/inc/product-data.php';  // Məhsul sə
 require_once get_template_directory() . '/inc/remote-dash-mock.php'; // Fixit Remote: başlıqdakı idarə lövhəsi (HTML/CSS)
 require_once get_template_directory() . '/inc/remote-docs.php';    // Fixit Remote: məxfilik, lisenziya, istifadəçi təlimatı (3 dil)
 require_once get_template_directory() . '/inc/remote-download.php'; // fixit.az/yukle: Fixit Remote-un yüklənməsi və sayı
+require_once get_template_directory() . '/inc/mobile-apps.php';     // Mobil tətbiqlər: alt hissədə QR kodları
 require_once get_template_directory() . '/inc/remote-admin.php';    // Admin: «Fixit Remote» menyusu (sınaq müraciətləri)
 require_once get_template_directory() . '/inc/currency.php';      // Valyuta məzənnələri (AMB): qiymətlərin USD / RUB ekvivalenti
 require_once get_template_directory() . '/inc/remote-pricing.php';  // Fixit Remote: qiymət cədvəli (agent sayına görə)

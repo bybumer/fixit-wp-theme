@@ -61,6 +61,22 @@ msgid "Əlaqə"
 msgstr "Контакты"
 
 #: footer.php
+msgid "Mobil tətbiqlərimiz"
+msgstr "Наши мобильные приложения"
+
+#: footer.php
+msgid "Telefonun kamerası ilə skan edin və ya Google Play-də açın."
+msgstr "Отсканируйте камерой телефона или откройте в Google Play."
+
+#: footer.php
+msgid "%s QR kodu"
+msgstr "QR-код %s"
+
+#: footer.php
+msgid "Google Play"
+msgstr "Google Play"
+
+#: footer.php
 msgid "Bütün hüquqlar qorunur."
 msgstr "Все права защищены."
 
@@ -1265,20 +1281,12 @@ msgid "Android"
 msgstr "Android"
 
 #: template-remote.php
-msgid "Google Play"
-msgstr "Google Play"
-
-#: template-remote.php
 msgid "iPhone / iPad"
 msgstr "iPhone / iPad"
 
 #: template-remote.php
 msgid "App Store"
 msgstr "App Store"
-
-#: template-remote.php
-msgid "%s QR kodu"
-msgstr "QR-код %s"
 
 #: template-remote.php
 msgid "%s-dən yüklə"
@@ -5095,3 +5103,11 @@ msgstr "Содержание"
 #: tools/translations
 msgid "WhatsApp dəstək"
 msgstr "Поддержка в WhatsApp"
+
+#: tools/translations
+msgid "Sorğu Sistemi telefonda"
+msgstr "Служба заявок в телефоне"
+
+#: tools/translations
+msgid "Uzaqdan qoşulma telefondan"
+msgstr "Удалённый доступ с телефона"

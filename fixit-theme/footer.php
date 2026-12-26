@@ -14,6 +14,7 @@ $fixit_email    = fixit_get( 'fixit_email' );
 $fixit_whatsapp = fixit_get( 'fixit_whatsapp' );
 $fixit_socials  = fixit_social_links();
 $fixit_services = fixit_get_services( 6 );
+$fixit_apps     = function_exists( 'fixit_mobile_apps' ) ? fixit_mobile_apps() : array();
 ?>
 </main><!-- #main -->
 
@@ -88,6 +89,25 @@ $fixit_services = fixit_get_services( 6 );
 				</ul>
 			</div>
 		</div>
+
+		<?php if ( $fixit_apps ) : ?>
+			<div class="footer__apps">
+				<div class="footer__apps-head">
+					<h4><?php esc_html_e( 'Mobil tətbiqlərimiz', 'fixit' ); ?></h4>
+					<p><?php esc_html_e( 'Telefonun kamerası ilə skan edin və ya Google Play-də açın.', 'fixit' ); ?></p>
+				</div>
+				<?php foreach ( $fixit_apps as $fixit_app ) : ?>
+					<a class="footer__app" href="<?php echo esc_url( $fixit_app['url'] ); ?>" target="_blank" rel="noopener">
+						<img src="<?php echo esc_url( $fixit_app['qr'] ); ?>" width="84" height="84" alt="<?php echo esc_attr( sprintf( /* translators: %s: tətbiqin adı */ __( '%s QR kodu', 'fixit' ), $fixit_app['name'] ) ); ?>" loading="lazy" decoding="async">
+						<span>
+							<b><?php echo esc_html( $fixit_app['name'] ); ?></b>
+							<small><?php echo esc_html( $fixit_app['text'] ); ?></small>
+							<em><?php fixit_icon( 'download' ); ?><?php esc_html_e( 'Google Play', 'fixit' ); ?></em>
+						</span>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 
 		<div class="footer__bottom">
 			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> FIXIT. <?php esc_html_e( 'Bütün hüquqlar qorunur.', 'fixit' ); ?></span>
