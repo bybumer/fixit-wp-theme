@@ -122,6 +122,7 @@ function fixit_run_setup() {
 	fixit_migrate_support_stat();
 	fixit_drop_stats_options();
 	fixit_drop_video_service();
+	fixit_add_web_service();
 
 	flush_rewrite_rules();
 	update_option( 'fixit_demo_installed', FIXIT_VERSION );
@@ -129,6 +130,57 @@ function fixit_run_setup() {
 
 	// Tema yenilənib: səhifə keşi köhnə mətni 7 günə qədər göstərməsin.
 	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache-in öz hook-u
+}
+
+/**
+ * Video müşahidənin yerinə «Veb Saytların Hazırlanması» xidməti (1.18.9).
+ * Bir dəfə işləyir: admin sonra silsə, yenidən yaradılmır.
+ */
+function fixit_add_web_service() {
+	if ( ! add_option( 'fixit_web_service_added', 1, '', false ) ) {
+		return;
+	}
+
+	$found = get_posts(
+		array(
+			'name'        => 'veb-saytlarin-hazirlanmasi',
+			'post_type'   => 'fixit_service',
+			'post_status' => 'any',
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		)
+	);
+	if ( ! $found ) {
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'fixit_service',
+				'post_status'  => 'publish',
+				'post_title'   => 'Veb Saytların Hazırlanması',
+				'post_name'    => 'veb-saytlarin-hazirlanmasi',
+				'post_content' => 'Şirkətinizin fəaliyyətinə uyğun veb sayt hazırlayırıq: əvvəlcə nə göstərmək istədiyinizi öyrənirik, sonra quruluşu, dizaynı və mətnləri sizinlə razılaşdırırıq. Sayt telefonda və kompüterdə eyni rahatlıqla açılır, axtarış sistemlərinə hazır olur və bir neçə dildə işləyə bilir. İşə saldıqdan sonra domen, hostinq, təhlükəsizlik və yeniləmələrlə bağlı işləri də üzərimizə götürürük.',
+				'post_excerpt' => 'Şirkətiniz üçün müasir, sürətli və telefonda rahat görünən veb saytlar hazırlayırıq. Saytı işə salırıq və sonra da texniki dəstəyini veririk.',
+				'menu_order'   => 2,
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_fixit_icon', 'globe' );
+			update_post_meta( $id, '_fixit_short', 'Şirkətiniz üçün müasir, sürətli və telefonda rahat görünən veb saytlar hazırlayırıq. Saytı işə salırıq və sonra da texniki dəstəyini veririk.' );
+			update_post_meta( $id, '_fixit_features', "Korporativ və təqdimat saytlarının hazırlanması\nAzərbaycan, ingilis və rus dillərində məzmun\nTelefon, planşet və kompüterdə düzgün görünüş\nAxtarış sistemləri üçün hazırlıq (SEO)\nDomen, hostinq, SSL və müntəzəm yeniləmələr" );
+			update_post_meta( $id, '_fixit_chips', 'Korporativ sayt, Çoxdilli sayt, SEO, Domen və hostinq, Texniki dəstək' );
+		}
+	}
+
+	// Hero mətni standartdırsa (köhnə və ya 1.18.8), yenisi yazılır.
+	$hero = trim( (string) get_theme_mod( 'fixit_hero_text', '' ) );
+	$olds = array(
+		'Kompüter servisi, video müşahidə, bulud serverlər, korporativ mail və IP telefoniya — bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.',
+		'Kompüter servisi, bulud serverlər, korporativ mail və IP telefoniya — bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.',
+	);
+	if ( in_array( $hero, $olds, true ) ) {
+		set_theme_mod( 'fixit_hero_text', fixit_default( 'fixit_hero_text' ) );
+	}
+
+	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 }
 
 /**
@@ -476,6 +528,14 @@ function fixit_create_services() {
 			'chips' => 'Pulsuz diaqnostika, Notbuk, Desktop, Server',
 			'feat'  => "Tam pulsuz və detallı ilkin analiz\nOriginal və zəmanətli ehtiyat hissələri\nQısa müddətdə təhvil\nProfilaktika və təmizləmə xidməti",
 			'body'  => 'Kompüterlərin təmiri və servisi üzrə peşəkar komandamıza etibar edə bilərsiniz. Cihazınız tam pulsuz şəkildə detallı analiz edilir, problemin səbəbi və təklif olunan həll sizə aydın şəkildə izah olunur. Uyğun servis xidmətini qəbul etdikdən sonra qısa müddət ərzində cihazınız təhvil verilir.',
+		),
+		array(
+			'title' => 'Veb Saytların Hazırlanması',
+			'icon'  => 'globe',
+			'short' => 'Şirkətiniz üçün müasir, sürətli və telefonda rahat görünən veb saytlar hazırlayırıq. Saytı işə salırıq və sonra da texniki dəstəyini veririk.',
+			'chips' => 'Korporativ sayt, Çoxdilli sayt, SEO, Domen və hostinq, Texniki dəstək',
+			'feat'  => "Korporativ və təqdimat saytlarının hazırlanması\nAzərbaycan, ingilis və rus dillərində məzmun\nTelefon, planşet və kompüterdə düzgün görünüş\nAxtarış sistemləri üçün hazırlıq (SEO)\nDomen, hostinq, SSL və müntəzəm yeniləmələr",
+			'body'  => 'Şirkətinizin fəaliyyətinə uyğun veb sayt hazırlayırıq: əvvəlcə nə göstərmək istədiyinizi öyrənirik, sonra quruluşu, dizaynı və mətnləri sizinlə razılaşdırırıq. Sayt telefonda və kompüterdə eyni rahatlıqla açılır, axtarış sistemlərinə hazır olur və bir neçə dildə işləyə bilir. İşə saldıqdan sonra domen, hostinq, təhlükəsizlik və yeniləmələrlə bağlı işləri də üzərimizə götürürük.',
 		),
 		array(
 			'title' => 'İT Dəstək Xidməti',

@@ -175,7 +175,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 								<?php
 								$fixit_hero_items = array(
 									array( 'computer', __( 'Kompüter servisi', 'fixit' ), __( 'pulsuz analiz', 'fixit' ) ),
-									array( 'mail', __( 'Korporativ mail', 'fixit' ), __( 'öz domeninizdə', 'fixit' ) ),
+									array( 'globe', __( 'Veb saytlar', 'fixit' ), __( 'hazırlanma və dəstək', 'fixit' ) ),
 									array( 'cloud', __( 'Bulud serverlər', 'fixit' ), __( 'yedəkli', 'fixit' ) ),
 									array( 'phone', __( 'IP telefoniya', 'fixit' ), __( '3CX / Yeastar', 'fixit' ) ),
 									array( 'support', __( 'İT dəstək', 'fixit' ), __( 'abunə', 'fixit' ) ),

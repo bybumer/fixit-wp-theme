@@ -19,6 +19,7 @@ function fixit_icon_list() {
 	return array(
 		// --- Xidmət ikonları ---
 		'computer'  => '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+		'globe'     => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
 		'camera'    => '<path d="M2 8a2 2 0 0 1 2-2h3l1.5-2h7L17 6h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/>',
 		'cloud'     => '<path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97 6 6 0 0 0-11.66-1.5A4.5 4.5 0 0 0 6.5 19z"/><path d="M12 16v-5m0 0-2 2m2-2 2 2"/>',
 		'mail'      => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/>',

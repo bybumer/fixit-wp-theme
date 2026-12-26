@@ -129,6 +129,26 @@ function fixit_faq_service( $slug ) {
 				),
 			);
 
+		case 'veb-saytlarin-hazirlanmasi':
+			return array(
+				array(
+					__( 'Sayt neçə vaxta hazır olur?', 'fixit' ),
+					__( 'Saytın həcmindən və mətnlərin hazır olmasından asılıdır. Quruluşu razılaşdırandan sonra dəqiq müddəti və qiyməti əvvəlcədən bildiririk.', 'fixit' ),
+				),
+				array(
+					__( 'Sayt bir neçə dildə ola bilər?', 'fixit' ),
+					__( 'Bəli. Azərbaycan, ingilis və rus dillərində işləyən saytlar hazırlayırıq. Hər dilin öz ünvanı olur və axtarış sistemlərində ayrıca görünür.', 'fixit' ),
+				),
+				array(
+					__( 'Domen və hostinqlə də kömək edirsiniz?', 'fixit' ),
+					__( 'Bəli. Domenin alınması, hostinqin seçilməsi, SSL sertifikatı və korporativ poçtun qoşulması işin içindədir.', 'fixit' ),
+				),
+				array(
+					__( 'Saytı sonra özümüz yeniləyə bilərik?', 'fixit' ),
+					__( 'Bəli. Mətnləri, şəkilləri və xəbərləri idarə paneldən özünüz dəyişə bilərsiniz. İstəsəniz, saytın texniki dəstəyini və yeniləmələrini biz aparırıq.', 'fixit' ),
+				),
+			);
+
 		case 'it-destek-xidmeti':
 			return array(
 				array(

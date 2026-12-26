@@ -1,8 +1,82 @@
 {
-"Korporativ mail": {"en": "Corporate mail", "ru": "Корпоративная почта"},
-"öz domeninizdə": {"en": "on your domain", "ru": "на вашем домене"},
-"Kompüter, server, mail, telefoniya — hamısı bir komandanın nəzarətində.": {"en": "Computers, servers, mail, telephony — all looked after by one team.", "ru": "Компьютеры, серверы, почта, телефония — всё под контролем одной команды."},
-"Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır.": {"en": "Over the years we have worked successfully with more than 40 companies and completed over 30 projects to a high standard. Our services include IT support, cloud solutions, server management, corporate mail, IP telephony and many other technology solutions.", "ru": "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, облачные решения, администрирование серверов, корпоративная почта, IP-телефония и многое другое."},
-"Kompüter servisi, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.": {"en": "Computer service, IP telephony, corporate mail, cloud servers and IT support — complete ICT services for your company.", "ru": "Компьютерный сервис, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."},
-"İT xidmətləri Bakıda: dəstək, servis, bulud": {"en": "IT services in Azerbaijan: support, repair, cloud", "ru": "ИТ услуги в Баку: поддержка, сервис, облако"}
+"Korporativ mail": {
+"en": "Corporate mail",
+"ru": "Корпоративная почта"
+},
+"öz domeninizdə": {
+"en": "on your domain",
+"ru": "на вашем домене"
+},
+"Kompüter, server, mail, telefoniya — hamısı bir komandanın nəzarətində.": {
+"en": "Computers, servers, mail, telephony — all looked after by one team.",
+"ru": "Компьютеры, серверы, почта, телефония — всё под контролем одной команды."
+},
+"Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır.": {
+"en": "Over the years we have worked successfully with more than 40 companies and completed over 30 projects to a high standard. Our services include IT support, cloud solutions, server management, corporate mail, IP telephony and many other technology solutions.",
+"ru": "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, облачные решения, администрирование серверов, корпоративная почта, IP-телефония и многое другое."
+},
+"Kompüter servisi, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.": {
+"en": "Computer service, IP telephony, corporate mail, cloud servers and IT support — complete ICT services for your company.",
+"ru": "Компьютерный сервис, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+},
+"İT xidmətləri Bakıda: dəstək, servis, bulud": {
+"en": "IT services in Azerbaijan: support, repair, cloud",
+"ru": "ИТ услуги в Баку: поддержка, сервис, облако"
+},
+"Veb saytlar": {
+"en": "Websites",
+"ru": "Сайты"
+},
+"hazırlanma və dəstək": {
+"en": "build and support",
+"ru": "разработка и поддержка"
+},
+"Sayt neçə vaxta hazır olur?": {
+"en": "How long does a website take?",
+"ru": "Сколько времени занимает создание сайта?"
+},
+"Saytın həcmindən və mətnlərin hazır olmasından asılıdır. Quruluşu razılaşdırandan sonra dəqiq müddəti və qiyməti əvvəlcədən bildiririk.": {
+"en": "It depends on the size of the site and whether the texts are ready. Once we agree the structure, we tell you the exact timeline and price in advance.",
+"ru": "Зависит от объёма сайта и готовности текстов. После согласования структуры заранее называем точный срок и стоимость."
+},
+"Sayt bir neçə dildə ola bilər?": {
+"en": "Can the website be in several languages?",
+"ru": "Может ли сайт быть на нескольких языках?"
+},
+"Bəli. Azərbaycan, ingilis və rus dillərində işləyən saytlar hazırlayırıq. Hər dilin öz ünvanı olur və axtarış sistemlərində ayrıca görünür.": {
+"en": "Yes. We build websites that work in Azerbaijani, English and Russian. Each language gets its own address and shows up separately in search engines.",
+"ru": "Да. Делаем сайты на азербайджанском, английском и русском. У каждого языка свой адрес, и он отдельно виден в поисковых системах."
+},
+"Domen və hostinqlə də kömək edirsiniz?": {
+"en": "Do you help with the domain and hosting too?",
+"ru": "Помогаете с доменом и хостингом?"
+},
+"Bəli. Domenin alınması, hostinqin seçilməsi, SSL sertifikatı və korporativ poçtun qoşulması işin içindədir.": {
+"en": "Yes. Registering the domain, choosing hosting, the SSL certificate and connecting corporate mail are all part of the job.",
+"ru": "Да. Регистрация домена, выбор хостинга, SSL-сертификат и подключение корпоративной почты входят в работу."
+},
+"Saytı sonra özümüz yeniləyə bilərik?": {
+"en": "Can we update the website ourselves later?",
+"ru": "Сможем ли мы потом сами обновлять сайт?"
+},
+"Bəli. Mətnləri, şəkilləri və xəbərləri idarə paneldən özünüz dəyişə bilərsiniz. İstəsəniz, saytın texniki dəstəyini və yeniləmələrini biz aparırıq.": {
+"en": "Yes. You can change texts, images and news yourself from the admin panel. If you prefer, we handle the site's technical support and updates.",
+"ru": "Да. Тексты, изображения и новости можно менять самостоятельно через панель управления. При желании техподдержку и обновления сайта ведём мы."
+},
+"Veb saytların hazırlanması Bakıda: korporativ sayt": {
+"en": "Website development in Azerbaijan: corporate websites",
+"ru": "Разработка сайтов в Баку: корпоративный сайт"
+},
+"Kompüter servisi, veb saytlar, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.": {
+"en": "Computer service, websites, IP telephony, corporate mail, cloud servers and IT support — complete ICT services for your company.",
+"ru": "Компьютерный сервис, сайты, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+},
+"İT xidmətləri Bakıda: dəstək, servis, veb sayt": {
+"en": "IT services in Azerbaijan: support, repair, websites",
+"ru": "ИТ услуги в Баку: поддержка, сервис, сайты"
+},
+"Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, veb saytların hazırlanması, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır.": {
+"en": "Over the years we have worked successfully with more than 40 companies and completed over 30 projects to a high standard. Our services include IT support, website development, cloud solutions, server management, corporate mail, IP telephony and many other technology solutions.",
+"ru": "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, разработка сайтов, облачные решения, администрирование серверов, корпоративная почта, IP-телефония и многое другое."
+}
 }

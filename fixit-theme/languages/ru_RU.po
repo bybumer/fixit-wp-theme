@@ -245,12 +245,12 @@ msgid "pulsuz analiz"
 msgstr "бесплатный анализ"
 
 #: front-page.php
-msgid "Korporativ mail"
-msgstr "Корпоративная почта"
+msgid "Veb saytlar"
+msgstr "Сайты"
 
 #: front-page.php
-msgid "öz domeninizdə"
-msgstr "на вашем домене"
+msgid "hazırlanma və dəstək"
+msgstr "разработка и поддержка"
 
 #: front-page.php
 msgid "Bulud serverlər"
@@ -837,8 +837,8 @@ msgid "FixIT olaraq, 2017-ci ildən etibarən informasiya texnologiyaları sahə
 msgstr "С 2017 года FixIT — надёжный партнёр, предлагающий профессиональные решения в сфере информационных технологий. Наша команда опытных инженеров с международными сертификатами постоянно внедряет новое и предлагает современные подходы для задач наших клиентов."
 
 #: template-about.php
-msgid "Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır."
-msgstr "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, облачные решения, администрирование серверов, корпоративная почта, IP-телефония и многое другое."
+msgid "Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, veb saytların hazırlanması, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır."
+msgstr "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, разработка сайтов, облачные решения, администрирование серверов, корпоративная почта, IP-телефония и многое другое."
 
 #: template-about.php
 msgid "FixIT-in əsas məqsədi müştərilərimizə davamlı, təhlükəsiz və effektiv texnoloji həllər təqdim edərək onların biznesinin rəqabət üstünlüyünü artırmaqdır."
@@ -975,18 +975,6 @@ msgstr "Отправить"
 #: template-contact.php
 msgid "Məlumatlarınız yalnız müraciətinizə cavab vermək üçün istifadə olunur."
 msgstr "Ваши данные используются только для ответа на обращение."
-
-#: template-contact.php
-msgid "FIXIT ofisinin xəritədə yeri"
-msgstr "Расположение офиса FIXIT на карте"
-
-#: template-contact.php
-msgid "Xəritəni göstər"
-msgstr "Показать карту"
-
-#: template-contact.php
-msgid "Xəritə Google Maps-dən yüklənir"
-msgstr "Карта загружается из Google Maps"
 
 #: template-products.php
 msgid "Bizim hazırladığımız proqram təminatı"
@@ -1915,6 +1903,38 @@ msgstr "Вы обслуживаете все компьютеры в офисе?
 #: inc/faq.php
 msgid "Bəli. Şirkətin kompüterlərinə müntəzəm texniki baxış və gündəlik kömək İT dəstək xidmətinə daxildir."
 msgstr "Да. Регулярное обслуживание и ежедневная помощь по компьютерам компании входят в услугу ИТ-поддержки."
+
+#: inc/faq.php
+msgid "Sayt neçə vaxta hazır olur?"
+msgstr "Сколько времени занимает создание сайта?"
+
+#: inc/faq.php
+msgid "Saytın həcmindən və mətnlərin hazır olmasından asılıdır. Quruluşu razılaşdırandan sonra dəqiq müddəti və qiyməti əvvəlcədən bildiririk."
+msgstr "Зависит от объёма сайта и готовности текстов. После согласования структуры заранее называем точный срок и стоимость."
+
+#: inc/faq.php
+msgid "Sayt bir neçə dildə ola bilər?"
+msgstr "Может ли сайт быть на нескольких языках?"
+
+#: inc/faq.php
+msgid "Bəli. Azərbaycan, ingilis və rus dillərində işləyən saytlar hazırlayırıq. Hər dilin öz ünvanı olur və axtarış sistemlərində ayrıca görünür."
+msgstr "Да. Делаем сайты на азербайджанском, английском и русском. У каждого языка свой адрес, и он отдельно виден в поисковых системах."
+
+#: inc/faq.php
+msgid "Domen və hostinqlə də kömək edirsiniz?"
+msgstr "Помогаете с доменом и хостингом?"
+
+#: inc/faq.php
+msgid "Bəli. Domenin alınması, hostinqin seçilməsi, SSL sertifikatı və korporativ poçtun qoşulması işin içindədir."
+msgstr "Да. Регистрация домена, выбор хостинга, SSL-сертификат и подключение корпоративной почты входят в работу."
+
+#: inc/faq.php
+msgid "Saytı sonra özümüz yeniləyə bilərik?"
+msgstr "Сможем ли мы потом сами обновлять сайт?"
+
+#: inc/faq.php
+msgid "Bəli. Mətnləri, şəkilləri və xəbərləri idarə paneldən özünüz dəyişə bilərsiniz. İstəsəniz, saytın texniki dəstəyini və yeniləmələrini biz aparırıq."
+msgstr "Да. Тексты, изображения и новости можно менять самостоятельно через панель управления. При желании техподдержку и обновления сайта ведём мы."
 
 #: inc/faq.php
 msgid "Bu xidmət hansı şirkətlər üçündür?"
@@ -3041,8 +3061,8 @@ msgid "Bu səhifə axtarış nəticələrində göstərilməsin (noindex)"
 msgstr "Не показывать страницу в результатах поиска (noindex)"
 
 #: inc/seo.php
-msgid "Kompüter servisi, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
-msgstr "Компьютерный сервис, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+msgid "Kompüter servisi, veb saytlar, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
+msgstr "Компьютерный сервис, сайты, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
 
 #: inc/seo.php
 msgid "Sorğu Sistemi (Ticket + Task) və Fixit Remote: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var."
@@ -3101,6 +3121,10 @@ msgid "IP telefoniya ofis üçün: 3CX və Yeastar"
 msgstr "IP-телефония для офиса: 3CX и Yeastar"
 
 #: inc/seo.php
+msgid "Veb saytların hazırlanması Bakıda: korporativ sayt"
+msgstr "Разработка сайтов в Баку: корпоративный сайт"
+
+#: inc/seo.php
 msgid "Korporativ e-poçt sistemləri şirkətlər üçün"
 msgstr "Корпоративная почта для компаний"
 
@@ -3113,8 +3137,8 @@ msgid "%s Bakıda"
 msgstr "%s в Баку"
 
 #: inc/seo.php
-msgid "İT xidmətləri Bakıda: dəstək, servis, bulud"
-msgstr "ИТ услуги в Баку: поддержка, сервис, облако"
+msgid "İT xidmətləri Bakıda: dəstək, servis, veb sayt"
+msgstr "ИТ услуги в Баку: поддержка, сервис, сайты"
 
 #: inc/seo.php
 msgid "Məhsullar: helpdesk və uzaqdan dəstək"
@@ -4209,6 +4233,10 @@ msgid "Baş ofis"
 msgstr "Главный офис"
 
 #: tools/translations
+msgid "FIXIT ofisinin xəritədə yeri"
+msgstr "Расположение офиса FIXIT на карте"
+
+#: tools/translations
 msgid "Saytın necə istifadə olunduğunu ölçmək və reklamlarımızı yaxşılaşdırmaq üçün analitika kukilərindən istifadə edirik. Razılıq versəniz, bu kukilər yalnız bu məqsəd üçün işlənəcək."
 msgstr "Мы используем аналитические cookie, чтобы понимать, как используется сайт, и улучшать нашу рекламу. Если вы согласны, эти cookie будут использоваться только для этой цели."
 
@@ -4961,6 +4989,14 @@ msgid "Fixit Remote öz serverinizdə və ya bizim buludda işləyir, bağlantı
 msgstr "Fixit Remote работает на вашем сервере или в нашем облаке, соединение не идёт через сторонние сервисы. Вы централизованно решаете, кто к какому компьютеру может подключиться, и видите каждую сессию в журнале."
 
 #: tools/translations
+msgid "Xəritəni göstər"
+msgstr "Показать карту"
+
+#: tools/translations
+msgid "Xəritə Google Maps-dən yüklənir"
+msgstr "Карта загружается из Google Maps"
+
+#: tools/translations
 msgid "E-poçt ilə dəstək, iş günləri"
 msgstr "Поддержка по почте в рабочие дни"
 
@@ -5135,3 +5171,23 @@ msgstr "Служба заявок в телефоне"
 #: tools/translations
 msgid "Uzaqdan qoşulma telefondan"
 msgstr "Удалённый доступ с телефона"
+
+#: tools/translations
+msgid "Korporativ mail"
+msgstr "Корпоративная почта"
+
+#: tools/translations
+msgid "öz domeninizdə"
+msgstr "на вашем домене"
+
+#: tools/translations
+msgid "Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır."
+msgstr "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, облачные решения, администрирование серверов, корпоративная почта, IP-телефония и многое другое."
+
+#: tools/translations
+msgid "Kompüter servisi, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
+msgstr "Компьютерный сервис, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+
+#: tools/translations
+msgid "İT xidmətləri Bakıda: dəstək, servis, bulud"
+msgstr "ИТ услуги в Баку: поддержка, сервис, облако"

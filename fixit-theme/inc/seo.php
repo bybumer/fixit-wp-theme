@@ -164,7 +164,7 @@ function fixit_template_description( $post_id ) {
 
 	switch ( $template ) {
 		case 'template-services.php':
-			return __( 'Kompüter servisi, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.', 'fixit' );
+			return __( 'Kompüter servisi, veb saytlar, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.', 'fixit' );
 
 		case 'template-products.php':
 			return __( 'Sorğu Sistemi (Ticket + Task) və Fixit Remote: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var.', 'fixit' );
@@ -255,6 +255,7 @@ function fixit_seo_default_title( $post ) {
 			'komputer-servisi'           => __( 'Kompüter servisi Bakıda: təmir və texniki xidmət', 'fixit' ),
 			'it-destek-xidmeti'          => __( 'Şirkətlər üçün İT dəstək xidməti Bakıda', 'fixit' ),
 			'ip-telefoniya'              => __( 'IP telefoniya ofis üçün: 3CX və Yeastar', 'fixit' ),
+			'veb-saytlarin-hazirlanmasi' => __( 'Veb saytların hazırlanması Bakıda: korporativ sayt', 'fixit' ),
 			'korporativ-mail-sistemleri' => __( 'Korporativ e-poçt sistemləri şirkətlər üçün', 'fixit' ),
 			'bulud-serverler'            => __( 'Bulud serverlər: qurulum, yedəkləmə, idarə', 'fixit' ),
 		);
@@ -268,7 +269,7 @@ function fixit_seo_default_title( $post ) {
 	if ( 'page' === $post->post_type ) {
 		switch ( get_post_meta( $post->ID, '_wp_page_template', true ) ) {
 			case 'template-services.php':
-				return __( 'İT xidmətləri Bakıda: dəstək, servis, bulud', 'fixit' );
+				return __( 'İT xidmətləri Bakıda: dəstək, servis, veb sayt', 'fixit' );
 			case 'template-products.php':
 				return __( 'Məhsullar: helpdesk və uzaqdan dəstək', 'fixit' );
 			case 'template-about.php':

@@ -45,6 +45,7 @@ function fixit_title_translations() {
 
 		// Xidmətlər.
 		'Kompüter Servisi'              => array( 'en' => 'Computer Service', 'ru' => 'Компьютерный сервис' ),
+		'Veb Saytların Hazırlanması'    => array( 'en' => 'Website Development', 'ru' => 'Разработка сайтов' ),
 		'İT Dəstək Xidməti'             => array( 'en' => 'IT Support', 'ru' => 'IT-поддержка' ),
 		'IP Telefoniya'                 => array( 'en' => 'IP Telephony', 'ru' => 'IP-телефония' ),
 		'Korporativ Mail Sistemləri'    => array( 'en' => 'Corporate Mail Systems', 'ru' => 'Корпоративная почта' ),
@@ -55,9 +56,9 @@ function fixit_title_translations() {
 			'en' => 'Reliable <span>ICT infrastructure</span> for your business',
 			'ru' => 'Надёжная <span>ИКТ-инфраструктура</span> для вашего бизнеса',
 		),
-		'Kompüter servisi, bulud serverlər, korporativ mail və IP telefoniya — bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.' => array(
-			'en' => 'Computer service, cloud servers, corporate mail and IP telephony — one partner for all your technology needs.',
-			'ru' => 'Компьютерный сервис, облачные серверы, корпоративная почта и IP-телефония — один партнёр для всех технологических задач.',
+		'Kompüter servisi, veb saytlar, bulud serverlər, korporativ mail və IP telefoniya: bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.' => array(
+			'en' => 'Computer service, websites, cloud servers, corporate mail and IP telephony: one partner for all your technology needs.',
+			'ru' => 'Компьютерный сервис, сайты, облачные серверы, корпоративная почта и IP-телефония: один партнёр для всех технологических задач.',
 		),
 		'Bakı, Nərimanov ray.'                   => array( 'en' => 'Baku, Narimanov district', 'ru' => 'Баку, Наримановский район' ),
 		'Həftənin 5 günü, 09:00 – 18:00'         => array( 'en' => '5 days a week, 09:00 – 18:00', 'ru' => '5 дней в неделю, 09:00 – 18:00' ),
@@ -233,6 +234,41 @@ function fixit_content_translations() {
 					)
 				),
 				'body'     => 'В ремонте и обслуживании компьютеров можно довериться нашей опытной команде. Устройство проходит подробный анализ полностью бесплатно, причина неисправности и предлагаемое решение объясняются понятным языком. После согласования работы устройство возвращается в короткий срок.',
+			),
+		),
+
+		'Veb Saytların Hazırlanması' => array(
+			'en' => array(
+				'title'    => 'Website Development',
+				'short'    => 'We build modern, fast websites for your company that work well on phones. We launch the site and keep supporting it afterwards.',
+				'chips'    => 'Corporate website, Multilingual website, SEO, Domain and hosting, Technical support',
+				'features' => implode(
+					"\n",
+					array(
+						'Corporate and presentation websites',
+						'Content in Azerbaijani, English and Russian',
+						'Looks right on phones, tablets and computers',
+						'Ready for search engines (SEO)',
+						'Domain, hosting, SSL and regular updates',
+					)
+				),
+				'body'     => 'We build a website that fits what your company does: first we learn what you want to show, then agree the structure, design and texts with you. The site opens just as well on a phone as on a computer, is ready for search engines and can work in several languages. After launch we also take care of the domain, hosting, security and updates.',
+			),
+			'ru' => array(
+				'title'    => 'Разработка сайтов',
+				'short'    => 'Создаём для вашей компании современные и быстрые сайты, удобные на телефоне. Запускаем сайт и дальше поддерживаем его технически.',
+				'chips'    => 'Корпоративный сайт, Многоязычный сайт, SEO, Домен и хостинг, Техподдержка',
+				'features' => implode(
+					"\n",
+					array(
+						'Корпоративные сайты и сайты-презентации',
+						'Контент на азербайджанском, английском и русском',
+						'Корректный вид на телефоне, планшете и компьютере',
+						'Подготовка к поисковым системам (SEO)',
+						'Домен, хостинг, SSL и регулярные обновления',
+					)
+				),
+				'body'     => 'Создаём сайт под задачи вашей компании: сначала выясняем, что вы хотите показать, затем согласовываем с вами структуру, дизайн и тексты. Сайт одинаково удобно открывается на телефоне и компьютере, готов к поисковым системам и может работать на нескольких языках. После запуска берём на себя домен, хостинг, безопасность и обновления.',
 			),
 		),
 

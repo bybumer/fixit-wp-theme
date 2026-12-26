@@ -30,7 +30,7 @@ function fixit_defaults() {
 		'fixit_map_embed'    => 'https://www.google.com/maps?q=Nərimanov+rayonu,+Bakı&output=embed',
 		'fixit_form_email'   => 'info@fixit.az',
 		'fixit_hero_title'   => 'Biznesiniz üçün <span>etibarlı İKT</span> infrastrukturu',
-		'fixit_hero_text'    => 'Kompüter servisi, bulud serverlər, korporativ mail və IP telefoniya — bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.',
+		'fixit_hero_text'    => 'Kompüter servisi, veb saytlar, bulud serverlər, korporativ mail və IP telefoniya: bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.',
 		'fixit_year_since'   => '2017',
 		'fixit_stat_clients' => '40+',
 		'fixit_stat_project' => '30+',

@@ -39,7 +39,7 @@ $fixit_contact_url = fixit_page_url( 'template-contact.php' );
 
 			<div style="display:grid;gap:16px;color:var(--text-soft)">
 				<p><?php esc_html_e( 'FixIT olaraq, 2017-ci ildən etibarən informasiya texnologiyaları sahəsində peşəkar həllər təqdim edən etibarlı tərəfdaşıq. Təcrübəli və beynəlxalq sertifikatlı mühəndislərdən ibarət komandamız müştərilərimizin texnoloji tələblərini qarşılamaq üçün daim yeniliklər tətbiq edir və innovativ yanaşmalar təklif edir.', 'fixit' ); ?></p>
-				<p><?php esc_html_e( 'Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır.', 'fixit' ); ?></p>
+				<p><?php esc_html_e( 'Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, veb saytların hazırlanması, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır.', 'fixit' ); ?></p>
 				<p><?php esc_html_e( 'FixIT-in əsas məqsədi müştərilərimizə davamlı, təhlükəsiz və effektiv texnoloji həllər təqdim edərək onların biznesinin rəqabət üstünlüyünü artırmaqdır.', 'fixit' ); ?></p>
 			</div>
 
