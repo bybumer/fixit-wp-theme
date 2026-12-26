@@ -121,6 +121,7 @@ function fixit_run_setup() {
 	fixit_trash_sample_post();
 	fixit_migrate_support_stat();
 	fixit_drop_stats_options();
+	fixit_drop_video_service();
 
 	flush_rewrite_rules();
 	update_option( 'fixit_demo_installed', FIXIT_VERSION );
@@ -128,6 +129,47 @@ function fixit_run_setup() {
 
 	// Tema yenilənib: səhifə keşi köhnə mətni 7 günə qədər göstərməsin.
 	do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache-in öz hook-u
+}
+
+/**
+ * Video müşahidə xidməti 1.18.8-də saytdan çıxdı (fiziki quraşdırma işidir).
+ * Xidmət səhifəsi və kamera haqqında nümunə rəy zibil qutusuna köçürülür
+ * (30 gün bərpa olunur), menyudakı bəndi WordPress özü silir. Hero mətni
+ * köhnə standart dəyərdədirsə, yenisi yazılır. Bir dəfə işləyir.
+ */
+function fixit_drop_video_service() {
+	if ( ! add_option( 'fixit_video_service_dropped', 1, '', false ) ) {
+		return;
+	}
+
+	$ids = get_posts(
+		array(
+			'name'        => 'video-musahide-sistemleri',
+			'post_type'   => 'fixit_service',
+			'post_status' => array( 'publish', 'draft', 'pending', 'private' ),
+			'numberposts' => -1,
+			'fields'      => 'ids',
+		)
+	);
+	foreach ( $ids as $id ) {
+		wp_trash_post( $id );
+	}
+
+	foreach ( fixit_get_reviews( 50 ) as $rev ) {
+		if ( false !== mb_stripos( $rev->post_content, 'kamera' ) ) {
+			wp_trash_post( $rev->ID );
+		}
+	}
+
+	$old = 'Kompüter servisi, video müşahidə, bulud serverlər, korporativ mail və IP telefoniya — bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.';
+	if ( trim( (string) get_theme_mod( 'fixit_hero_text', '' ) ) === $old ) {
+		set_theme_mod( 'fixit_hero_text', fixit_default( 'fixit_hero_text' ) );
+	}
+
+	if ( function_exists( 'litespeed_purge_all' ) ) {
+		litespeed_purge_all();
+	}
+	do_action( 'litespeed_purge_all' );
 }
 
 /**
@@ -434,14 +476,6 @@ function fixit_create_services() {
 			'chips' => 'Pulsuz diaqnostika, Notbuk, Desktop, Server',
 			'feat'  => "Tam pulsuz və detallı ilkin analiz\nOriginal və zəmanətli ehtiyat hissələri\nQısa müddətdə təhvil\nProfilaktika və təmizləmə xidməti",
 			'body'  => 'Kompüterlərin təmiri və servisi üzrə peşəkar komandamıza etibar edə bilərsiniz. Cihazınız tam pulsuz şəkildə detallı analiz edilir, problemin səbəbi və təklif olunan həll sizə aydın şəkildə izah olunur. Uyğun servis xidmətini qəbul etdikdən sonra qısa müddət ərzində cihazınız təhvil verilir.',
-		),
-		array(
-			'title' => 'Video Müşahidə Sistemləri',
-			'icon'  => 'camera',
-			'short' => 'Təhlükəsizlik və nəzarət üçün müasir video müşahidə sistemləri təklif edirik. Hər bir həllimiz yüksək keyfiyyət və davamlılıq təmin edir.',
-			'chips' => 'NVR, DVR, XVR, IP kamera, Uzaqdan baxış',
-			'feat'  => "Obyektin yerində ölçülməsi və layihələndirilməsi\nNVR / DVR / XVR sistemlərinin quraşdırılması\nDünyanın istənilən yerindən canlı baxış\nArxiv müddətinin ehtiyaca uyğun planlanması",
-			'body'  => 'Müxtəlif istehsalçılara və kateqoriyalara (NVR, DVR, XVR) aid kamera sistemlərinin layihələndirilməsi və quraşdırılması həyata keçirilir. Siz dünyanın istənilən yerindən kameralarınıza qoşulub canlı müşahidə apara, arxivə baxa və hadisə bildirişləri ala bilərsiniz.',
 		),
 		array(
 			'title' => 'İT Dəstək Xidməti',
@@ -980,11 +1014,6 @@ function fixit_create_reviews() {
 		array(
 			'text'   => 'Fixit-in xidmətləri mükəmməl idi. Kompüterlərin təmiri sürətli və keyfiyyətli oldu.',
 			'author' => 'Elçin Məmmədov',
-			'city'   => 'Bakı',
-		),
-		array(
-			'text'   => 'Fixit-in kameraların quraşdırılması xidməti çox peşəkardır. Təhlükəsizlik sistemimiz indi daha etibarlıdır. Hər kəsə tövsiyə edirəm!',
-			'author' => 'Fərid Əhmədov',
 			'city'   => 'Bakı',
 		),
 	);

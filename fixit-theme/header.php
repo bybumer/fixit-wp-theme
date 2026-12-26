@@ -150,8 +150,8 @@ $fixit_socials  = fixit_social_links();
 				<span class="i-moon"><?php fixit_icon( 'moon' ); ?></span>
 			</button>
 
-			<a class="btn btn--primary nav__cta" href="<?php echo esc_url( fixit_page_url( 'template-contact.php' ) ); ?>">
-				<?php fixit_icon( 'send' ); ?><?php esc_html_e( 'Müraciət et', 'fixit' ); ?>
+			<a class="btn nav__cta nav__cta--remote<?php echo is_page_template( 'template-remote.php' ) ? ' is-current' : ''; ?>" href="<?php echo esc_url( fixit_page_url( 'template-remote.php' ) ); ?>">
+				<?php fixit_icon( 'zap' ); ?><?php esc_html_e( 'Uzaqdan qoşulma', 'fixit' ); ?>
 			</a>
 
 			<button class="icon-btn burger" type="button" aria-label="<?php esc_attr_e( 'Menyu', 'fixit' ); ?>" aria-expanded="false">

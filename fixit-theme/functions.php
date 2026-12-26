@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.18.7' );
+define( 'FIXIT_VERSION', '1.18.8' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
@@ -324,3 +324,34 @@ function fixit_body_class( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'fixit_body_class' );
+
+/**
+ * Kompüter menyusunda «Uzaqdan qoşulma» bəndi göstərilmir: o, başlığın sağındakı
+ * düymədədir. Mobil menyuda bənd qalır (orada düymə yoxdur).
+ */
+function fixit_desktop_menu_hide_remote( $items, $args ) {
+	if ( empty( $args->menu_class ) || 'nav__links' !== $args->menu_class ) {
+		return $items;
+	}
+	$pages = get_pages(
+		array(
+			'meta_key'   => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'meta_value' => 'template-remote.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'number'     => 1,
+		)
+	);
+	if ( ! $pages ) {
+		return $items;
+	}
+	$remote = (int) $pages[0]->ID;
+	return array_values(
+		array_filter(
+			$items,
+			function ( $item ) use ( $remote ) {
+				return ! ( 'page' === $item->object && (int) $item->object_id === $remote && ! $item->menu_item_parent );
+			}
+		)
+	);
+}
+add_filter( 'wp_nav_menu_objects', 'fixit_desktop_menu_hide_remote', 20, 2 );
+

@@ -211,6 +211,11 @@ function fixit_legacy_redirect() {
 			$code  = 302;
 		}
 	}
+	// Saytdan götürülmüş xidmət (video müşahidə, 1.18.8): Xidmətlər səhifəsinə.
+	if ( isset( $parts[1] ) && 'service' === $parts[0] && 'video-musahide-sistemleri' === $parts[1] ) {
+		$parts = array( 'services' );
+		$found = true;
+	}
 	if ( ! $found ) {
 		return;
 	}

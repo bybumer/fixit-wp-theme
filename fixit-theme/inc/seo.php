@@ -164,7 +164,7 @@ function fixit_template_description( $post_id ) {
 
 	switch ( $template ) {
 		case 'template-services.php':
-			return __( 'Kompüter servisi, video müşahidə, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.', 'fixit' );
+			return __( 'Kompüter servisi, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri.', 'fixit' );
 
 		case 'template-products.php':
 			return __( 'Sorğu Sistemi (Ticket + Task) və Fixit Remote: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var.', 'fixit' );
@@ -253,7 +253,6 @@ function fixit_seo_default_title( $post ) {
 	if ( 'fixit_service' === $post->post_type ) {
 		$map = array(
 			'komputer-servisi'           => __( 'Kompüter servisi Bakıda: təmir və texniki xidmət', 'fixit' ),
-			'video-musahide-sistemleri'  => __( 'Video müşahidə sistemləri: layihə və quraşdırma', 'fixit' ),
 			'it-destek-xidmeti'          => __( 'Şirkətlər üçün İT dəstək xidməti Bakıda', 'fixit' ),
 			'ip-telefoniya'              => __( 'IP telefoniya ofis üçün: 3CX və Yeastar', 'fixit' ),
 			'korporativ-mail-sistemleri' => __( 'Korporativ e-poçt sistemləri şirkətlər üçün', 'fixit' ),
@@ -269,7 +268,7 @@ function fixit_seo_default_title( $post ) {
 	if ( 'page' === $post->post_type ) {
 		switch ( get_post_meta( $post->ID, '_wp_page_template', true ) ) {
 			case 'template-services.php':
-				return __( 'İT xidmətləri Bakıda: dəstək, servis, video müşahidə', 'fixit' );
+				return __( 'İT xidmətləri Bakıda: dəstək, servis, bulud', 'fixit' );
 			case 'template-products.php':
 				return __( 'Məhsullar: helpdesk və uzaqdan dəstək', 'fixit' );
 			case 'template-about.php':
@@ -561,16 +560,7 @@ function fixit_schema_organization() {
 		'sameAs'       => $socials,
 	);
 
-	// Xəritədə görünmək üçün: koordinat və iş saatları.
-	$geo = fixit_seo_geo();
-	if ( $geo ) {
-		$schema['geo'] = array(
-			'@type'     => 'GeoCoordinates',
-			'latitude'  => $geo[0],
-			'longitude' => $geo[1],
-		);
-		$schema['hasMap'] = 'https://www.google.com/maps?q=' . $geo[0] . ',' . $geo[1];
-	}
+	// Koordinat (geo, hasMap) verilmir: ofisin dəqiq yeri hələ müəyyən deyil (1.18.8).
 	$hours = fixit_seo_opening_hours( get_theme_mod( 'fixit_hours_main', fixit_default( 'fixit_hours_main' ) ) );
 	if ( $hours ) {
 		$schema['openingHoursSpecification'] = $hours;

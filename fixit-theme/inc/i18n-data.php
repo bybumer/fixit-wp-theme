@@ -45,7 +45,6 @@ function fixit_title_translations() {
 
 		// Xidmətlər.
 		'Kompüter Servisi'              => array( 'en' => 'Computer Service', 'ru' => 'Компьютерный сервис' ),
-		'Video Müşahidə Sistemləri'     => array( 'en' => 'Video Surveillance Systems', 'ru' => 'Системы видеонаблюдения' ),
 		'İT Dəstək Xidməti'             => array( 'en' => 'IT Support', 'ru' => 'IT-поддержка' ),
 		'IP Telefoniya'                 => array( 'en' => 'IP Telephony', 'ru' => 'IP-телефония' ),
 		'Korporativ Mail Sistemləri'    => array( 'en' => 'Corporate Mail Systems', 'ru' => 'Корпоративная почта' ),
@@ -56,9 +55,9 @@ function fixit_title_translations() {
 			'en' => 'Reliable <span>ICT infrastructure</span> for your business',
 			'ru' => 'Надёжная <span>ИКТ-инфраструктура</span> для вашего бизнеса',
 		),
-		'Kompüter servisi, video müşahidə, bulud serverlər, korporativ mail və IP telefoniya — bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.' => array(
-			'en' => 'Computer service, video surveillance, cloud servers, corporate mail and IP telephony — one partner for all your technology needs.',
-			'ru' => 'Компьютерный сервис, видеонаблюдение, облачные серверы, корпоративная почта и IP-телефония — один партнёр для всех технологических задач.',
+		'Kompüter servisi, bulud serverlər, korporativ mail və IP telefoniya — bütün texnoloji ehtiyaclarınız üçün vahid tərəfdaş.' => array(
+			'en' => 'Computer service, cloud servers, corporate mail and IP telephony — one partner for all your technology needs.',
+			'ru' => 'Компьютерный сервис, облачные серверы, корпоративная почта и IP-телефония — один партнёр для всех технологических задач.',
 		),
 		'Bakı, Nərimanov ray.'                   => array( 'en' => 'Baku, Narimanov district', 'ru' => 'Баку, Наримановский район' ),
 		'Həftənin 5 günü, 09:00 – 18:00'         => array( 'en' => '5 days a week, 09:00 – 18:00', 'ru' => '5 дней в неделю, 09:00 – 18:00' ),
@@ -237,39 +236,6 @@ function fixit_content_translations() {
 			),
 		),
 
-		'Video Müşahidə Sistemləri' => array(
-			'en' => array(
-				'title'    => 'Video Surveillance Systems',
-				'short'    => 'We offer modern video surveillance systems for security and monitoring. Every solution is built for quality and durability.',
-				'chips'    => 'NVR, DVR, XVR, IP camera, Remote viewing',
-				'features' => implode(
-					"\n",
-					array(
-						'On-site survey and system design',
-						'Installation of NVR / DVR / XVR systems',
-						'Live viewing from anywhere in the world',
-						'Archive retention planned to fit your needs',
-					)
-				),
-				'body'     => 'We design and install camera systems from various manufacturers and categories (NVR, DVR, XVR). You can connect to your cameras from anywhere in the world, watch live, review the archive and receive event alerts.',
-			),
-			'ru' => array(
-				'title'    => 'Системы видеонаблюдения',
-				'short'    => 'Предлагаем современные системы видеонаблюдения для безопасности и контроля. Каждое решение рассчитано на качество и надёжность.',
-				'chips'    => 'NVR, DVR, XVR, IP-камера, Удалённый просмотр',
-				'features' => implode(
-					"\n",
-					array(
-						'Выезд на объект и проектирование системы',
-						'Установка систем NVR / DVR / XVR',
-						'Живой просмотр из любой точки мира',
-						'Срок хранения архива подбирается под ваши задачи',
-					)
-				),
-				'body'     => 'Мы проектируем и устанавливаем системы камер разных производителей и категорий (NVR, DVR, XVR). Вы можете подключаться к своим камерам из любой точки мира, смотреть онлайн, просматривать архив и получать уведомления о событиях.',
-			),
-		),
-
 		'İT Dəstək Xidməti' => array(
 			'en' => array(
 				'title'    => 'IT Support',
@@ -414,15 +380,6 @@ function fixit_content_translations() {
 			),
 			'ru' => array(
 				'body' => 'Обслуживание в Fixit было отличным. Ремонт компьютеров сделали быстро и качественно.',
-			),
-		),
-
-		'Fərid Əhmədov' => array(
-			'en' => array(
-				'body' => 'Fixit\'s camera installation service is very professional. Our security system is far more reliable now. I recommend them to everyone!',
-			),
-			'ru' => array(
-				'body' => 'Установка камер в Fixit выполнена очень профессионально. Наша система безопасности стала надёжнее. Рекомендую всем!',
 			),
 		),
 	);

@@ -167,7 +167,7 @@ function fixit_service_meta_box( $post ) {
 				<option value="<?php echo esc_attr( $ic ); ?>" <?php selected( $icon, $ic ); ?>><?php echo esc_html( $ic ); ?></option>
 			<?php endforeach; ?>
 		</select>
-		<p class="hint"><?php esc_html_e( 'Tövsiyə: computer, camera, cloud, mail, phone, support, shield, server, network, lock', 'fixit' ); ?></p>
+		<p class="hint"><?php esc_html_e( 'Tövsiyə: computer, cloud, mail, phone, support, shield, server, network, lock', 'fixit' ); ?></p>
 
 		<label for="fixit_short"><?php esc_html_e( 'Qısa təsvir (kartlarda görünür)', 'fixit' ); ?></label>
 		<textarea name="fixit_short" id="fixit_short"><?php echo esc_textarea( $short ); ?></textarea>
@@ -177,7 +177,7 @@ function fixit_service_meta_box( $post ) {
 
 		<label for="fixit_chips"><?php esc_html_e( 'Teqlər (vergüllə ayırın)', 'fixit' ); ?></label>
 		<input type="text" name="fixit_chips" id="fixit_chips" value="<?php echo esc_attr( $chips ); ?>">
-		<p class="hint"><?php esc_html_e( 'Məsələn: 3CX, Yeastar, Hikvision', 'fixit' ); ?></p>
+		<p class="hint"><?php esc_html_e( 'Məsələn: 3CX, Yeastar, MikroTik', 'fixit' ); ?></p>
 	</div>
 	<?php
 }

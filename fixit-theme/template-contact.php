@@ -15,7 +15,6 @@ $fixit_phone     = fixit_get( 'fixit_phone' );
 $fixit_phone_alt = fixit_get( 'fixit_phone_alt' );
 $fixit_email     = fixit_get( 'fixit_email' );
 $fixit_whatsapp  = fixit_get( 'fixit_whatsapp' );
-$fixit_map       = fixit_map_embed_url();
 $fixit_services  = fixit_get_services();
 $fixit_products  = fixit_get_products();
 ?>
@@ -185,27 +184,6 @@ $fixit_products  = fixit_get_products();
 
 	</div>
 </section>
-
-<!-- Xəritə -->
-<?php if ( $fixit_map ) : ?>
-	<section class="section" style="padding-top:0">
-		<div class="container">
-			<?php
-			/*
-			 * Xəritə yalnız düymə basılanda yüklənir: Google Maps öz kukilərini
-			 * yazır, ziyarətçi bunu özü seçsin (bax: Məxfilik siyasəti, assets/js/main.js).
-			 */
-			?>
-			<div class="map-wrap map-wrap--lazy reveal" data-map-src="<?php echo esc_url( $fixit_map ); ?>" data-map-title="<?php esc_attr_e( 'FIXIT ofisinin xəritədə yeri', 'fixit' ); ?>">
-				<button type="button" class="map-load" data-map-load>
-					<?php fixit_icon( 'pin' ); ?>
-					<span><?php esc_html_e( 'Xəritəni göstər', 'fixit' ); ?></span>
-					<small><?php esc_html_e( 'Xəritə Google Maps-dən yüklənir', 'fixit' ); ?></small>
-				</button>
-			</div>
-		</div>
-	</section>
-<?php endif; ?>
 
 <!-- Səhifə redaktorundan gələn əlavə məzmun -->
 <?php

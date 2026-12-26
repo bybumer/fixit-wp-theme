@@ -245,12 +245,12 @@ msgid "pulsuz analiz"
 msgstr "бесплатный анализ"
 
 #: front-page.php
-msgid "Video müşahidə"
-msgstr "Видеонаблюдение"
+msgid "Korporativ mail"
+msgstr "Корпоративная почта"
 
 #: front-page.php
-msgid "uzaqdan baxış"
-msgstr "удалённый просмотр"
+msgid "öz domeninizdə"
+msgstr "на вашем домене"
 
 #: front-page.php
 msgid "Bulud serverlər"
@@ -437,8 +437,8 @@ msgid "Vahid məsuliyyət"
 msgstr "Единая ответственность"
 
 #: front-page.php
-msgid "Kamera, server, mail, telefoniya — hamısı bir komandanın nəzarətində."
-msgstr "Камеры, серверы, почта, телефония — всё под контролем одной команды."
+msgid "Kompüter, server, mail, telefoniya — hamısı bir komandanın nəzarətində."
+msgstr "Компьютеры, серверы, почта, телефония — всё под контролем одной команды."
 
 #: front-page.php
 msgid "Haqqımızda ətraflı"
@@ -547,10 +547,6 @@ msgstr "Главное меню"
 #: header.php
 msgid "İşıqlı/qaranlıq rejim"
 msgstr "Светлая/тёмная тема"
-
-#: header.php
-msgid "Müraciət et"
-msgstr "Оставить заявку"
 
 #: header.php
 msgid "Menyu"
@@ -841,8 +837,8 @@ msgid "FixIT olaraq, 2017-ci ildən etibarən informasiya texnologiyaları sahə
 msgstr "С 2017 года FixIT — надёжный партнёр, предлагающий профессиональные решения в сфере информационных технологий. Наша команда опытных инженеров с международными сертификатами постоянно внедряет новое и предлагает современные подходы для задач наших клиентов."
 
 #: template-about.php
-msgid "Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, təhlükəsizlik sistemləri, bulud həlləri, server idarəetməsi, video müşahidə sistemləri və bir çox digər texnoloji həllər yer alır."
-msgstr "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, системы безопасности, облачные решения, администрирование серверов, видеонаблюдение и многое другое."
+msgid "Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, bulud həlləri, server idarəetməsi, korporativ mail, IP telefoniya və bir çox digər texnoloji həllər yer alır."
+msgstr "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, облачные решения, администрирование серверов, корпоративная почта, IP-телефония и многое другое."
 
 #: template-about.php
 msgid "FixIT-in əsas məqsədi müştərilərimizə davamlı, təhlükəsiz və effektiv texnoloji həllər təqdim edərək onların biznesinin rəqabət üstünlüyünü artırmaqdır."
@@ -1817,14 +1813,6 @@ msgid "Aylıq abunə formasında. Buraya infrastrukturun ilkin tam yoxlanılmas�
 msgstr "По ежемесячной подписке. В неё входят полная первичная проверка инфраструктуры, устранение имеющихся проблем, удалённая поддержка и выезд на место, ежемесячная общая проверка, а также анализ и оптимизация IT-расходов."
 
 #: inc/faq.php
-msgid "Kameralara uzaqdan baxa biləcəyəm?"
-msgstr "Смогу ли я смотреть камеры удалённо?"
-
-#: inc/faq.php
-msgid "Bəli. Quraşdırdığımız sistemlərdə dünyanın istənilən nöqtəsindən telefon və ya kompüter vasitəsilə canlı baxış və arxivə giriş mümkündür."
-msgstr "Да. В системах, которые мы устанавливаем, доступны живой просмотр и архив из любой точки мира — с телефона или компьютера."
-
-#: inc/faq.php
 msgid "Hansı IP telefoniya platformaları ilə işləyirsiniz?"
 msgstr "С какими платформами IP-телефонии вы работаете?"
 
@@ -1927,38 +1915,6 @@ msgstr "Вы обслуживаете все компьютеры в офисе?
 #: inc/faq.php
 msgid "Bəli. Şirkətin kompüterlərinə müntəzəm texniki baxış və gündəlik kömək İT dəstək xidmətinə daxildir."
 msgstr "Да. Регулярное обслуживание и ежедневная помощь по компьютерам компании входят в услугу ИТ-поддержки."
-
-#: inc/faq.php
-msgid "Kameralara telefondan baxmaq olar?"
-msgstr "Можно ли смотреть камеры с телефона?"
-
-#: inc/faq.php
-msgid "Bəli. Quraşdırmadan sonra sistemi telefon tətbiqinə qoşuruq. Canlı görüntüyə, arxivə və hadisə bildirişlərinə internet olan istənilən yerdən baxa bilərsiniz."
-msgstr "Да. После установки мы подключаем систему к приложению на телефоне. Онлайн-видео, архив и уведомления о событиях доступны из любого места, где есть интернет."
-
-#: inc/faq.php
-msgid "Arxiv neçə gün saxlanılır?"
-msgstr "Сколько дней хранится архив?"
-
-#: inc/faq.php
-msgid "Kameraların sayından, görüntünün keyfiyyətindən və diskin həcmindən asılıdır. Layihədə ehtiyacınıza uyğun disk seçirik və neçə günlük arxiv alınacağını əvvəlcədən hesablayırıq."
-msgstr "Зависит от количества камер, качества изображения и объёма диска. В проекте мы подбираем диск под ваши задачи и заранее рассчитываем, на сколько дней хватит архива."
-
-#: inc/faq.php
-msgid "Köhnə kameralarımızı yeni sistemə qoşmaq olar?"
-msgstr "Можно ли подключить старые камеры к новой системе?"
-
-#: inc/faq.php
-msgid "Çox vaxt olar. Kameraların modelinə baxırıq: uyğun gələnləri yeni qeydiyyatçıya qoşuruq, uyğun gəlməyənlərin yerinə nə qoymağın sərfəli olduğunu deyirik."
-msgstr "Чаще всего да. Мы проверяем модели камер, подходящие подключаем к новому регистратору, а для остальных подсказываем выгодную замену."
-
-#: inc/faq.php
-msgid "NVR, DVR və XVR nə ilə fərqlənir?"
-msgstr "Чем отличаются NVR, DVR и XVR?"
-
-#: inc/faq.php
-msgid "DVR analoq kameralarla, NVR IP kameralarla işləyir. XVR hər iki növü qəbul edir və analoq sistemi tədricən IP kameralara keçirmək istəyənlər üçün rahatdır."
-msgstr "DVR работает с аналоговыми камерами, NVR с IP-камерами. XVR принимает оба типа и удобен, если аналоговую систему нужно постепенно перевести на IP-камеры."
 
 #: inc/faq.php
 msgid "Bu xidmət hansı şirkətlər üçündür?"
@@ -3085,8 +3041,8 @@ msgid "Bu səhifə axtarış nəticələrində göstərilməsin (noindex)"
 msgstr "Не показывать страницу в результатах поиска (noindex)"
 
 #: inc/seo.php
-msgid "Kompüter servisi, video müşahidə, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
-msgstr "Компьютерный сервис, видеонаблюдение, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+msgid "Kompüter servisi, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
+msgstr "Компьютерный сервис, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
 
 #: inc/seo.php
 msgid "Sorğu Sistemi (Ticket + Task) və Fixit Remote: komandamızın hazırladığı proqramlar, öz serverinizdə və ya bizim buludda. Onlayn demo var."
@@ -3137,10 +3093,6 @@ msgid "Kompüter servisi Bakıda: təmir və texniki xidmət"
 msgstr "Ремонт и обслуживание компьютеров в Баку"
 
 #: inc/seo.php
-msgid "Video müşahidə sistemləri: layihə və quraşdırma"
-msgstr "Системы видеонаблюдения: проект и установка"
-
-#: inc/seo.php
 msgid "Şirkətlər üçün İT dəstək xidməti Bakıda"
 msgstr "ИТ-поддержка для компаний в Баку"
 
@@ -3161,8 +3113,8 @@ msgid "%s Bakıda"
 msgstr "%s в Баку"
 
 #: inc/seo.php
-msgid "İT xidmətləri Bakıda: dəstək, servis, video müşahidə"
-msgstr "ИТ услуги в Баку: поддержка, сервис, видеонаблюдение"
+msgid "İT xidmətləri Bakıda: dəstək, servis, bulud"
+msgstr "ИТ услуги в Баку: поддержка, сервис, облако"
 
 #: inc/seo.php
 msgid "Məhsullar: helpdesk və uzaqdan dəstək"
@@ -4233,6 +4185,14 @@ msgid "Siyasət dəyişəndə yeni mətn bu səhifədə dərc olunur və yuxarı
 msgstr "При изменении политики новый текст публикуется на этой странице, а дата выше обновляется. При существенных изменениях согласие на cookie может быть запрошено повторно."
 
 #: tools/translations
+msgid "Müraciət et"
+msgstr "Оставить заявку"
+
+#: tools/translations
+msgid "Kompüter servisi, video müşahidə, IP telefoniya, korporativ mail, bulud serverlər və İT dəstək — şirkətiniz üçün tam İKT xidmətləri."
+msgstr "Компьютерный сервис, видеонаблюдение, IP-телефония, корпоративная почта, облачные серверы и IT-поддержка — полный спектр ИКТ-услуг для вашей компании."
+
+#: tools/translations
 msgid "Sorğu Sistemi (Ticket + Task), Fixit Remote və Şəbəkə Monitorinqi — öz komandamızın hazırladığı, sizin serverinizdə işləyən proqram təminatı. Onlayn demo var."
 msgstr "Служба заявок (Ticket + Task), Fixit Remote и Мониторинг сети — программные продукты нашей команды, работающие на вашем сервере. Доступно онлайн-демо."
 
@@ -4261,8 +4221,20 @@ msgid "İmtina"
 msgstr "Отказаться"
 
 #: tools/translations
+msgid "Fəaliyyət göstərdiyimiz müddətdə 40-dan çox şirkətlə uğurla əməkdaşlıq etmiş, 30-dan çox layihəni yüksək keyfiyyətlə tamamlamışıq. Xidmətlərimiz arasında İT dəstək, təhlükəsizlik sistemləri, bulud həlləri, server idarəetməsi, video müşahidə sistemləri və bir çox digər texnoloji həllər yer alır."
+msgstr "За время работы мы успешно сотрудничали более чем с 40 компаниями и качественно завершили свыше 30 проектов. В числе наших услуг: IT-поддержка, системы безопасности, облачные решения, администрирование серверов, видеонаблюдение и многое другое."
+
+#: tools/translations
 msgid "Ofislərimiz"
 msgstr "Наши офисы"
+
+#: tools/translations
+msgid "Kameralara uzaqdan baxa biləcəyəm?"
+msgstr "Смогу ли я смотреть камеры удалённо?"
+
+#: tools/translations
+msgid "Bəli. Quraşdırdığımız sistemlərdə dünyanın istənilən nöqtəsindən telefon və ya kompüter vasitəsilə canlı baxış və arxivə giriş mümkündür."
+msgstr "Да. В системах, которые мы устанавливаем, доступны живой просмотр и архив из любой точки мира — с телефона или компьютера."
 
 #: tools/translations
 msgid "Qiymət niyə saytda göstərilmir?"
@@ -4277,8 +4249,20 @@ msgid "Sizin öz serverinizdə. Bütün məhsullarımız on-premise modeldə tə
 msgstr "На вашем собственном сервере. Все наши продукты поставляются в модели on-premise — данные не покидают инфраструктуру компании."
 
 #: tools/translations
+msgid "Video müşahidə"
+msgstr "Видеонаблюдение"
+
+#: tools/translations
+msgid "uzaqdan baxış"
+msgstr "удалённый просмотр"
+
+#: tools/translations
 msgid "Sizin öz serverinizdə işləyir, interfeysi Azərbaycan dilindədir və şirkətinizin iş axınına uyğunlaşdırıla bilir."
 msgstr "Работает на вашем сервере, интерфейс — на вашем языке, и систему можно подстроить под процессы компании."
+
+#: tools/translations
+msgid "Kamera, server, mail, telefoniya — hamısı bir komandanın nəzarətində."
+msgstr "Камеры, серверы, почта, телефония — всё под контролем одной команды."
 
 #: tools/translations
 msgid "Xidmətlərimizlə yanaşı, öz komandamızın sıfırdan yazdığı məhsulları təqdim edirik. Hamısı Azərbaycan dilindədir, sizin öz serverinizdə işləyir və şirkətinizin iş axınına uyğunlaşdırıla bilir."
@@ -5077,6 +5061,14 @@ msgid "Ehtiyat nüsxə və bərpa planı"
 msgstr "План резервного копирования и восстановления"
 
 #: tools/translations
+msgid "Video müşahidə sistemləri: layihə və quraşdırma"
+msgstr "Системы видеонаблюдения: проект и установка"
+
+#: tools/translations
+msgid "İT xidmətləri Bakıda: dəstək, servis, video müşahidə"
+msgstr "ИТ услуги в Баку: поддержка, сервис, видеонаблюдение"
+
+#: tools/translations
 msgid "Xidmət haqqında"
 msgstr "Об услуге"
 
@@ -5087,6 +5079,38 @@ msgstr "Что входит"
 #: tools/translations
 msgid "Digər xidmətlərimiz"
 msgstr "Другие наши услуги"
+
+#: tools/translations
+msgid "Kameralara telefondan baxmaq olar?"
+msgstr "Можно ли смотреть камеры с телефона?"
+
+#: tools/translations
+msgid "Bəli. Quraşdırmadan sonra sistemi telefon tətbiqinə qoşuruq. Canlı görüntüyə, arxivə və hadisə bildirişlərinə internet olan istənilən yerdən baxa bilərsiniz."
+msgstr "Да. После установки мы подключаем систему к приложению на телефоне. Онлайн-видео, архив и уведомления о событиях доступны из любого места, где есть интернет."
+
+#: tools/translations
+msgid "Arxiv neçə gün saxlanılır?"
+msgstr "Сколько дней хранится архив?"
+
+#: tools/translations
+msgid "Kameraların sayından, görüntünün keyfiyyətindən və diskin həcmindən asılıdır. Layihədə ehtiyacınıza uyğun disk seçirik və neçə günlük arxiv alınacağını əvvəlcədən hesablayırıq."
+msgstr "Зависит от количества камер, качества изображения и объёма диска. В проекте мы подбираем диск под ваши задачи и заранее рассчитываем, на сколько дней хватит архива."
+
+#: tools/translations
+msgid "Köhnə kameralarımızı yeni sistemə qoşmaq olar?"
+msgstr "Можно ли подключить старые камеры к новой системе?"
+
+#: tools/translations
+msgid "Çox vaxt olar. Kameraların modelinə baxırıq: uyğun gələnləri yeni qeydiyyatçıya qoşuruq, uyğun gəlməyənlərin yerinə nə qoymağın sərfəli olduğunu deyirik."
+msgstr "Чаще всего да. Мы проверяем модели камер, подходящие подключаем к новому регистратору, а для остальных подсказываем выгодную замену."
+
+#: tools/translations
+msgid "NVR, DVR və XVR nə ilə fərqlənir?"
+msgstr "Чем отличаются NVR, DVR и XVR?"
+
+#: tools/translations
+msgid "DVR analoq kameralarla, NVR IP kameralarla işləyir. XVR hər iki növü qəbul edir və analoq sistemi tədricən IP kameralara keçirmək istəyənlər üçün rahatdır."
+msgstr "DVR работает с аналоговыми камерами, NVR с IP-камерами. XVR принимает оба типа и удобен, если аналоговую систему нужно постепенно перевести на IP-камеры."
 
 #: tools/translations
 msgid "Lisenziya müqaviləsi"

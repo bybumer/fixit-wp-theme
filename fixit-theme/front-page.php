@@ -175,7 +175,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 								<?php
 								$fixit_hero_items = array(
 									array( 'computer', __( 'Kompüter servisi', 'fixit' ), __( 'pulsuz analiz', 'fixit' ) ),
-									array( 'camera', __( 'Video müşahidə', 'fixit' ), __( 'uzaqdan baxış', 'fixit' ) ),
+									array( 'mail', __( 'Korporativ mail', 'fixit' ), __( 'öz domeninizdə', 'fixit' ) ),
 									array( 'cloud', __( 'Bulud serverlər', 'fixit' ), __( 'yedəkli', 'fixit' ) ),
 									array( 'phone', __( 'IP telefoniya', 'fixit' ), __( '3CX / Yeastar', 'fixit' ) ),
 									array( 'support', __( 'İT dəstək', 'fixit' ), __( 'abunə', 'fixit' ) ),
@@ -215,7 +215,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 	<div class="marquee__label"><?php esc_html_e( 'İşlədiyimiz texnologiyalar və tərəfdaşlar', 'fixit' ); ?></div>
 	<div class="marquee__track">
 		<?php
-		$fixit_brands = array( 'Hikvision', 'Dahua', '3CX', 'Yeastar', 'Kerio', 'MikroTik', 'Ubiquiti', 'Microsoft 365', 'Dell', 'HP', 'Cisco', 'VMware' );
+		$fixit_brands = array( '3CX', 'Yeastar', 'Kerio', 'MikroTik', 'Ubiquiti', 'Microsoft 365', 'Dell', 'HP', 'Cisco', 'VMware' );
 		// İki dəfə yazılır ki, lent fasiləsiz görünsün.
 		for ( $fixit_i = 0; $fixit_i < 2; $fixit_i++ ) {
 			foreach ( $fixit_brands as $fixit_brand ) {
@@ -461,7 +461,7 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 					array( __( 'Sertifikatlı mühəndis komandası', 'fixit' ), __( 'Hər istiqamət üzrə ixtisaslaşmış, təcrübəli mütəxəssislər.', 'fixit' ) ),
 					array( __( 'Operativ reaksiya', 'fixit' ), __( 'Uzaqdan dəstək dəqiqələr içində, yerində dəstək razılaşdırılmış müddətdə.', 'fixit' ) ),
 					array( __( 'Şəffaf qiymət', 'fixit' ), __( 'Diaqnostika pulsuz, iş başlamazdan əvvəl dəqiq smeta təqdim olunur.', 'fixit' ) ),
-					array( __( 'Vahid məsuliyyət', 'fixit' ), __( 'Kamera, server, mail, telefoniya — hamısı bir komandanın nəzarətində.', 'fixit' ) ),
+					array( __( 'Vahid məsuliyyət', 'fixit' ), __( 'Kompüter, server, mail, telefoniya — hamısı bir komandanın nəzarətində.', 'fixit' ) ),
 				);
 				foreach ( $fixit_reasons as $fixit_reason ) :
 					?>

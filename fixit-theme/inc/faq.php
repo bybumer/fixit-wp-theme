@@ -28,10 +28,6 @@ function fixit_faq_home() {
 			__( 'Aylıq abunə formasında. Buraya infrastrukturun ilkin tam yoxlanılması, mövcud problemlərin həlli, uzaqdan və yerində dəstək, ayda bir dəfə ümumi baxış, həmçinin İT xərclərinin analizi və optimallaşdırılması daxildir.', 'fixit' ),
 		),
 		array(
-			__( 'Kameralara uzaqdan baxa biləcəyəm?', 'fixit' ),
-			__( 'Bəli. Quraşdırdığımız sistemlərdə dünyanın istənilən nöqtəsindən telefon və ya kompüter vasitəsilə canlı baxış və arxivə giriş mümkündür.', 'fixit' ),
-		),
-		array(
 			__( 'Hansı IP telefoniya platformaları ilə işləyirsiniz?', 'fixit' ),
 			__( 'Əsasən 3CX və Yeastar. Hər iki platforma bulud və ya lokal serverdə qurula bilər; IVR, konfrans zəngləri, zəng qeydiyyatı və hesabatlar dəstəklənir.', 'fixit' ),
 		),
@@ -130,26 +126,6 @@ function fixit_faq_service( $slug ) {
 				array(
 					__( 'Ofisdəki bütün kompüterlərə baxırsınız?', 'fixit' ),
 					__( 'Bəli. Şirkətin kompüterlərinə müntəzəm texniki baxış və gündəlik kömək İT dəstək xidmətinə daxildir.', 'fixit' ),
-				),
-			);
-
-		case 'video-musahide-sistemleri':
-			return array(
-				array(
-					__( 'Kameralara telefondan baxmaq olar?', 'fixit' ),
-					__( 'Bəli. Quraşdırmadan sonra sistemi telefon tətbiqinə qoşuruq. Canlı görüntüyə, arxivə və hadisə bildirişlərinə internet olan istənilən yerdən baxa bilərsiniz.', 'fixit' ),
-				),
-				array(
-					__( 'Arxiv neçə gün saxlanılır?', 'fixit' ),
-					__( 'Kameraların sayından, görüntünün keyfiyyətindən və diskin həcmindən asılıdır. Layihədə ehtiyacınıza uyğun disk seçirik və neçə günlük arxiv alınacağını əvvəlcədən hesablayırıq.', 'fixit' ),
-				),
-				array(
-					__( 'Köhnə kameralarımızı yeni sistemə qoşmaq olar?', 'fixit' ),
-					__( 'Çox vaxt olar. Kameraların modelinə baxırıq: uyğun gələnləri yeni qeydiyyatçıya qoşuruq, uyğun gəlməyənlərin yerinə nə qoymağın sərfəli olduğunu deyirik.', 'fixit' ),
-				),
-				array(
-					__( 'NVR, DVR və XVR nə ilə fərqlənir?', 'fixit' ),
-					__( 'DVR analoq kameralarla, NVR IP kameralarla işləyir. XVR hər iki növü qəbul edir və analoq sistemi tədricən IP kameralara keçirmək istəyənlər üçün rahatdır.', 'fixit' ),
 				),
 			);
 
