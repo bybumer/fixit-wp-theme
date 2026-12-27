@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.19.0' );
+define( 'FIXIT_VERSION', '1.19.1' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
