@@ -3,9 +3,8 @@
  * Mobil tətbiqlərimiz: saytın alt hissəsində QR kodları ilə göstərilir.
  *
  * Tətbiq yalnız Google Play ünvanı (functions.php-də *_PLAYSTORE) dolu
- * olanda və QR şəkli (assets/img/) varsa görünür. Fixit Remote hazırda
- * gizlidir: FIXIT_REMOTE_PLAYSTORE yazılan kimi özü əlavə olunur, QR kodu
- * artıq hazırdır. Yeni tətbiq: tools/qr-yarat.py + aşağıdakı siyahı.
+ * olanda və QR şəkli (assets/img/) varsa görünür.
+ * Yeni tətbiq: tools/qr-yarat.py + aşağıdakı siyahı.
  *
  * @package FIXIT
  */
