@@ -155,11 +155,15 @@ $fixit_release     = fixit_remote_release();
 			</div>
 		</div>
 
-		<!-- Telefon və planşet: Android + iOS (gələcəkdə QR ilə) -->
+		<!-- Telefon və planşet: Android (Google Play, QR ilə) + iOS (hazırlanır) -->
 		<div class="mobile-apps reveal">
 			<div class="mobile-apps__head">
 				<h3><?php esc_html_e( 'Telefon və planşet üçün', 'fixit' ); ?></h3>
-				<p><?php esc_html_e( 'Android və iOS tətbiqləri hazırlanır. Hazır olanda bu QR kodları telefonla skan edib birbaşa mağazadan yükləyəcəksiniz.', 'fixit' ); ?></p>
+				<?php if ( FIXIT_REMOTE_PLAYSTORE && ! FIXIT_REMOTE_APPSTORE ) : ?>
+					<p><?php esc_html_e( 'Android tətbiqi Google Play-dədir: düyməni basın və ya QR kodu telefonun kamerası ilə skan edin. iPhone və iPad tətbiqi hazırlanır.', 'fixit' ); ?></p>
+				<?php else : ?>
+					<p><?php esc_html_e( 'QR kodu telefonun kamerası ilə skan edin və ya mağazanın düyməsini basın.', 'fixit' ); ?></p>
+				<?php endif; ?>
 				<?php $fixit_privacy_url = fixit_page_url( 'template-remote-privacy.php' ); ?>
 				<?php if ( $fixit_privacy_url ) : ?>
 					<p style="margin-top:6px;font-size:13px"><a href="<?php echo esc_url( $fixit_privacy_url ); ?>"><?php esc_html_e( 'Tətbiqin məxfilik siyasəti', 'fixit' ); ?></a></p>
@@ -173,7 +177,7 @@ $fixit_release     = fixit_remote_release();
 						'os'    => __( 'Android', 'fixit' ),
 						'store' => __( 'Google Play', 'fixit' ),
 						'url'   => FIXIT_REMOTE_PLAYSTORE,
-						'qr'    => 'qr-android.png',
+						'qr'    => 'qr-fixit-remote-android.svg',
 					),
 					array(
 						'os'    => __( 'iPhone / iPad', 'fixit' ),
