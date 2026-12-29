@@ -1253,6 +1253,10 @@ msgid "Telefon və planşet üçün"
 msgstr "For phones and tablets"
 
 #: template-remote.php
+msgid "Android tətbiqi Google Play-dədir: QR kodu telefonun kamerası ilə skan edin və ya düyməyə basın. iOS versiyası hazırlanır."
+msgstr "The Android app is on Google Play: scan the QR code with your phone camera or tap the button. The iOS version is in development."
+
+#: template-remote.php
 msgid "Android və iOS tətbiqləri hazırlanır. Hazır olanda bu QR kodları telefonla skan edib birbaşa mağazadan yükləyəcəksiniz."
 msgstr "The Android and iOS apps are in the works. When they are ready, scan these QR codes with your phone to download straight from the store."
 

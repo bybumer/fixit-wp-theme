@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.19.6' );
+define( 'FIXIT_VERSION', '1.19.7' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
@@ -35,7 +35,7 @@ define( 'FIXIT_REMOTE_ANDROID', 'https://github.com/bybumer/fixit-remote-release
  * Boş olanda Android bölməsi birbaşa APK verir (hazırdırsa), yoxsa
  * "tezliklə" göstərir.
  */
-define( 'FIXIT_REMOTE_PLAYSTORE', '' );
+define( 'FIXIT_REMOTE_PLAYSTORE', 'https://play.google.com/store/apps/details?id=az.fixit.remote.mobile' );
 
 /*
  * FIXIT Ticket (Sorğu Sistemi) Android tətbiqi Google Play-də. Boş olanda
