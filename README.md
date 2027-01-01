@@ -197,7 +197,8 @@ Tema yeni versiyaları özü tapır — ZIP yükləmək lazım deyil.
 
 **Necə işləyir:**
 1. Dəyişiklik edilir, `style.css` və `functions.php`-də versiya artırılır
-2. `python reliz-yarat.py "nə dəyişdi"` — GitHub-a reliz dərc olunur
+2. `python reliz-yarat.py "nə dəyişdi"` — GitHub-a reliz dərc olunur.
+   Arxiv FIXIT-in açarı ilə imzalanır, sayt imzasız və ya dəyişdirilmiş arxivi quraşdırmır
 3. WordPress ~12 saatdan bir yoxlayır və yeniləməni görür
 4. Avtomatik yeniləmə açıqdırsa, özü quraşdırır; deyilsə *Başlanğıc → Yeniləmələr*-də görünür
 

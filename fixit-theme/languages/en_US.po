@@ -6473,8 +6473,36 @@ msgid "Açılmış arxivdə fixit-theme qovluğu tapılmadı. İçindəkilər: %
 msgstr "No fixit-theme folder was found in the extracted archive. Contents: %s"
 
 #: tools/translations
-msgid "Ehtiyat mənbə sınanır (codeload.github.com):"
-msgstr "Trying the backup source (codeload.github.com):"
+msgid "Ehtiyat mənbə sınanır (raw.githubusercontent.com):"
+msgstr "Trying the backup source (raw.githubusercontent.com):"
+
+#: tools/translations
+msgid "Fayl ZIP formatındadır"
+msgstr "The file is a ZIP archive"
+
+#: tools/translations
+msgid "İmza faylının quruluşu yanlışdır."
+msgstr "The signature file is malformed."
+
+#: tools/translations
+msgid "İmza düzgün deyil."
+msgstr "The signature is not valid."
+
+#: tools/translations
+msgid "İmza bu versiyaya və ya bu fayla aid deyil."
+msgstr "The signature does not belong to this version or file."
+
+#: tools/translations
+msgid "Bu relizin imzası tapılmadı — quraşdırılmır."
+msgstr "This release has no signature, so it is not installed."
+
+#: tools/translations
+msgid "FIXIT-in imzası düzgündür"
+msgstr "The FIXIT signature is valid"
+
+#: tools/translations
+msgid "Yeniləmə FIXIT-in reliz ünvanından gəlmir — quraşdırılmadı."
+msgstr "The update does not come from the FIXIT release address, so it was not installed."
 
 #: tools/translations
 msgid "FIXIT: paket yüklənir və yoxlanılır…"

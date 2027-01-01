@@ -10,7 +10,9 @@
  *  1) Öz temamızın paketini WordPress-dən əvvəl ÖZÜ yükləyir və yoxlayır:
  *     HTTP kodu, ölçü, ZIP imzası, içində fixit-theme/style.css olması.
  *  2) GitHub relizindən gələn fayl yararsızdırsa, ehtiyat mənbəni sınayır:
- *     codeload.github.com (repo arxivi — başqa server, başqa ünvan).
+ *     raw.githubusercontent.com (eyni arxiv — başqa server, başqa ünvan).
+ *     Mənbədən asılı olmayaraq arxiv yalnız FIXIT-in rəqəmsal imzası uyğun
+ *     gələndə quraşdırılır: GitHub hesabı ələ keçsə də, yad kod qəbul olunmur.
  *  3) Alınmasa, KONKRET səbəbi yazır — Temalar səhifəsindəki kartda görünür.
  *  4) Son cəhdin nəticəsini saxlayır və "Paketi sına" düyməsi verir
  *     (Görünüş → FIXIT quraşdırma).
@@ -44,13 +46,54 @@ function fixit_pkg_tag_from_url( $url ) {
 	return ( $tag && preg_match( '/^v?[0-9][0-9A-Za-z.\-]*$/', $tag ) ) ? $tag : '';
 }
 
+/** Relizləri imzalayan açarın açıq hissəsi (Ed25519). Sirr deyil. */
+define( 'FIXIT_UPDATE_PUBKEY', '6WYntoPVa4VUT7+1YFzm+8OZLxv9x1qJsS+iK5GMARY=' );
+
 /**
- * Ehtiyat mənbə: repo arxivi başqa serverdən (codeload.github.com).
- *
- * @param string $tag Relizin teqi.
+ * Ehtiyat mənbə: eyni imzalı arxiv başqa serverdən ("paket" budağı).
  */
-function fixit_pkg_fallback_url( $tag ) {
-	return 'https://codeload.github.com/' . FIXIT_UPDATE_REPO . '/zip/refs/tags/' . rawurlencode( $tag );
+function fixit_pkg_fallback_url() {
+	return 'https://raw.githubusercontent.com/' . FIXIT_UPDATE_REPO . '/paket/' . FIXIT_UPDATE_ASSET;
+}
+
+/**
+ * Arxivin imzasını yoxlayır.
+ *
+ * İmza məhsulu, versiyanı, faylın adını, ölçüsünü və sha256-nı birlikdə
+ * bağlayır: köhnə versiyanı yeni kimi vermək olmur.
+ *
+ * @param string $manifest  İmza faylının mətni.
+ * @param string $file      Yüklənmiş arxiv.
+ * @param string $version   Gözlənilən versiya.
+ * @param string $public_key Açıq açar (base64).
+ * @return string Boş sətir — imza düzgündür, yoxsa səbəb.
+ */
+function fixit_pkg_check_signature( $manifest, $file, $version, $public_key = FIXIT_UPDATE_PUBKEY ) {
+	$lines = explode( "\n", (string) $manifest );
+	if ( 8 !== count( $lines ) || '' !== $lines[7] || 0 !== strpos( $lines[6], 'signature=' ) ) {
+		return __( 'İmza faylının quruluşu yanlışdır.', 'fixit' );
+	}
+
+	$signature = base64_decode( substr( $lines[6], 10 ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+	$key       = base64_decode( $public_key, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+	$signed    = implode( "\n", array_slice( $lines, 0, 6 ) ) . "\n";
+
+	try {
+		$valid = is_string( $signature ) && 64 === strlen( $signature )
+			&& sodium_crypto_sign_verify_detached( $signature, $signed, $key );
+	} catch ( \Throwable $e ) {
+		$valid = false;
+	}
+	if ( ! $valid ) {
+		return __( 'İmza düzgün deyil.', 'fixit' );
+	}
+
+	$expected = "fixit-release-v1\nproduct=fixit-wp-theme\nversion=" . $version
+		. "\nfile=" . FIXIT_UPDATE_ASSET
+		. "\nsize=" . filesize( $file )
+		. "\nsha256=" . hash_file( 'sha256', $file ) . "\n";
+
+	return hash_equals( $expected, $signed ) ? '' : __( 'İmza bu versiyaya və ya bu fayla aid deyil.', 'fixit' );
 }
 
 /**
@@ -115,10 +158,11 @@ function fixit_pkg_find_style( $file ) {
 /**
  * Paketi yükləyib yoxlayır.
  *
- * @param string $url Ünvan.
+ * @param string $url     Ünvan. İmza həmin ünvanda ".sig" sonluğu ilədir.
+ * @param string $version Gözlənilən versiya.
  * @return array ['ok'=>bool, 'file'=>string, 'steps'=>string[], 'error'=>string]
  */
-function fixit_pkg_fetch( $url ) {
+function fixit_pkg_fetch( $url, $version ) {
 	$steps = array();
 	$host  = wp_parse_url( $url, PHP_URL_HOST );
 
@@ -189,7 +233,24 @@ function fixit_pkg_fetch( $url ) {
 		/* translators: %s: faylın başlanğıcı */
 		return $fail( sprintf( __( 'Gələn fayl ZIP deyil — ehtimal ki, hostinq onu əvəz edib. Başlanğıcı: "%s"', 'fixit' ), fixit_pkg_peek( $tmp ) ) );
 	}
-	$steps[] = '✓ ' . __( 'ZIP imzası düzgündür', 'fixit' );
+	$steps[] = '✓ ' . __( 'Fayl ZIP formatındadır', 'fixit' );
+
+	$sig = wp_safe_remote_get(
+		$url . '.sig',
+		array(
+			'timeout'             => 30,
+			'limit_response_size' => 4096,
+			'headers'             => array( 'User-Agent' => 'FIXIT-Theme-Updater' ),
+		)
+	);
+	if ( is_wp_error( $sig ) || 200 !== (int) wp_remote_retrieve_response_code( $sig ) ) {
+		return $fail( __( 'Bu relizin imzası tapılmadı — quraşdırılmır.', 'fixit' ) );
+	}
+	$problem = fixit_pkg_check_signature( wp_remote_retrieve_body( $sig ), $tmp, $version );
+	if ( $problem ) {
+		return $fail( $problem );
+	}
+	$steps[] = '✓ ' . __( 'FIXIT-in imzası düzgündür', 'fixit' );
 
 	$style = fixit_pkg_find_style( $tmp );
 	if ( is_wp_error( $style ) ) {
@@ -231,7 +292,8 @@ function fixit_pkg_log( $ok, $tag, $steps, $error = '' ) {
  */
 function fixit_pkg_get( $url ) {
 	$tag     = fixit_pkg_tag_from_url( $url );
-	$primary = fixit_pkg_fetch( $url );
+	$version = ltrim( $tag, 'vV' );
+	$primary = fixit_pkg_fetch( $url, $version );
 
 	if ( $primary['ok'] ) {
 		$primary['source'] = 'release';
@@ -239,13 +301,13 @@ function fixit_pkg_get( $url ) {
 	}
 
 	$steps   = array_merge( array( __( 'Reliz arxivi:', 'fixit' ) ), $primary['steps'] );
-	$steps[] = __( 'Ehtiyat mənbə sınanır (codeload.github.com):', 'fixit' );
+	$steps[] = __( 'Ehtiyat mənbə sınanır (raw.githubusercontent.com):', 'fixit' );
 
-	$backup = fixit_pkg_fetch( fixit_pkg_fallback_url( $tag ) );
+	$backup = fixit_pkg_fetch( fixit_pkg_fallback_url(), $version );
 	$steps  = array_merge( $steps, $backup['steps'] );
 
 	$backup['steps']  = $steps;
-	$backup['source'] = 'codeload';
+	$backup['source'] = 'paket';
 
 	if ( ! $backup['ok'] ) {
 		/* translators: 1: əsas xəta, 2: ehtiyat mənbənin xətası */
@@ -271,6 +333,10 @@ function fixit_pkg_pre_download( $reply, $package, $upgrader = null, $hook_extra
 
 	$tag = fixit_pkg_tag_from_url( $package );
 	if ( ! $tag ) {
+		// Bizim temanın yenilənməsi başqa ünvandan gələ bilməz: onun imzası yoxlanılmır.
+		if ( is_array( $hook_extra ) && isset( $hook_extra['theme'] ) && FIXIT_THEME_SLUG === $hook_extra['theme'] ) {
+			return new WP_Error( 'fixit_pkg_source', __( 'Yeniləmə FIXIT-in reliz ünvanından gəlmir — quraşdırılmadı.', 'fixit' ) );
+		}
 		return $reply; // Bizim paket deyil — WordPress özü yükləsin.
 	}
 
