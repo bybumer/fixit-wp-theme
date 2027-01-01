@@ -236,6 +236,9 @@ function fixit_remote_download_route() {
 }
 add_action( 'template_redirect', 'fixit_remote_download_route', 1 );
 
+/** Bir gündə ayrıca sayılan mənbələrin ən çox sayı, qalanı «(digər)» olur. */
+const FIXIT_DOWNLOAD_SOURCES_PER_DAY = 40;
+
 /**
  * Yükləməni sayır. Botlar (axtarış sistemləri, link önizləməsi) sayılmır.
  *
@@ -262,6 +265,11 @@ function fixit_remote_count_download( $src ) {
 	$key = substr( $src ? $src : '(birbaşa)', 0, 40 );
 	if ( ! isset( $sources[ $day ] ) || ! is_array( $sources[ $day ] ) ) {
 		$sources[ $day ] = array();
+	}
+	// Mənbəni ünvanda hər kəs yaza bilər. Günlük say məhduddur ki, uydurma
+	// adlarla cədvəl (və bazadakı yazı) sonsuz böyüməsin.
+	if ( ! isset( $sources[ $day ][ $key ] ) && count( $sources[ $day ] ) >= FIXIT_DOWNLOAD_SOURCES_PER_DAY ) {
+		$key = '(digər)';
 	}
 	$sources[ $day ][ $key ] = ( isset( $sources[ $day ][ $key ] ) ? (int) $sources[ $day ][ $key ] : 0 ) + 1;
 

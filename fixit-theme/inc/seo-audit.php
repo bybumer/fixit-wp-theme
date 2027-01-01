@@ -25,10 +25,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Auditi işlədən, hesabatı və açar sözləri dəyişən rol. Hesabat hamı üçün
+ * birdir, ona görə müəlliflik hüququ (yazı yazan hesab) kifayət etmir.
+ */
+const FIXIT_SEO_AUDIT_CAP = 'manage_options';
+
+/**
  * Menyu.
  */
 function fixit_seo_audit_menu() {
-	add_submenu_page( 'fixit', __( 'SEO auditi', 'fixit' ), __( 'SEO auditi', 'fixit' ), 'edit_posts', 'fixit-seo-audit', 'fixit_seo_audit_page' );
+	add_submenu_page( 'fixit', __( 'SEO auditi', 'fixit' ), __( 'SEO auditi', 'fixit' ), FIXIT_SEO_AUDIT_CAP, 'fixit-seo-audit', 'fixit_seo_audit_page' );
 }
 add_action( 'admin_menu', 'fixit_seo_audit_menu', 11 );
 
@@ -100,7 +106,7 @@ function fixit_seo_audit_plan() {
  */
 function fixit_seo_audit_rest() {
 	$can = function () {
-		return current_user_can( 'edit_posts' );
+		return current_user_can( FIXIT_SEO_AUDIT_CAP );
 	};
 
 	register_rest_route(
@@ -165,7 +171,7 @@ add_action( 'rest_api_init', 'fixit_seo_audit_rest' );
  * Açar sözləri yadda saxlayır.
  */
 function fixit_seo_keywords_save() {
-	if ( ! current_user_can( 'edit_posts' ) ) {
+	if ( ! current_user_can( FIXIT_SEO_AUDIT_CAP ) ) {
 		wp_die( esc_html__( 'İcazə yoxdur.', 'fixit' ) );
 	}
 	check_admin_referer( 'fixit_seo_keywords' );
@@ -250,7 +256,7 @@ function fixit_seo_audit_rules() {
  * Səhifə.
  */
 function fixit_seo_audit_page() {
-	if ( ! current_user_can( 'edit_posts' ) ) {
+	if ( ! current_user_can( FIXIT_SEO_AUDIT_CAP ) ) {
 		return;
 	}
 
