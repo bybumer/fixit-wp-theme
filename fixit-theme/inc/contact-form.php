@@ -15,7 +15,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* ============================================================
    1. Mesajların saxlanması üçün post növü
    ============================================================ */
+
+/** Form mesajlarını kim görür: redaktor və administrator. */
+const FIXIT_MESSAGE_CAP = 'edit_others_posts';
+
 function fixit_register_message_cpt() {
+	// Mesajlarda müştərilərin adı, e-poçtu və telefonu var: yazı yazan hesab
+	// (contributor, author) onları görməməlidir.
+	$cap = FIXIT_MESSAGE_CAP;
+
 	register_post_type(
 		'fixit_message',
 		array(
@@ -29,8 +37,19 @@ function fixit_register_message_cpt() {
 			'show_ui'         => true,
 			'show_in_menu'    => 'fixit',
 			'supports'        => array( 'title', 'editor' ),
-			'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
-			'map_meta_cap'    => true,
+			'show_in_rest'    => false,
+			'map_meta_cap'    => false,
+			'capabilities'    => array(
+				'edit_post'          => $cap,
+				'read_post'          => $cap,
+				'delete_post'        => $cap,
+				'edit_posts'         => $cap,
+				'edit_others_posts'  => $cap,
+				'delete_posts'       => $cap,
+				'publish_posts'      => $cap,
+				'read_private_posts' => $cap,
+				'create_posts'       => 'do_not_allow',
+			),
 		)
 	);
 }

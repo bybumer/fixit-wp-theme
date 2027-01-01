@@ -42,6 +42,14 @@
 		});
 	}
 
+	// Hesabat bazadan oxunur, yəni onu başqası da yaza bilərdi: rəqəm yerində
+	// yalnız rəqəm, link yerində yalnız http(s) ünvanı göstərilir.
+	function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+
+	function link(u) { return /^https?:\/\//i.test(u) ? esc(u) : '#'; }
+
+	function sev(v) { return Object.prototype.hasOwnProperty.call(SEV_W, v) ? v : 'notice'; }
+
 	function short(u) {
 		try { var x = new URL(u); return decodeURI(x.pathname + x.search); } catch (e) { return u; }
 	}
@@ -585,23 +593,23 @@
 		var h = '';
 		h += '<p><strong>' + esc(S.lastRun) + ':</strong> ' + esc(when) + '</p>';
 		h += '<div class="fsa-cards">';
-		h += '<div class="fsa-card fsa-score"><b>' + s.score + '/100</b><span>' + esc(S.score) + '</span></div>';
-		h += '<div class="fsa-card"><b>' + s.pages + '</b><span>' + esc(S.pages) + '</span></div>';
-		h += '<div class="fsa-card c"><b>' + s.critical + '</b><span>' + esc(S.critical) + '</span></div>';
-		h += '<div class="fsa-card w"><b>' + s.warning + '</b><span>' + esc(S.warning) + '</span></div>';
-		h += '<div class="fsa-card n"><b>' + s.notice + '</b><span>' + esc(S.notice) + '</span></div>';
-		h += '<div class="fsa-card"><b>' + s.duration + ' ' + esc(S.sec) + '</b><span>' + esc(S.duration) + '</span></div>';
+		h += '<div class="fsa-card fsa-score"><b>' + num(s.score) + '/100</b><span>' + esc(S.score) + '</span></div>';
+		h += '<div class="fsa-card"><b>' + num(s.pages) + '</b><span>' + esc(S.pages) + '</span></div>';
+		h += '<div class="fsa-card c"><b>' + num(s.critical) + '</b><span>' + esc(S.critical) + '</span></div>';
+		h += '<div class="fsa-card w"><b>' + num(s.warning) + '</b><span>' + esc(S.warning) + '</span></div>';
+		h += '<div class="fsa-card n"><b>' + num(s.notice) + '</b><span>' + esc(S.notice) + '</span></div>';
+		h += '<div class="fsa-card"><b>' + num(s.duration) + ' ' + esc(S.sec) + '</b><span>' + esc(S.duration) + '</span></div>';
 		h += '</div>';
 
 		if (!r.issues.length) h += '<p>' + esc(S.noIssues) + '</p>';
 		r.issues.forEach(function (i) {
-			h += '<details class="fsa-rule ' + i.severity + '"' + (i.severity === 'critical' ? ' open' : '') + '>';
-			h += '<summary><span class="fsa-sev ' + i.severity + '">' + esc(S[i.severity]) + '</span>' + esc(i.title) + '<em>' + i.total + '</em></summary>';
+			h += '<details class="fsa-rule ' + sev(i.severity) + '"' + (i.severity === 'critical' ? ' open' : '') + '>';
+			h += '<summary><span class="fsa-sev ' + sev(i.severity) + '">' + esc(S[sev(i.severity)]) + '</span>' + esc(i.title) + '<em>' + num(i.total) + '</em></summary>';
 			h += '<p class="hint">' + esc(i.hint) + ' <code>' + esc(i.id) + '</code></p><ul>';
 			i.items.forEach(function (it) {
-				h += '<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(short(it.url)) + '</a>' + (it.detail ? ' <small>' + esc(it.detail) + '</small>' : '') + '</li>';
+				h += '<li><a href="' + link(it.url) + '" target="_blank" rel="noopener">' + esc(short(it.url)) + '</a>' + (it.detail ? ' <small>' + esc(it.detail) + '</small>' : '') + '</li>';
 			});
-			if (i.total > i.items.length) h += '<li>' + esc(S.more.replace('%d', i.total - i.items.length)) + '</li>';
+			if (i.total > i.items.length) h += '<li>' + esc(S.more.replace('%d', num(i.total) - i.items.length)) + '</li>';
 			h += '</ul></details>';
 		});
 
@@ -609,18 +617,18 @@
 			h += '<h2>' + esc(S.keyword) + '</h2><table class="widefat striped"><thead><tr><th>' + esc(S.lang) + '</th><th>' + esc(S.keyword) + '</th><th>' + esc(S.bestPage) + '</th><th>' + esc(S.where) + '</th></tr></thead><tbody>';
 			r.keywords.forEach(function (k) {
 				var weak = k.score < 3;
-				h += '<tr><td>' + esc(k.lang.toUpperCase()) + '</td><td>' + esc(k.keyword) + '</td><td>' + (k.url ? '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(short(k.url)) + '</a>' : '<span class="bad">' + esc(S.none) + '</span>') + '</td><td class="' + (weak ? 'bad' : 'ok') + '">' + esc((k.where || []).join(', ') || '—') + '</td></tr>';
+				h += '<tr><td>' + esc(k.lang.toUpperCase()) + '</td><td>' + esc(k.keyword) + '</td><td>' + (k.url ? '<a href="' + link(k.url) + '" target="_blank" rel="noopener">' + esc(short(k.url)) + '</a>' : '<span class="bad">' + esc(S.none) + '</span>') + '</td><td class="' + (weak ? 'bad' : 'ok') + '">' + esc((k.where || []).join(', ') || '—') + '</td></tr>';
 			});
 			h += '</tbody></table>';
 		}
 
 		h += '<h2>' + esc(S.pages) + '</h2><table class="widefat striped"><thead><tr><th>' + esc(S.url) + '</th><th>' + esc(S.lang) + '</th><th>' + esc(S.status) + '</th><th>' + esc(S.time) + '</th><th>' + esc(S.title) + '</th><th>' + esc(S.desc) + '</th><th>H1</th><th>' + esc(S.words) + '</th><th>' + esc(S.issues) + '</th></tr></thead><tbody>';
 		(r.pages || []).slice().sort(function (a, b) { return b.issues - a.issues; }).forEach(function (p) {
-			h += '<tr><td><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(short(p.url)) + '</a></td><td>' + esc(p.lang) + '</td>';
-			h += '<td class="' + (p.status === 200 ? '' : 'bad') + '">' + p.status + '</td><td>' + (p.ms / 1000).toFixed(1) + ' s</td>';
-			h += '<td class="' + (p.titleLen < 30 || p.titleLen > 65 ? 'bad' : '') + '">' + p.titleLen + '</td>';
-			h += '<td class="' + (p.descLen < 70 || p.descLen > 165 ? 'bad' : '') + '">' + p.descLen + '</td>';
-			h += '<td class="' + (p.h1 !== 1 ? 'bad' : '') + '">' + p.h1 + '</td><td>' + p.words + '</td><td>' + p.issues + '</td></tr>';
+			h += '<tr><td><a href="' + link(p.url) + '" target="_blank" rel="noopener">' + esc(short(p.url)) + '</a></td><td>' + esc(p.lang) + '</td>';
+			h += '<td class="' + (p.status === 200 ? '' : 'bad') + '">' + num(p.status) + '</td><td>' + (num(p.ms) / 1000).toFixed(1) + ' s</td>';
+			h += '<td class="' + (p.titleLen < 30 || p.titleLen > 65 ? 'bad' : '') + '">' + num(p.titleLen) + '</td>';
+			h += '<td class="' + (p.descLen < 70 || p.descLen > 165 ? 'bad' : '') + '">' + num(p.descLen) + '</td>';
+			h += '<td class="' + (p.h1 !== 1 ? 'bad' : '') + '">' + num(p.h1) + '</td><td>' + num(p.words) + '</td><td>' + num(p.issues) + '</td></tr>';
 		});
 		h += '</tbody></table>';
 		$('#fsa-result').innerHTML = h;
