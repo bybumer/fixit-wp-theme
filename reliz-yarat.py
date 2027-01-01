@@ -13,6 +13,8 @@ Skript yoxlayır:
   - commit edilməmiş dəyişiklik yoxdur (reliz kodla tam uyğun olsun)
   - bu versiya üçün reliz hələ yoxdur
   - arxivin quruluşu WordPress-in gözlədiyi kimidir
+
+Arxiv imzalanır (fixit-theme.zip.sig). Saytlar imzasız relizi quraşdırmır.
 """
 
 import io
@@ -30,6 +32,9 @@ if hasattr(sys.stdout, 'reconfigure'):
 BASE = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(BASE, 'fixit-theme')
 ZIP = os.path.join(BASE, 'fixit-theme.zip')
+SIG = ZIP + '.sig'
+# Gizli acar repo-da YOXDUR: imzani yalniz reliz hazirlanan komputer vere bilir
+IMZALA = os.environ.get('FIXIT_IMZALA', r'C:\SUPPORT-TOOLS\security\imza\imzala.py')
 
 
 def run(cmd, check=True):
@@ -84,6 +89,19 @@ def verify_zip(version):
     return len(names)
 
 
+def publish_backup(version):
+    """Eyni imzalı arxivi "paket" budağına qoyur — saytların ehtiyat mənbəyi."""
+    def git(*args, **kw):
+        res = subprocess.run(['git'] + list(args), cwd=BASE, capture_output=True, text=True, encoding='utf-8', **kw)
+        if res.returncode:
+            raise SystemExit('XETA: git {}: {}'.format(args[0], res.stderr.strip()))
+        return res.stdout.strip()
+
+    tree = ''.join('100644 blob {}\t{}\n'.format(git('hash-object', '-w', '--no-filters', p), os.path.basename(p)) for p in (ZIP, SIG))
+    commit = git('commit-tree', git('mktree', input=tree), '-m', 'paket ' + version)
+    git('push', '--force', 'origin', commit + ':refs/heads/paket')
+
+
 def main():
     notes = sys.argv[1] if len(sys.argv) > 1 else ''
     version = read_version()
@@ -98,14 +116,21 @@ def main():
     if run(['gh', 'release', 'view', tag], check=False).returncode == 0:
         raise SystemExit('XETA: {} artiq buraxilib. Versiyani artirin.'.format(tag))
 
+    if not os.path.exists(IMZALA):
+        raise SystemExit('XETA: imza aleti yoxdur - imzasiz relizi saytlar qebul etmir: ' + IMZALA)
+
     build_zip()
     count = verify_zip(version)
     print('Arxiv hazir: {} fayl, {:.1f} KB'.format(count, os.path.getsize(ZIP) / 1024))
 
+    run([sys.executable, '-X', 'utf8', '-I', IMZALA, 'imzala', 'sayt', version, ZIP])
+    print('Arxiv imzalandi')
+
     run(['git', 'push', 'origin', 'HEAD'])
+    publish_backup(version)
 
     body = notes or 'FIXIT Pro {}'.format(version)
-    run(['gh', 'release', 'create', tag, ZIP, '--title', 'FIXIT Pro ' + version, '--notes', body])
+    run(['gh', 'release', 'create', tag, ZIP, SIG, '--title', 'FIXIT Pro ' + version, '--notes', body])
 
     print('Reliz derc olundu: ' + tag)
     print('Sayt 12 saat erzinde ozu gorecek. Derhal: Gorunus -> FIXIT quraşdırma -> "Yenilemeni indi yoxla".')
