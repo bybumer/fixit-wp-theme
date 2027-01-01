@@ -92,13 +92,17 @@ def verify_zip(version):
 def publish_backup(version):
     """Eyni imzalı arxivi "paket" budağına qoyur — saytların ehtiyat mənbəyi."""
     def git(*args, **kw):
-        res = subprocess.run(['git'] + list(args), cwd=BASE, capture_output=True, text=True, encoding='utf-8', **kw)
+        # Baytlarla: mətn rejimində Windows sətir sonuna \r əlavə edir və fayl adı pozulur
+        res = subprocess.run(['git'] + list(args), cwd=BASE, capture_output=True, **kw)
         if res.returncode:
-            raise SystemExit('XETA: git {}: {}'.format(args[0], res.stderr.strip()))
-        return res.stdout.strip()
+            raise SystemExit('XETA: git {}: {}'.format(args[0], res.stderr.decode('utf-8', 'replace').strip()))
+        return res.stdout.decode('utf-8').strip()
 
     tree = ''.join('100644 blob {}\t{}\n'.format(git('hash-object', '-w', '--no-filters', p), os.path.basename(p)) for p in (ZIP, SIG))
-    commit = git('commit-tree', git('mktree', input=tree), '-m', 'paket ' + version)
+    commit = git('commit-tree', git('mktree', input=tree.encode('utf-8')), '-m', 'paket ' + version)
+    names = git('ls-tree', '--name-only', '-z', commit).strip('\0').split('\0')
+    if names != [os.path.basename(ZIP), os.path.basename(SIG)]:
+        raise SystemExit('XETA: paket budaginda fayl adlari yanlisdir: {!r}'.format(names))
     git('push', '--force', 'origin', commit + ':refs/heads/paket')
 
 
