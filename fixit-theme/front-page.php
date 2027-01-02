@@ -252,10 +252,14 @@ $fixit_phone        = fixit_get( 'fixit_phone' );
 						<?php foreach ( $fixit_set as $fixit_i => $fixit_client ) : ?>
 							<?php $fixit_logo = fixit_client_logo( $fixit_client ); ?>
 							<li class="clients__item"<?php echo ( $fixit_clone || $fixit_i >= count( $fixit_clients ) ) ? ' aria-hidden="true"' : ''; ?> title="<?php echo esc_attr( $fixit_client->post_title ); ?>">
-								<?php if ( $fixit_logo ) : ?>
-									<?php echo wp_kses_post( $fixit_logo ); ?>
+								<?php
+								$fixit_client_site = fixit_client_url( $fixit_client );
+								$fixit_client_in   = $fixit_logo ? wp_kses_post( $fixit_logo ) : '<span>' . esc_html( fixit_t_title( $fixit_client ) ) . '</span>';
+								?>
+								<?php if ( $fixit_client_site ) : ?>
+									<a href="<?php echo esc_url( $fixit_client_site ); ?>" target="_blank" rel="noopener nofollow"<?php echo ( $fixit_clone || $fixit_i >= count( $fixit_clients ) ) ? ' tabindex="-1"' : ''; ?>><?php echo $fixit_client_in; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- yuxarıda təmizlənib ?></a>
 								<?php else : ?>
-									<span><?php echo esc_html( fixit_t_title( $fixit_client ) ); ?></span>
+									<?php echo $fixit_client_in; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- yuxarıda təmizlənib ?>
 								<?php endif; ?>
 							</li>
 						<?php endforeach; ?>

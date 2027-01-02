@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Birbaşa girişi bağla.
 }
 
-define( 'FIXIT_VERSION', '1.19.9' );
+define( 'FIXIT_VERSION', '1.20.0' );
 
 /*
  * Fixit Remote yükləmə ünvanları.
@@ -181,6 +181,7 @@ require_once get_template_directory() . '/inc/sayi-yolu-privacy.php'; // Oyunun 
 require_once get_template_directory() . '/inc/slugs.php';         // Ünvanlarda ə → e (təmiz URL)
 require_once get_template_directory() . '/inc/customizer.php';    // Fərdiləşdirmə (əlaqə, sosial şəbəkə)
 require_once get_template_directory() . '/inc/cpt.php';           // Xidmət və rəy post növləri
+require_once get_template_directory() . '/inc/client-admin.php';  // Müştəri formasında loqo və sayt ünvanı
 require_once get_template_directory() . '/inc/product-demo.php';  // Məhsul: demo ayarları və ekran görüntüləri
 require_once get_template_directory() . '/inc/product-data.php';  // Məhsul səhifələrinin detallı məzmunu
 require_once get_template_directory() . '/inc/remote-dash-mock.php'; // Fixit Remote: başlıqdakı idarə lövhəsi (HTML/CSS)

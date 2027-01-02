@@ -1,0 +1,42 @@
+{
+ "Loqo və sayt": {
+  "en": "Logo and website",
+  "ru": "Логотип и сайт"
+ },
+ "Loqo seçmək üçün klikləyin": {
+  "en": "Click to choose a logo",
+  "ru": "Нажмите, чтобы выбрать логотип"
+ },
+ "Loqonu dəyiş": {
+  "en": "Change logo",
+  "ru": "Сменить логотип"
+ },
+ "Loqo seç": {
+  "en": "Choose logo",
+  "ru": "Выбрать логотип"
+ },
+ "PNG və ya SVG, şəffaf fonlu. Loqo kartda özü ölçülənir.": {
+  "en": "PNG or SVG with a transparent background. The logo is scaled to fit the card.",
+  "ru": "PNG или SVG с прозрачным фоном. Логотип сам подстраивается под карточку."
+ },
+ "Şirkətin saytı": {
+  "en": "Company website",
+  "ru": "Сайт компании"
+ },
+ "Yazılsa, ana səhifədə loqoya klikləyəndə şirkətin saytı yeni pəncərədə açılır. Boş qala bilər.": {
+  "en": "If filled in, clicking the logo on the home page opens the company website in a new tab. Can be left empty.",
+  "ru": "Если указан, по клику на логотип на главной странице сайт компании откроется в новой вкладке. Можно оставить пустым."
+ },
+ "Müştərinin loqosu": {
+  "en": "Client logo",
+  "ru": "Логотип клиента"
+ },
+ "Loqo kimi seç": {
+  "en": "Use as logo",
+  "ru": "Выбрать как логотип"
+ },
+ "İndi temanın hazır loqosu göstərilir. Dəyişmək üçün yenisini seçin.": {
+  "en": "The built-in theme logo is shown now. Choose a new one to replace it.",
+  "ru": "Сейчас показан встроенный логотип темы. Чтобы заменить, выберите новый."
+ }
+}

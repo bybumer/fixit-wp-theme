@@ -1299,9 +1299,7 @@ function fixit_missing_items() {
 	if ( ! fixit_get_products( 1 ) ) {
 		$missing[] = __( 'Məhsullar', 'fixit' );
 	}
-	if ( ! fixit_get_reviews( 1 ) ) {
-		$missing[] = __( 'Müştəri rəyləri', 'fixit' );
-	}
+	// Rəylər məcburi deyil: real rəy olmayanda bölmə sadəcə gizlənir.
 	if ( ! get_page_by_path( 'services' ) || ! get_page_by_path( 'contact' ) || ! get_page_by_path( 'products' ) ) {
 		$missing[] = __( 'Səhifələr', 'fixit' );
 	}

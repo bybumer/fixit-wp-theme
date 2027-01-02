@@ -5251,3 +5251,43 @@ msgstr "Компьютерный сервис, сайты, IP-телефония
 #: tools/translations
 msgid "İT xidmətləri Bakıda: dəstək, servis, veb sayt"
 msgstr "ИТ услуги в Баку: поддержка, сервис, сайты"
+
+#: tools/translations
+msgid "Loqo və sayt"
+msgstr "Логотип и сайт"
+
+#: tools/translations
+msgid "Loqo seçmək üçün klikləyin"
+msgstr "Нажмите, чтобы выбрать логотип"
+
+#: tools/translations
+msgid "Loqonu dəyiş"
+msgstr "Сменить логотип"
+
+#: tools/translations
+msgid "Loqo seç"
+msgstr "Выбрать логотип"
+
+#: tools/translations
+msgid "PNG və ya SVG, şəffaf fonlu. Loqo kartda özü ölçülənir."
+msgstr "PNG или SVG с прозрачным фоном. Логотип сам подстраивается под карточку."
+
+#: tools/translations
+msgid "Şirkətin saytı"
+msgstr "Сайт компании"
+
+#: tools/translations
+msgid "Yazılsa, ana səhifədə loqoya klikləyəndə şirkətin saytı yeni pəncərədə açılır. Boş qala bilər."
+msgstr "Если указан, по клику на логотип на главной странице сайт компании откроется в новой вкладке. Можно оставить пустым."
+
+#: tools/translations
+msgid "Müştərinin loqosu"
+msgstr "Логотип клиента"
+
+#: tools/translations
+msgid "Loqo kimi seç"
+msgstr "Выбрать как логотип"
+
+#: tools/translations
+msgid "İndi temanın hazır loqosu göstərilir. Dəyişmək üçün yenisini seçin."
+msgstr "Сейчас показан встроенный логотип темы. Чтобы заменить, выберите новый."

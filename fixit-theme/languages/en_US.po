@@ -7479,3 +7479,43 @@ msgstr "Computer service, websites, IP telephony, corporate mail, cloud servers 
 #: tools/translations
 msgid "İT xidmətləri Bakıda: dəstək, servis, veb sayt"
 msgstr "IT services in Azerbaijan: support, repair, websites"
+
+#: tools/translations
+msgid "Loqo və sayt"
+msgstr "Logo and website"
+
+#: tools/translations
+msgid "Loqo seçmək üçün klikləyin"
+msgstr "Click to choose a logo"
+
+#: tools/translations
+msgid "Loqonu dəyiş"
+msgstr "Change logo"
+
+#: tools/translations
+msgid "Loqo seç"
+msgstr "Choose logo"
+
+#: tools/translations
+msgid "PNG və ya SVG, şəffaf fonlu. Loqo kartda özü ölçülənir."
+msgstr "PNG or SVG with a transparent background. The logo is scaled to fit the card."
+
+#: tools/translations
+msgid "Şirkətin saytı"
+msgstr "Company website"
+
+#: tools/translations
+msgid "Yazılsa, ana səhifədə loqoya klikləyəndə şirkətin saytı yeni pəncərədə açılır. Boş qala bilər."
+msgstr "If filled in, clicking the logo on the home page opens the company website in a new tab. Can be left empty."
+
+#: tools/translations
+msgid "Müştərinin loqosu"
+msgstr "Client logo"
+
+#: tools/translations
+msgid "Loqo kimi seç"
+msgstr "Use as logo"
+
+#: tools/translations
+msgid "İndi temanın hazır loqosu göstərilir. Dəyişmək üçün yenisini seçin."
+msgstr "The built-in theme logo is shown now. Choose a new one to replace it."
